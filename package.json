@@ -26,5 +26,10 @@
     "typescript": "^7.0.2"
   },
   "funding": "https://github.com/sponsors/Jaid",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "flatten-string": "^0.2.0",
+    "tinyhand": "^0.2.0",
+    "type-fest": "^5.10.0"
+  }
 }
