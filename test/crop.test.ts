@@ -2,6 +2,7 @@ import type {Sample} from '#src/lib/crop/entries.ts'
 
 import {expect, test} from 'bun:test'
 
+import {aspectRatios, reverseRatio} from '#src/lib/crop/aspects.ts'
 import {entryForFile} from '#src/lib/crop/entries.ts'
 import {defaultPreset, moveTo, rectangle, resizeBy} from '#src/lib/crop/geometry.ts'
 import {PresetBook} from '#src/lib/crop/presets.ts'
@@ -14,6 +15,17 @@ const square = {
   ...defaultPreset(),
   ratio: 100,
 }
+
+test('reverses named, custom and source aspect ratios in normal-crop units', () => {
+  expect(reverseRatio(16 / 9 * 100)).toBe(9 / 16 * 100)
+  expect(reverseRatio(2 / 3 * 100)).toBe(150)
+  for (const {ratio} of aspectRatios) expect(reverseRatio(reverseRatio(ratio))).toBe(ratio)
+  expect(reverseRatio(250, source)).toBe(40)
+  expect(reverseRatio(undefined, source)).toBe(2 / 3 * 100)
+  expect(reverseRatio(undefined)).toBeUndefined()
+  expect(reverseRatio(Number.MIN_VALUE)).toBeUndefined()
+})
+
 test('uses the source ratio by default and fits the largest rectangle before scaling', () => {
   expect(rectangle(source, defaultPreset())).toEqual({
     ...source,

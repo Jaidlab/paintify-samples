@@ -53,6 +53,13 @@
             <label>Aspect ratio<select id="aspect"><option value="">Source</option><option value="custom">Custom…</option></select></label>
             <label>Ratio × 100<input id="ratio" type="number" min="0" step="any" placeholder="Source"></label>
           </div>
+          <div id="aspect-shortcuts" role="group" aria-label="Aspect ratio shortcuts">
+            <button type="button" value="16:9">16:9</button>
+            <button type="button" value="2:3">2:3</button>
+            <button type="button" value="1:1">1:1</button>
+            <button type="button" value="" title="Use the reference image’s aspect ratio">Source</button>
+            <button type="button" id="reverse-aspect" title="Swap the crop’s width and height">Reverse</button>
+          </div>
           <div id="axes"></div>
           <div class="reset-row"><small>Position is % of available travel.</small><button id="reset">Reset</button></div>
         </fieldset>

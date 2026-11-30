@@ -65,6 +65,9 @@ body.dragging .drop-veil { display: grid; }
 .preset-row, .ratio-row { display: flex; align-items: end; gap: .45rem; }
 .preset-row label, .ratio-row label { flex: 1; }
 .inspector button { font-size: .86rem; }
+#aspect-shortcuts { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+#aspect-shortcuts button { flex: 1 0 auto; min-height: 2rem; padding: .2rem .45rem; }
+#aspect-shortcuts [aria-pressed=true] { color: var(--lime); border-color: var(--lime); }
 fieldset { margin: .15rem 0 0; padding: .6rem 0 .7rem; min-width: 0; border: none; border-block: 1px solid var(--edge); }
 legend { color: var(--soft); padding: 0 .5rem 0 0; font-size: .75rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
 .axis { display: grid; grid-template-columns: 5.7rem minmax(0,1fr) 5.1rem; align-items: center; gap: .55rem; margin-top: .65rem; }

@@ -1,6 +1,7 @@
 import type {Sample} from '../src/lib/crop/entries.ts'
 import type {CropPreset} from '../src/lib/crop/geometry.ts'
 
+import {aspectRatios, reverseRatio} from '../src/lib/crop/aspects.ts'
 import {entryForFile, supportedFilename} from '../src/lib/crop/entries.ts'
 import {defaultPreset} from '../src/lib/crop/geometry.ts'
 import {PresetBook} from '../src/lib/crop/presets.ts'
@@ -103,32 +104,37 @@ function edit(next: CropPreset, typing?: HTMLInputElement) {
 }
 const aspect = select('aspect')
 const ratio = input('ratio')
-for (const [w, h] of [[1, 1], [3, 2], [4, 3], [5, 4], [16, 9], [21, 9], [2, 3], [3, 4], [4, 5], [9, 16]]) {
-  aspect.add(new Option(`${w}:${h}`, String(w / h * 100)), aspect.options.length - 1)
+for (const option of aspectRatios) {
+  aspect.add(new Option(option.label, String(option.ratio)), aspect.options.length - 1)
 }
-const withoutRatio = () => {
+function setRatio(value: number | undefined, typing?: HTMLInputElement) {
   const {ratio: _ratio, ...rest} = preset
-  return rest
+  edit(value === undefined ? rest : {...rest, ratio: value}, typing)
 }
+const shortcuts = [...element('aspect-shortcuts').querySelectorAll<HTMLButtonElement>('button[value]')].map(control => {
+  const value = aspectRatios.find(option => option.label === control.value)?.ratio
+  control.addEventListener('click', () => setRatio(value))
+  return {control, value}
+})
+const reverse = button('reverse-aspect')
+reverse.addEventListener('click', () => {
+  const inverse = reverseRatio(preset.ratio, stage.dimensions)
+  // A square is unchanged; in particular don’t freeze a square Source preset at 1:1.
+  if (inverse !== undefined && inverse !== 100) setRatio(inverse)
+})
 aspect.addEventListener('change', () => {
   if (aspect.value === 'custom') {
     ratio.focus()
     ratio.select()
     return
   }
-  edit(aspect.value ? {
-    ...preset,
-    ratio: Number(aspect.value),
-  } : withoutRatio())
+  setRatio(aspect.value ? Number(aspect.value) : undefined)
 })
 ratio.addEventListener('input', () => {
   if (!ratio.value && !ratio.validity.badInput) {
-    edit(withoutRatio(), ratio)
+    setRatio(undefined, ratio)
   } else if (Number.isFinite(ratio.valueAsNumber) && ratio.valueAsNumber > 0) {
-    edit({
-      ...preset,
-      ratio: ratio.valueAsNumber,
-    }, ratio)
+    setRatio(ratio.valueAsNumber, ratio)
   }
 })
 ratio.addEventListener('blur', () => render())
@@ -168,6 +174,10 @@ function render(typing?: HTMLInputElement) {
   const box = stage.draw(preset)
   const ratioValue = preset.ratio?.toString() ?? ''
   aspect.value = [...aspect.options].some(option => option.value === ratioValue) ? ratioValue : 'custom'
+  for (const {control, value} of shortcuts) {
+    control.setAttribute('aria-pressed', String(value === preset.ratio))
+  }
+  reverse.disabled = reverseRatio(preset.ratio, stage.dimensions) === undefined
   if (typing !== ratio) {
     ratio.value = ratioValue
   }
