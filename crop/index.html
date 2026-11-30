@@ -37,7 +37,7 @@
         <div class="caption"><span id="filename">No reference loaded</span><span id="dimensions">–</span></div>
         <div class="proof">
           <div class="proof-image"><canvas id="preview" aria-label="Cropped image preview" hidden></canvas></div>
-          <div><h2>Crop preview</h2><output id="pixels">–</output><p>Drag the frame to move it or its corner to resize. Arrow keys nudge by one pixel; hold Shift for ten.</p></div>
+          <div><h2>Crop preview</h2><output id="pixels">–</output><p>Drag the frame to move it or its corner to resize. Arrow keys nudge by one <span id="nudge-unit">pixel</span>; hold Shift for ten.</p></div>
         </div>
       </section>
       <aside class="panel inspector" aria-label="Preset inspector">
@@ -60,6 +60,7 @@
             <button type="button" value="" title="Use the reference image’s aspect ratio">Source</button>
             <button type="button" id="reverse-aspect" title="Swap the crop’s width and height">Reverse</button>
           </div>
+          <label class="snap-option"><input id="snap-integers" type="checkbox">Snap X, Y and size to whole percentages</label>
           <div id="axes"></div>
           <div class="reset-row"><small>Position is % of available travel.</small><button id="reset">Reset</button></div>
         </fieldset>

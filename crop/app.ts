@@ -3,7 +3,7 @@ import type {CropPreset} from '../src/lib/crop/geometry.ts'
 
 import {aspectRatios, reverseRatio} from '../src/lib/crop/aspects.ts'
 import {entryForFile, supportedFilename} from '../src/lib/crop/entries.ts'
-import {defaultPreset} from '../src/lib/crop/geometry.ts'
+import {defaultPreset, snapPreset} from '../src/lib/crop/geometry.ts'
 import {PresetBook} from '../src/lib/crop/presets.ts'
 import {CropStage} from './CropStage.ts'
 import {LocalPresets} from './LocalPresets.ts'
@@ -38,6 +38,9 @@ const lastNames = new Map<string, string>
 const references = select('reference')
 const entries = select('entry')
 const presets = select('preset')
+const snap = input('snap-integers')
+const snapPreference = 'paintify-crop/snap-integers'
+const onGrid = (value: CropPreset) => snap.checked ? snapPreset(value) : value
 let reference = ''
 let entry = ''
 let name = 'default'
@@ -83,7 +86,8 @@ function chooseEntry(key: string, requested = lastNames.get(key)) {
   const fallback = book.get(key, 'default') ? 'default' : book.names(key).toSorted()[0] ?? 'default'
   name = requested && book.get(key, requested) ? requested : fallback
   lastNames.set(key, name)
-  preset = book.get(key, name) ?? defaultPreset()
+  // Browsing a saved preset previews the grid without overwriting its original precision.
+  preset = onGrid(book.get(key, name) ?? defaultPreset())
   element<HTMLFieldSetElement>('controls').disabled = !key
   element('surface').inert = !key
   button('copy').disabled = !key
@@ -94,9 +98,9 @@ function edit(next: CropPreset, typing?: HTMLInputElement) {
   if (!entry) {
     return
   }
-  preset = next
+  preset = onGrid(next)
   const firstEdit = !book.get(entry, name)
-  book.set(entry, name, next)
+  book.set(entry, name, preset)
   if (firstEdit) {
     updateNames()
   }
@@ -156,10 +160,12 @@ const axes = axisKeys.map(key => {
     [key]: range.valueAsNumber,
   }))
   number.addEventListener('input', () => {
-    if (number.value && number.validity.valid) {
+    const value = number.valueAsNumber
+    // A pasted fraction is a valid edit even when the native step is 1: snap it instead of discarding it.
+    if (Number.isFinite(value) && (snap.checked || (value >= 0 && value <= 100))) {
       edit({
         ...preset,
-        [key]: number.valueAsNumber,
+        [key]: value,
       }, number)
     }
   })
@@ -170,8 +176,26 @@ const axes = axisKeys.map(key => {
     number,
   }
 })
+function updateSnapControls() {
+  for (const {range, number} of axes) {
+    range.step = snap.checked ? '1' : '0.1'
+    number.step = snap.checked ? '1' : 'any'
+  }
+  element('nudge-unit').textContent = snap.checked ? 'percentage point' : 'pixel'
+}
+snap.addEventListener('change', () => {
+  updateSnapControls()
+  const next = onGrid(preset)
+  if (next !== preset) edit(next)
+  else chooseEntry(entry, name)
+  try {
+    localStorage.setItem(snapPreference, String(snap.checked))
+  } catch {
+    status('The snapping preference applies to this tab only because browser storage is unavailable.')
+  }
+})
 function render(typing?: HTMLInputElement) {
-  const box = stage.draw(preset)
+  const box = stage.draw(preset, snap.checked)
   const ratioValue = preset.ratio?.toString() ?? ''
   aspect.value = [...aspect.options].some(option => option.value === ratioValue) ? ratioValue : 'custom'
   for (const {control, value} of shortcuts) {
@@ -188,7 +212,7 @@ function render(typing?: HTMLInputElement) {
       field.title = locked ? 'The crop fills this axis.' : ''
     }
     range.value = String(preset[key])
-    if (typing !== number) {
+    if (typing !== number || (snap.checked && number.valueAsNumber !== preset[key])) {
       number.value = String(preset[key])
     }
   }
@@ -353,7 +377,10 @@ button('copy').addEventListener('click', async () => {
   }
 })
 button('export').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([`${JSON.stringify(book, null, 2)}\n`], {type: 'application/json'}))
+  const library = book.toJSON()
+  // Include the visible framing, without quantizing other entries or changing them on disk.
+  if (snap.checked && book.get(entry, name)) library[entry][name] = preset
+  const url = URL.createObjectURL(new Blob([`${JSON.stringify(library, null, 2)}\n`], {type: 'application/json'}))
   const link = document.createElement('a')
   link.href = url
   link.download = 'paintify-crops.json'
@@ -388,6 +415,7 @@ jsonFile.addEventListener('change', async () => {
 })
 
 try {
+  snap.checked = localStorage.getItem(snapPreference) === 'true'
   book.restore()
 } catch (error) {
   status(`Could not read saved presets: ${messageOf(error)}`, true)
@@ -403,5 +431,6 @@ window.addEventListener('storage', event => {
     status(`Could not read the changed preset: ${messageOf(error)}`, true)
   }
 })
+updateSnapControls()
 updateEntryList()
 chooseEntry('')

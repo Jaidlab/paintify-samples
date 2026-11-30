@@ -4,7 +4,7 @@ import {expect, test} from 'bun:test'
 
 import {aspectRatios, reverseRatio} from '#src/lib/crop/aspects.ts'
 import {entryForFile} from '#src/lib/crop/entries.ts'
-import {defaultPreset, moveTo, rectangle, resizeBy} from '#src/lib/crop/geometry.ts'
+import {defaultPreset, moveBy, moveTo, rectangle, resizeBy, snapPreset} from '#src/lib/crop/geometry.ts'
 import {PresetBook} from '#src/lib/crop/presets.ts'
 
 const source = {
@@ -15,6 +15,32 @@ const square = {
   ...defaultPreset(),
   ratio: 100,
 }
+
+test('snaps only the normalized size and position, preserving aspect and source mode', () => {
+  const original = {ratio: 16 / 9 * 100, size: 49.49, x: 24.5, y: 99.9}
+  const snapped = snapPreset(original)
+  expect(snapped).toEqual({ratio: original.ratio, size: 49, x: 25, y: 100})
+  expect(original.size).toBe(49.49)
+  expect(snapPreset(snapped)).toBe(snapped)
+  expect(snapPreset({size: 100.4, x: -0.8, y: 0.4})).toEqual({size: 100, x: 0, y: 0})
+})
+
+test('dragging crosses the nearest percent of travel and snapped nudges advance a whole grid step', () => {
+  const large = {width: 1600, height: 800}
+  const start = {...square, x: 48, y: 7, size: 50} // 1200 pixels of horizontal travel
+  expect(snapPreset(moveBy(large, start, 5.9, 0))).toEqual(start)
+  expect(snapPreset(moveBy(large, start, 6.1, 0))).toEqual({...start, x: 49})
+  expect(moveBy(large, start, 1, 0, 'percent')).toEqual({...start, x: 49})
+  expect(moveBy(large, start, 0, -10, 'percent')).toEqual({...start, y: 0})
+  expect(moveBy(source, square, 10, 10, 'percent')).toEqual({...square, x: 60}) // locked Y
+})
+
+test('corner drags snap size before solving for the nearest anchored integer position', () => {
+  const start = {...square, size: 40, x: 60, y: 80}
+  expect(resizeBy(source, start, 1.6, 1.6, true)).toEqual(start)
+  expect(resizeBy(source, start, 6.4, 6.4, true)).toEqual({...square, size: 42, x: 61, y: 83})
+  expect(resizeBy(source, start, 6.4, 6.4).size).toBe(41.6)
+})
 
 test('reverses named, custom and source aspect ratios in normal-crop units', () => {
   expect(reverseRatio(16 / 9 * 100)).toBe(9 / 16 * 100)

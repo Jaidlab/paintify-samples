@@ -1,6 +1,6 @@
 import type {CropPreset, Dimensions} from '../src/lib/crop/geometry.ts'
 
-import {defaultPreset, moveTo, rectangle, resizeBy} from '../src/lib/crop/geometry.ts'
+import {defaultPreset, moveBy, moveTo, rectangle, resizeBy} from '../src/lib/crop/geometry.ts'
 import {element} from './dom.ts'
 
 export class CropStage {
@@ -17,6 +17,7 @@ export class CropStage {
   private readonly preview = element<HTMLCanvasElement>('preview')
   private readonly source = element<HTMLCanvasElement>('source')
   private readonly surface = element('surface')
+  private snap = false
 
   constructor(private readonly change: (preset: CropPreset) => void) {
     this.surface.addEventListener('pointerdown', event => this.startDrag(event))
@@ -39,14 +40,21 @@ export class CropStage {
         return
       }
       event.preventDefault()
-      const box = rectangle(this.dimensions, this.preset)
       const by = event.shiftKey ? 10 : 1
-      this.change(moveTo(this.dimensions, this.preset, box.x + step[0] * by, box.y + step[1] * by))
+      const dx = step[0] * by
+      const dy = step[1] * by
+      if (this.snap) {
+        this.change(moveBy(this.dimensions, this.preset, dx, dy, 'percent'))
+      } else {
+        const box = rectangle(this.dimensions, this.preset)
+        this.change(moveTo(this.dimensions, this.preset, box.x + dx, box.y + dy))
+      }
     })
   }
 
-  draw(preset: CropPreset) {
+  draw(preset: CropPreset, snap: boolean) {
     this.preset = preset
+    this.snap = snap
     if (!this.dimensions) {
       return
     }
@@ -94,8 +102,7 @@ export class CropStage {
     const bounds = this.surface.getBoundingClientRect()
     const dx = (event.clientX - drag.x) * this.dimensions.width / bounds.width
     const dy = (event.clientY - drag.y) * this.dimensions.height / bounds.height
-    const box = rectangle(this.dimensions, drag.preset)
-    this.change(drag.resize ? resizeBy(this.dimensions, drag.preset, dx, dy) : moveTo(this.dimensions, drag.preset, box.x + dx, box.y + dy))
+    this.change(drag.resize ? resizeBy(this.dimensions, drag.preset, dx, dy, this.snap) : moveBy(this.dimensions, drag.preset, dx, dy))
   }
 
   private startDrag(event: PointerEvent) {

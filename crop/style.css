@@ -8,7 +8,7 @@
 body { margin: 0; }
 [hidden] { display: none !important; }
 button, select, input { font: inherit; color: inherit; }
-button, select, input:not([type=range]) { min-height: 2.35rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--field); padding: .35rem .65rem; }
+button, select, input:not([type=range], [type=checkbox]) { min-height: 2.35rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--field); padding: .35rem .65rem; }
 button { font-weight: 550; cursor: pointer; white-space: nowrap; }
 button:hover:enabled, select:hover:enabled { border-color: var(--soft); }
 button.accent { color: #212820; background: var(--lime); border-color: var(--lime); }
@@ -68,6 +68,8 @@ body.dragging .drop-veil { display: grid; }
 #aspect-shortcuts { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
 #aspect-shortcuts button { flex: 1 0 auto; min-height: 2rem; padding: .2rem .45rem; }
 #aspect-shortcuts [aria-pressed=true] { color: var(--lime); border-color: var(--lime); }
+.snap-option { display: flex; align-items: center; gap: .5rem; margin-top: .7rem; cursor: pointer; }
+.snap-option input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--lime); }
 fieldset { margin: .15rem 0 0; padding: .6rem 0 .7rem; min-width: 0; border: none; border-block: 1px solid var(--edge); }
 legend { color: var(--soft); padding: 0 .5rem 0 0; font-size: .75rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
 .axis { display: grid; grid-template-columns: 5.7rem minmax(0,1fr) 5.1rem; align-items: center; gap: .55rem; margin-top: .65rem; }
