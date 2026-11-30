@@ -16,9 +16,12 @@
     "url": "git+https://github.com/jaidlab/paintify-samples.git"
   },
   "scripts": {
-    "test": "bun test --max-concurrency 1 ./test"
+    "test": "bun test --max-concurrency 1 ./test",
+    "crop:build": "bun scripts/buildCrop.ts",
+    "crop:deploy": "bun run crop:build && bun scripts/deployCrop.ts"
   },
   "devDependencies": {
+    "@jsquash/jxl": "^1.3.0",
     "bun-types": "^1.4.0",
     "eslint": "^10.9.0",
     "eslint-config-jaid": "^26.0.0",

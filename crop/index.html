@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c1a">
+  <title>Crop desk · Paintify Samples</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><img src="./mark.svg" width="32" height="32" alt=""><b>Paintify</b><span class="slash">/</span> Samples</div>
+    <nav aria-label="Preset library"><button id="import">Import JSON</button><button id="export" disabled>Export library ↓</button></nav>
+  </header>
+  <main>
+    <h1>Crop desk<span>.</span></h1>
+    <p class="intro">Frame a sample once. Reuse its crop at any resolution.</p>
+    <p role="status" id="status" aria-live="polite"></p>
+    <div class="bench">
+      <section class="panel workspace" aria-label="Reference workspace">
+        <div class="bar">
+          <label class="reference">Reference image<select id="reference"><option value="">Choose a sample…</option></select></label>
+          <button id="browse" class="accent">Open files…</button>
+        </div>
+        <div class="stage" id="stage">
+          <div class="mat">
+            <div id="surface" tabindex="0" role="group" aria-label="Crop frame. Drag to move, drag the corner to resize or use the arrow keys to nudge." hidden>
+              <canvas id="source" aria-label="Source image"></canvas>
+              <div id="frame"><span id="handle" title="Resize crop"></span></div>
+            </div>
+          </div>
+          <div id="empty"><div class="drop-mark" aria-hidden="true">＋</div><h2>Drop a reference image</h2><p>PNG, WebP, JPEG XL or JPEG</p><p>Or choose a sample above.</p></div>
+          <div class="drop-veil" aria-hidden="true">Drop to open</div>
+        </div>
+        <div class="caption"><span id="filename">No reference loaded</span><span id="dimensions">–</span></div>
+        <div class="proof">
+          <div class="proof-image"><canvas id="preview" aria-label="Cropped image preview" hidden></canvas></div>
+          <div><h2>Crop preview</h2><output id="pixels">–</output><p>Drag the frame to move it or its corner to resize. Arrow keys nudge by one pixel; hold Shift for ten.</p></div>
+        </div>
+      </section>
+      <aside class="panel inspector" aria-label="Preset inspector">
+        <h2>Crop preset</h2>
+        <label>Entry<select id="entry"><option value="">Choose an entry…</option></select></label>
+        <div class="preset-row">
+          <label>Preset<select id="preset" disabled><option>default</option></select></label>
+          <button id="save-as" disabled>Save as…</button><button id="remove" disabled>Delete</button>
+        </div>
+        <fieldset id="controls" disabled>
+          <legend>Geometry</legend>
+          <div class="ratio-row">
+            <label>Aspect ratio<select id="aspect"><option value="">Source</option><option value="custom">Custom…</option></select></label>
+            <label>Ratio × 100<input id="ratio" type="number" min="0" step="any" placeholder="Source"></label>
+          </div>
+          <div id="axes"></div>
+          <div class="reset-row"><small>Position is % of available travel.</small><button id="reset">Reset</button></div>
+        </fieldset>
+        <div class="options-head"><h3>Normal-crop options</h3><button id="copy" disabled>Copy JSON</button></div>
+        <pre id="options">–</pre>
+        <p class="note" id="storage-note">Edits save in this browser. Export your library to keep a copy.</p>
+      </aside>
+    </div>
+  </main>
+  <input type="file" id="files" accept=".png,.webp,.jxl,.jpg,.jpeg,image/png,image/webp,image/jxl,image/jpeg" multiple hidden>
+  <input type="file" id="json-file" accept=".json,application/json" hidden>
+  <dialog id="name-dialog">
+    <form method="dialog"><h2>Save a named crop</h2><label>Preset name<input id="new-name" required autocomplete="off"></label>
+      <div class="dialog-actions"><button type="button" id="cancel-name">Cancel</button><button class="accent" value="save">Save preset</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
