@@ -8,9 +8,10 @@ export const aspectRatios = [[1, 1], [3, 2], [4, 3], [5, 4], [16, 9], [21, 9], [
   reverse: height / width,
 }))
 
-/** Emit a division expression that evaluates to the stored width/height ratio. */
+/** Emit the exact width/height ratio, using a plain 1 for square. */
 export function formatRatio(ratio: number): string {
   if (!Number.isFinite(ratio) || ratio <= 0) throw new RangeError('Expected a positive finite crop ratio.')
+  if (ratio === 1) return '1'
   for (const aspect of aspectRatios) {
     if (ratio === aspect.ratio) return `${aspect.width} / ${aspect.height}`
     if (ratio === aspect.reverse) return `${aspect.height} / ${aspect.width}`

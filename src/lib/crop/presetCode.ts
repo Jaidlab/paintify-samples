@@ -1,9 +1,16 @@
-import type {CropPreset} from './geometry.ts'
+import type {CropPreset, Dimensions} from './geometry.ts'
 import type {CropLibrary} from './presets.ts'
 
 import {formatRatio} from './aspects.ts'
 
 export const libraryHeader = '// paintify-crops: ratio = width / height'
+
+/** Omit a redundant override in the output, not in the stored preset: another reference can have a different aspect. */
+export function omitSourceRatio(preset: CropPreset, source?: Dimensions): CropPreset {
+  if (!source || preset.ratio !== source.width / source.height) return preset
+  const {ratio: _ratio, ...options} = preset
+  return options
+}
 
 /** A pasteable JS object literal, shared by the inspector, clipboard and ES module writer. */
 export function formatPreset({ratio, size, x, y}: CropPreset) {

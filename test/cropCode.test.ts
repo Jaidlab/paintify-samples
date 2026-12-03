@@ -2,18 +2,29 @@ import {expect, test} from 'bun:test'
 
 import {aspectRatios, formatRatio} from '#src/lib/crop/aspects.ts'
 import {defaultPreset} from '#src/lib/crop/geometry.ts'
-import {formatLibrary, formatPreset} from '#src/lib/crop/presetCode.ts'
+import {formatLibrary, formatPreset, omitSourceRatio} from '#src/lib/crop/presetCode.ts'
 import {readLibrary} from '#src/lib/crop/readLibrary.ts'
 
 test('writes aspect choices and their reverses as division, without freezing source mode', () => {
   for (const {width, height, ratio, reverse} of aspectRatios) {
-    expect(formatRatio(ratio)).toBe(`${width} / ${height}`)
-    expect(formatRatio(reverse)).toBe(`${height} / ${width}`)
+    expect(formatRatio(ratio)).toBe(width === height ? '1' : `${width} / ${height}`)
+    expect(formatRatio(reverse)).toBe(width === height ? '1' : `${height} / ${width}`)
   }
   expect(formatPreset(defaultPreset())).toBe('{size: 100, x: 50, y: 50}')
   expect(formatPreset({ratio: 4 / 3, size: 78.25, x: 0, y: 100})).toBe('{ratio: 4 / 3, size: 78.25, x: 0, y: 100}')
   expect(formatRatio(1.85)).toBe('37 / 20')
   expect(formatRatio(731 / 539)).toBe('731 / 539')
+})
+
+test('omits exactly matching source ratios in generated options without changing the saved framing', () => {
+  const square = {ratio: 1, size: 78.25, x: 23, y: 62}
+  const landscape = {width: 800, height: 600}
+  expect(formatPreset(omitSourceRatio(square, {width: 960, height: 960}))).toBe('{size: 78.25, x: 23, y: 62}')
+  expect(formatPreset(omitSourceRatio(square, landscape))).toBe('{ratio: 1, size: 78.25, x: 23, y: 62}')
+  expect(omitSourceRatio(square)).toBe(square)
+  expect(omitSourceRatio({...square, ratio: 4 / 3}, landscape)).not.toHaveProperty('ratio')
+  const near = {...square, ratio: 1.33333}
+  expect(omitSourceRatio(near, landscape)).toBe(near)
 })
 
 test('a generated ES module and its data-only import reproduce exactly the same named presets', async () => {

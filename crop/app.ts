@@ -5,7 +5,7 @@ import type {RatioUnits} from '../src/lib/crop/presets.ts'
 import {aspectRatios, reverseRatio} from '../src/lib/crop/aspects.ts'
 import {entryForFile, supportedFilename} from '../src/lib/crop/entries.ts'
 import {defaultPreset, snapPreset} from '../src/lib/crop/geometry.ts'
-import {formatLibrary, formatPreset} from '../src/lib/crop/presetCode.ts'
+import {formatLibrary, formatPreset, omitSourceRatio} from '../src/lib/crop/presetCode.ts'
 import {readLibrary} from '../src/lib/crop/readLibrary.ts'
 import {CropStage} from './CropStage.ts'
 import {LocalPresets} from './LocalPresets.ts'
@@ -49,6 +49,7 @@ let name = 'default'
 let preset = defaultPreset()
 let load: AbortController | undefined
 const stage = new CropStage(edit)
+const currentOptions = () => omitSourceRatio(preset, stage.dimensions)
 function groupOption(target: HTMLSelectElement, group: string, option: HTMLOptionElement) {
   let parent = [...target.querySelectorAll('optgroup')].find(item => item.label === group)
   if (!parent) {
@@ -218,7 +219,7 @@ function render(typing?: HTMLInputElement) {
       number.value = String(preset[key])
     }
   }
-  element('options').textContent = entry ? formatPreset(preset) : '–'
+  element('options').textContent = entry ? formatPreset(currentOptions()) : '–'
 }
 async function fetchSample(sample: Sample, signal: AbortSignal): Promise<Blob> {
   const response = await fetch(sample.url, {signal})
@@ -372,7 +373,7 @@ button('remove').addEventListener('click', () => {
 button('reset').addEventListener('click', () => edit(defaultPreset()))
 button('copy').addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(formatPreset(preset))
+    await navigator.clipboard.writeText(formatPreset(currentOptions()))
     status(`Copied normal-crop options for ${entry}.`)
   } catch {
     status('Clipboard unavailable. Select and copy the options shown in the inspector.', true)
@@ -380,8 +381,8 @@ button('copy').addEventListener('click', async () => {
 })
 button('export').addEventListener('click', () => {
   const library = book.toJSON()
-  // Include the visible framing, without quantizing other entries or changing them on disk.
-  if (snap.checked && book.get(entry, name)) library[entry][name] = preset
+  // Only the active framing has a known reference here. Leave unrelated stored presets untouched.
+  if (book.get(entry, name)) library[entry][name] = currentOptions()
   const url = URL.createObjectURL(new Blob([formatLibrary(library)], {type: 'text/javascript;charset=utf-8'}))
   const link = document.createElement('a')
   link.href = url

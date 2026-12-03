@@ -6,7 +6,7 @@
 
 Choose an aspect ratio, drag the frame to position it and drag its lower-right corner to resize it. The inspector also accepts exact numbers. `ratio` is width ÷ height: `1` means square, `4 / 3` means landscape and omitting it keeps the source aspect. Only `size` and `x`/`y` are percentages: size is relative to the largest fitting rectangle and position is relative to the remaining travel. The preview uses the vendored [normal-crop](https://github.com/Jaid/normal-crop/blob/99ffc4a18a364f91cdf43b6af85bc6c3cb62c079/src/main.ts) geometry, adapted to accept mathematical ratios.
 
-Edits autosave to the current entry and preset in this browser. **Save as…** keeps another framing. **Copy JavaScript** copies an object literal for `normalCrop({width, height, ...options})`. Ratios are division expressions rather than rounded decimals; **Source** omits `ratio`. **Export library** downloads `paintify-crops.js` as an ES module:
+Edits autosave to the current entry and preset in this browser. **Save as…** keeps another framing. **Copy JavaScript** copies an object literal for `normalCrop({width, height, ...options})`. The active preset’s output omits `ratio` in **Source** mode or when it exactly matches the reference image. Otherwise, square is `ratio: 1` and other ratios use division expressions. **Export library** downloads `paintify-crops.js` as an ES module:
 
 ```js
 // paintify-crops: ratio = width / height
