@@ -3,6 +3,7 @@ import {expect, test} from 'bun:test'
 import {aspectRatios, formatRatio} from '#src/lib/crop/aspects.ts'
 import {defaultPreset} from '#src/lib/crop/geometry.ts'
 import {formatLibrary, formatPreset, omitSourceRatio} from '#src/lib/crop/presetCode.ts'
+import {PresetBook} from '#src/lib/crop/presets.ts'
 import {readLibrary} from '#src/lib/crop/readLibrary.ts'
 
 test('writes aspect choices and their reverses as division, without freezing source mode', () => {
@@ -10,10 +11,20 @@ test('writes aspect choices and their reverses as division, without freezing sou
     expect(formatRatio(ratio)).toBe(width === height ? '1' : `${width} / ${height}`)
     expect(formatRatio(reverse)).toBe(width === height ? '1' : `${height} / ${width}`)
   }
-  expect(formatPreset(defaultPreset())).toBe('{size: 100, x: 50, y: 50}')
+  expect(formatPreset(defaultPreset())).toBe('{}')
   expect(formatPreset({ratio: 4 / 3, size: 78.25, x: 0, y: 100})).toBe('{ratio: 4 / 3, size: 78.25, x: 0, y: 100}')
   expect(formatRatio(1.85)).toBe('37 / 20')
   expect(formatRatio(731 / 539)).toBe('731 / 539')
+})
+
+test('writes only non-default options, preserving zeroes and fractional edits', () => {
+  const defaults = defaultPreset()
+  expect(formatPreset({...defaults, size: 0})).toBe('{size: 0}')
+  expect(formatPreset({...defaults, x: 0})).toBe('{x: 0}')
+  expect(formatPreset({...defaults, y: 49.9999})).toBe('{y: 49.9999}')
+  expect(formatPreset({...defaults, ratio: 1})).toBe('{ratio: 1}')
+  expect(formatPreset(omitSourceRatio({...defaults, ratio: 1}, {width: 800, height: 800}))).toBe('{}')
+  expect(formatPreset({...defaults, ratio: 16 / 9, size: 80, y: 20})).toBe('{ratio: 16 / 9, size: 80, y: 20}')
 })
 
 test('omits exactly matching source ratios in generated options without changing the saved framing', () => {
@@ -38,7 +49,8 @@ test('a generated ES module and its data-only import reproduce exactly the same 
   // Only test code generated from our fixtures with the native runtime; uploaded modules are never executed by the app.
   const {default: nativeLibrary} = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
   expect(Object.hasOwn(nativeLibrary, '__proto__')).toBe(true)
-  expect(nativeLibrary).toEqual(library)
+  expect(nativeLibrary['input/hey_guys']['__proto__']).toEqual({})
+  expect(PresetBook.fromData(nativeLibrary).toJSON()).toEqual(library)
   expect((await readLibrary(code, async () => { throw new Error('Units are already declared.') })).toJSON()).toEqual(library)
 })
 
