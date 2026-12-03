@@ -13,11 +13,11 @@ const source = {
 }
 const square = {
   ...defaultPreset(),
-  ratio: 100,
+  ratio: 1,
 }
 
 test('snaps only the normalized size and position, preserving aspect and source mode', () => {
-  const original = {ratio: 16 / 9 * 100, size: 49.49, x: 24.5, y: 99.9}
+  const original = {ratio: 16 / 9, size: 49.49, x: 24.5, y: 99.9}
   const snapped = snapPreset(original)
   expect(snapped).toEqual({ratio: original.ratio, size: 49, x: 25, y: 100})
   expect(original.size).toBe(49.49)
@@ -42,12 +42,12 @@ test('corner drags snap size before solving for the nearest anchored integer pos
   expect(resizeBy(source, start, 6.4, 6.4).size).toBe(41.6)
 })
 
-test('reverses named, custom and source aspect ratios in normal-crop units', () => {
-  expect(reverseRatio(16 / 9 * 100)).toBe(9 / 16 * 100)
-  expect(reverseRatio(2 / 3 * 100)).toBe(150)
+test('reverses named, custom and source ratios as width divided by height', () => {
+  expect(reverseRatio(16 / 9)).toBe(9 / 16)
+  expect(reverseRatio(2 / 3)).toBe(3 / 2)
   for (const {ratio} of aspectRatios) expect(reverseRatio(reverseRatio(ratio))).toBe(ratio)
-  expect(reverseRatio(250, source)).toBe(40)
-  expect(reverseRatio(undefined, source)).toBe(2 / 3 * 100)
+  expect(reverseRatio(2.5, source)).toBe(0.4)
+  expect(reverseRatio(undefined, source)).toBe(2 / 3)
   expect(reverseRatio(undefined)).toBeUndefined()
   expect(reverseRatio(Number.MIN_VALUE)).toBeUndefined()
 })
@@ -109,7 +109,7 @@ test('moves relative to available travel and retains position on a locked axis',
   }
   const wide = {
     ...square,
-    ratio: 16 / 9 * 100,
+    ratio: 16 / 9,
     y: 100,
   }
   expect(rectangle(portrait, wide)).toEqual({
@@ -154,9 +154,9 @@ test('maps generated filenames to entries without losing dotted names or conflat
   expect(entryForFile('other.name.WEBP', samples)).toBe('local/other.name')
 })
 test('round-trips a named library and expands normal-crop position fallbacks', () => {
-  const book = PresetBook.parse('{"input/pet":{"wide":{"ratio":200,"position":85,"y":10},"full":{}}}')
+  const book = PresetBook.parse('{"input/pet":{"wide":{"ratio":2,"position":85,"y":10},"full":{}}}')
   expect(book.get('input/pet', 'wide')).toEqual({
-    ratio: 200,
+    ratio: 2,
     size: 100,
     x: 85,
     y: 10,

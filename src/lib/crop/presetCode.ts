@@ -3,6 +3,8 @@ import type {CropLibrary} from './presets.ts'
 
 import {formatRatio} from './aspects.ts'
 
+export const libraryHeader = '// paintify-crops: ratio = width / height'
+
 /** A pasteable JS object literal, shared by the inspector, clipboard and ES module writer. */
 export function formatPreset({ratio, size, x, y}: CropPreset) {
   const aspect = ratio === undefined ? '' : `ratio: ${formatRatio(ratio)}, `
@@ -15,7 +17,7 @@ function propertyName(name: string) {
 }
 
 export function formatLibrary(library: CropLibrary) {
-  const lines = ['export default {']
+  const lines = [libraryHeader, 'export default {']
   for (const [entry, presets] of Object.entries(library)) {
     lines.push(`  ${propertyName(entry)}: {`)
     for (const [name, preset] of Object.entries(presets)) {

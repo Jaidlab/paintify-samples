@@ -1,5 +1,6 @@
 import type {Sample} from '../src/lib/crop/entries.ts'
 import type {CropPreset} from '../src/lib/crop/geometry.ts'
+import type {RatioUnits} from '../src/lib/crop/presets.ts'
 
 import {aspectRatios, reverseRatio} from '../src/lib/crop/aspects.ts'
 import {entryForFile, supportedFilename} from '../src/lib/crop/entries.ts'
@@ -125,7 +126,7 @@ const reverse = button('reverse-aspect')
 reverse.addEventListener('click', () => {
   const inverse = reverseRatio(preset.ratio, stage.dimensions)
   // A square is unchanged; in particular don’t freeze a square Source preset at 1:1.
-  if (inverse !== undefined && inverse !== 100) setRatio(inverse)
+  if (inverse !== undefined && inverse !== 1) setRatio(inverse)
 })
 aspect.addEventListener('change', () => {
   if (aspect.value === 'custom') {
@@ -389,6 +390,17 @@ button('export').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 })
 const libraryFile = input('library-file')
+function chooseImportRatioUnits(): Promise<RatioUnits> {
+  const dialog = element<HTMLDialogElement>('ratio-units-dialog')
+  dialog.returnValue = 'cancel'
+  return new Promise((resolve, reject) => {
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue === 'aspect' || dialog.returnValue === 'percent') resolve(dialog.returnValue)
+      else reject(new DOMException('Import canceled.', 'AbortError'))
+    }, {once: true})
+    dialog.showModal()
+  })
+}
 button('import').addEventListener('click', () => libraryFile.click())
 libraryFile.addEventListener('change', async () => {
   const file = libraryFile.files?.[0]
@@ -397,7 +409,7 @@ libraryFile.addEventListener('change', async () => {
     return
   }
   try {
-    const imported = await readLibrary(await file.text())
+    const imported = await readLibrary(await file.text(), chooseImportRatioUnits)
     const keys = imported.keys()
     if (!keys.length) {
       throw new Error('The file contains no named presets.')
@@ -411,6 +423,7 @@ libraryFile.addEventListener('change', async () => {
     chooseEntry(entry || keys[0])
     status(`Imported presets for ${keys.length} ${keys.length === 1 ? 'entry' : 'entries'}.`)
   } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') return
     status(`Could not import presets: ${messageOf(error)}`, true)
   }
 })

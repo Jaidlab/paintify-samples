@@ -2,7 +2,14 @@ import type {CropPreset} from '../src/lib/crop/geometry.ts'
 
 import {parsePreset, PresetBook} from '../src/lib/crop/presets.ts'
 
-const prefix = 'paintify-crop/preset/'
+const prefix = 'paintify-crop/v2/preset/'
+const percentPrefix = 'paintify-crop/preset/'
+
+function parsePair(text: string) {
+  const pair: unknown = JSON.parse(text)
+  if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(part => typeof part === 'string' && part.trim())) throw new Error('Invalid stored preset key.')
+  return pair as [string, string]
+}
 
 /** Different tabs can edit different entries without writing stale copies of the entire library. */
 export class LocalPresets extends PresetBook {
@@ -12,29 +19,38 @@ export class LocalPresets extends PresetBook {
   constructor(private readonly reportWrite: (ok: boolean) => void) { super() }
 
   restore() {
+    const obsolete: string[] = []
     for (let index = 0; index < localStorage.length; index++) {
       const key = localStorage.key(index)
       if (key?.startsWith(prefix)) this.receive(key, localStorage.getItem(key))
+      else if (key?.startsWith(percentPrefix)) obsolete.push(key)
+    }
+    // Load new records first, so an interrupted migration never replaces a newer edit or converts it twice.
+    for (const key of obsolete) {
+      const [entry, name] = parsePair(key.slice(percentPrefix.length))
+      const text = localStorage.getItem(key)
+      if (text !== null && !this.get(entry, name)) this.set(entry, name, parsePreset(JSON.parse(text), 'percent'))
     }
     // Keep presets made with the initial single-record deployment, if any.
     const oldKey = 'paintify-crop.presets.v1'
     const old = localStorage.getItem(oldKey)
     if (old) {
-      const imported = PresetBook.parse(old)
+      const imported = PresetBook.parse(old, 'percent')
       for (const entry of imported.keys()) {
         for (const name of imported.names(entry)) {
           if (!this.get(entry, name)) this.set(entry, name, imported.get(entry, name)!)
         }
       }
-      if (this.flush()) localStorage.removeItem(oldKey)
+      obsolete.push(oldKey)
+    }
+    if (obsolete.length && this.flush()) {
+      for (const key of obsolete) localStorage.removeItem(key)
     }
   }
 
   receive(key: string, text: string | null) {
     if (!key.startsWith(prefix) || this.pending.has(key)) return false
-    const pair: unknown = JSON.parse(key.slice(prefix.length))
-    if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(part => typeof part === 'string' && part.trim())) throw new Error('Invalid stored preset key.')
-    const [entry, name] = pair as [string, string]
+    const [entry, name] = parsePair(key.slice(prefix.length))
     if (text === null) super.remove(entry, name)
     else super.set(entry, name, parsePreset(JSON.parse(text)))
     return true

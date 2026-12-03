@@ -7,13 +7,13 @@ import {readLibrary} from '#src/lib/crop/readLibrary.ts'
 
 test('writes aspect choices and their reverses as division, without freezing source mode', () => {
   for (const {width, height, ratio, reverse} of aspectRatios) {
-    expect(formatRatio(ratio)).toBe(`${width} / ${height} * 100`)
-    expect(formatRatio(reverse)).toBe(`${height} / ${width} * 100`)
+    expect(formatRatio(ratio)).toBe(`${width} / ${height}`)
+    expect(formatRatio(reverse)).toBe(`${height} / ${width}`)
   }
   expect(formatPreset(defaultPreset())).toBe('{size: 100, x: 50, y: 50}')
-  expect(formatPreset({ratio: 4 / 3 * 100, size: 78.25, x: 0, y: 100})).toBe('{ratio: 4 / 3 * 100, size: 78.25, x: 0, y: 100}')
-  expect(formatRatio(185)).toBe('37 / 20 * 100')
-  expect(formatRatio(731 / 539 * 100)).toBe('731 / 539 * 100')
+  expect(formatPreset({ratio: 4 / 3, size: 78.25, x: 0, y: 100})).toBe('{ratio: 4 / 3, size: 78.25, x: 0, y: 100}')
+  expect(formatRatio(1.85)).toBe('37 / 20')
+  expect(formatRatio(731 / 539)).toBe('731 / 539')
 })
 
 test('a generated ES module and its data-only import reproduce exactly the same named presets', async () => {
@@ -28,14 +28,25 @@ test('a generated ES module and its data-only import reproduce exactly the same 
   const {default: nativeLibrary} = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
   expect(Object.hasOwn(nativeLibrary, '__proto__')).toBe(true)
   expect(nativeLibrary).toEqual(library)
-  expect((await readLibrary(code)).toJSON()).toEqual(library)
+  expect((await readLibrary(code, async () => { throw new Error('Units are already declared.') })).toJSON()).toEqual(library)
 })
 
 test('imports old JSON backups and hand-formatted exported modules through the same schema', async () => {
   const legacy = await readLibrary('\uFEFF {"input/pet":{"wide":{"ratio":150,"position":35}}}')
-  const module = await readLibrary(`// Saved framing\nexport default { 'input/pet': {wide: {ratio: (3 / 2) * 100, position: 35,},},};`)
+  const module = await readLibrary(`// Saved framing\nexport default { 'input/pet': {wide: {ratio: 3 / 2, position: 35,},},};`)
   expect(module.toJSON()).toEqual(legacy.toJSON())
-  expect(module.get('input/pet', 'wide')).toEqual({ratio: 150, size: 100, x: 35, y: 35})
+  expect(module.get('input/pet', 'wide')).toEqual({ratio: 1.5, size: 100, x: 35, y: 35})
+})
+
+test('uses the selected import units for unmarked JS, never the magnitude of the ratio', async () => {
+  const js = 'export default {pet: {landscape: {ratio: 4 / 3 * 100}, narrow: {ratio: 1 / 2}, full: {size: 72.75}}}'
+  const previous = await readLibrary(js, async () => 'percent')
+  const current = await readLibrary(js, async () => 'aspect')
+  expect(previous.get('pet', 'landscape')?.ratio).toBe(4 / 3)
+  expect(current.get('pet', 'landscape')?.ratio).toBe(4 / 3 * 100)
+  expect(previous.get('pet', 'narrow')?.ratio).toBe(0.005)
+  expect(current.get('pet', 'narrow')?.ratio).toBe(0.5)
+  expect(previous.get('pet', 'full')).toEqual({size: 72.75, x: 50, y: 50})
 })
 
 test('rejects non-data JavaScript, invalid numbers and out-of-schema options', async () => {

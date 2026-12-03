@@ -5,6 +5,7 @@ export type Dimensions = {
   width: number
 }
 export type CropPreset = {
+  /** Width divided by height; omit to keep the reference image’s aspect. */
   ratio?: number
   size: number
   x: number
@@ -60,7 +61,7 @@ export function moveBy(source: Dimensions, preset: CropPreset, dx: number, dy: n
 /** Drag the lower-right corner along the chosen aspect ratio, keeping the other corner anchored. */
 export function resizeBy(source: Dimensions, preset: CropPreset, dx: number, dy: number, snap = false): CropPreset {
   const box = rectangle(source, preset)
-  const aspect = preset.ratio === undefined ? source.width / source.height : preset.ratio / 100
+  const aspect = preset.ratio ?? source.width / source.height
   const w = Math.min(source.width, source.height * aspect)
   const h = Math.min(source.height, source.width / aspect)
   const delta = (dx * w + dy * h) / (w * w + h * h)

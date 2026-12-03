@@ -1,11 +1,14 @@
 import type {CropPreset} from './geometry.ts'
 
+import {fromPercentRatio} from './aspects.ts'
 import {defaultPreset} from './geometry.ts'
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const allowed = new Set(['ratio', 'size', 'position', 'x', 'y'])
 
-export function parsePreset(value: unknown): CropPreset {
+export type RatioUnits = 'aspect' | 'percent'
+
+export function parsePreset(value: unknown, units: RatioUnits = 'aspect'): CropPreset {
   if (!isRecord(value)) {
     throw new Error('Expected normal-crop options.')
   }
@@ -20,7 +23,7 @@ export function parsePreset(value: unknown): CropPreset {
   const {size, x, y, position, ratio} = value as Partial<CropPreset> & {position?: number}
   const defaults = defaultPreset()
   return {
-    ...ratio === undefined ? {} : {ratio},
+    ...ratio === undefined ? {} : {ratio: units === 'percent' ? fromPercentRatio(ratio) : ratio},
     size: size ?? defaults.size,
     x: x ?? position ?? defaults.x,
     y: y ?? position ?? defaults.y,
@@ -31,11 +34,11 @@ export type CropLibrary = Record<string, Record<string, CropPreset>>
 
 /** Entry key → preset name → normal-crop options (never pixel coordinates). */
 export class PresetBook {
-  static parse(text: string) {
-    return PresetBook.fromData(JSON.parse(text))
+  static parse(text: string, units: RatioUnits = 'aspect') {
+    return PresetBook.fromData(JSON.parse(text), units)
   }
 
-  static fromData(data: unknown) {
+  static fromData(data: unknown, units: RatioUnits = 'aspect') {
     if (!isRecord(data)) {
       throw new Error('Expected a library object keyed by sample entry.')
     }
@@ -48,7 +51,7 @@ export class PresetBook {
         if (!name.trim()) {
           throw new Error(`Missing preset name in “${entry}”.`)
         }
-        book.set(entry, name, parsePreset(preset))
+        book.set(entry, name, parsePreset(preset, units))
       }
     }
     return book

@@ -51,7 +51,7 @@
           <legend>Geometry</legend>
           <div class="ratio-row">
             <label>Aspect ratio<select id="aspect"><option value="">Source</option><option value="custom">Custom…</option></select></label>
-            <label>Ratio × 100<input id="ratio" type="number" min="0" step="any" placeholder="Source"></label>
+            <label>Width ÷ height<input id="ratio" type="number" min="0" step="any" placeholder="Source"></label>
           </div>
           <div id="aspect-shortcuts" role="group" aria-label="Aspect ratio shortcuts">
             <button type="button" value="16:9">16:9</button>
@@ -72,6 +72,12 @@
   </main>
   <input type="file" id="files" accept=".png,.webp,.jxl,.jpg,.jpeg,image/png,image/webp,image/jxl,image/jpeg" multiple hidden>
   <input type="file" id="library-file" accept=".js,.mjs,.json,text/javascript,application/javascript,application/json" hidden>
+  <dialog id="ratio-units-dialog" aria-labelledby="ratio-units-heading">
+    <form method="dialog"><h2 id="ratio-units-heading">Which ratio units?</h2>
+      <p>This file doesn’t specify its units. Choose width ÷ height for mathematical ratios (square = 1) or legacy % for older Crop desk exports (square = 100).</p>
+      <div class="dialog-actions"><button value="cancel">Cancel</button><button value="percent">Legacy %</button><button value="aspect" class="accent" autofocus>Width ÷ height</button></div>
+    </form>
+  </dialog>
   <dialog id="name-dialog">
     <form method="dialog"><h2>Save a named crop</h2><label>Preset name<input id="new-name" required autocomplete="off"></label>
       <div class="dialog-actions"><button type="button" id="cancel-name">Cancel</button><button class="accent" value="save">Save preset</button></div>

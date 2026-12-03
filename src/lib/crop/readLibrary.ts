@@ -1,5 +1,7 @@
 import type {AnyNode, ObjectExpression, Property} from 'acorn'
+import type {RatioUnits} from './presets.ts'
 
+import {libraryHeader} from './presetCode.ts'
 import {PresetBook} from './presets.ts'
 
 function numberValue(node: AnyNode): number {
@@ -39,14 +41,19 @@ function objectValue(node: ObjectExpression): Record<string, unknown> {
 }
 
 /** Read the data in a downloaded module without importing or executing the selected file. */
-export async function readLibrary(text: string) {
+export async function readLibrary(text: string, unitsForUnmarked?: () => Promise<RatioUnits>) {
   const source = text.trimStart()
-  if (source.startsWith('{')) return PresetBook.parse(source) // Earlier JSON exports remain valid backups.
+  if (source.startsWith('{')) return PresetBook.parse(source, 'percent') // Crop desk only exported JSON before switching units.
   const {parse} = await import('acorn')
   const {body} = parse(source, {ecmaVersion: 'latest', sourceType: 'module'})
   const [statement] = body
   if (body.length !== 1 || statement?.type !== 'ExportDefaultDeclaration' || statement.declaration.type !== 'ObjectExpression') {
     throw new Error('Expected a preset library module with a single “export default {…}”.')
   }
-  return PresetBook.fromData(objectValue(statement.declaration))
+  const data = objectValue(statement.declaration)
+  const book = PresetBook.fromData(data)
+  if (!unitsForUnmarked || source.split('\n', 1)[0].trimEnd() === libraryHeader) return book
+  const hasRatio = book.keys().some(entry => book.names(entry).some(name => book.get(entry, name)?.ratio !== undefined))
+  if (hasRatio && await unitsForUnmarked() === 'percent') return PresetBook.fromData(data, 'percent')
+  return book
 }

@@ -84,6 +84,8 @@ pre { color: var(--lime); font: .8rem/1.5 ui-monospace, monospace; background: v
 dialog { padding: 1.2rem; width: min(22rem, 94vw); color: var(--text); }
 dialog::backdrop { background: #101310b8; }
 dialog label { margin-block: 1rem; }
+#ratio-units-dialog p { margin-block: .8rem 1rem; }
+#ratio-units-dialog .dialog-actions { flex-wrap: wrap; }
 .dialog-actions { justify-content: end; }
 @media (max-width: 820px) {
   .bench { grid-template-columns: 1fr; }

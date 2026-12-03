@@ -16,15 +16,8 @@ type Fields = {
    */
   position: number
   /**
-   * Width ratio of the output
-   * Example ratios:
-   * square = 100
-   * 2.39:1 = 239
-   * 21:9 = 233.33
-   * 1.85:1 = 185
-   * 16:9 = 177.77
-   * 3:2 = 150
-   * 4:3 = 133.33
+   * Width divided by height, e.g. 1 for square or 16 / 9 for widescreen.
+   * This copy of normal-crop uses mathematical aspect ratios rather than percentages.
    */
   ratio: number
   /**
@@ -77,7 +70,7 @@ type CropData = {
 }
 const calculateCropData = (options: Options): CropData => {
   const inputRatio = options.width / options.height
-  const outputRatio = options.ratio ? options.ratio / 100 : inputRatio
+  const outputRatio = options.ratio ?? inputRatio
   const size = options.size ?? 100
   let normalSize = size / 100
   if (normalSize <= 0) {
