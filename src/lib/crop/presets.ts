@@ -27,12 +27,17 @@ export function parsePreset(value: unknown): CropPreset {
   }
 }
 
-/** Portable JSON: entry key → preset name → normal-crop options (never pixel coordinates). */
+export type CropLibrary = Record<string, Record<string, CropPreset>>
+
+/** Entry key → preset name → normal-crop options (never pixel coordinates). */
 export class PresetBook {
   static parse(text: string) {
-    const data: unknown = JSON.parse(text)
+    return PresetBook.fromData(JSON.parse(text))
+  }
+
+  static fromData(data: unknown) {
     if (!isRecord(data)) {
-      throw new Error('Expected a JSON object keyed by sample entry.')
+      throw new Error('Expected a library object keyed by sample entry.')
     }
     const book = new PresetBook
     for (const [entry, presets] of Object.entries(data)) {
@@ -83,7 +88,7 @@ export class PresetBook {
     this.entries.set(entry, presets)
   }
 
-  toJSON() {
+  toJSON(): CropLibrary {
     return Object.fromEntries([...this.entries].map(([entry, presets]) => [entry, Object.fromEntries(presets)]))
   }
 }

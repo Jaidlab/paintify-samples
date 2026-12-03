@@ -12,7 +12,7 @@
 <body>
   <header class="mast">
     <div class="brand"><img src="./mark.svg" width="32" height="32" alt=""><b>Paintify</b><span class="slash">/</span> Samples</div>
-    <nav aria-label="Preset library"><button id="import">Import JSON</button><button id="export" disabled>Export library ↓</button></nav>
+    <nav aria-label="Preset library"><button id="import" title="Open a JavaScript library or an earlier JSON backup">Import library</button><button id="export" title="Download paintify-crops.js" disabled>Export library ↓</button></nav>
   </header>
   <main>
     <h1>Crop desk<span>.</span></h1>
@@ -55,7 +55,7 @@
           </div>
           <div id="aspect-shortcuts" role="group" aria-label="Aspect ratio shortcuts">
             <button type="button" value="16:9">16:9</button>
-            <button type="button" value="2:3">2:3</button>
+            <button type="button" value="4:3">4:3</button>
             <button type="button" value="1:1">1:1</button>
             <button type="button" value="" title="Use the reference image’s aspect ratio">Source</button>
             <button type="button" id="reverse-aspect" title="Swap the crop’s width and height">Reverse</button>
@@ -64,14 +64,14 @@
           <div id="axes"></div>
           <div class="reset-row"><small>Position is % of available travel.</small><button id="reset">Reset</button></div>
         </fieldset>
-        <div class="options-head"><h3>Normal-crop options</h3><button id="copy" disabled>Copy JSON</button></div>
+        <div class="options-head"><h3>Normal-crop options</h3><button id="copy" disabled>Copy JavaScript</button></div>
         <pre id="options">–</pre>
         <p class="note" id="storage-note">Edits save in this browser. Export your library to keep a copy.</p>
       </aside>
     </div>
   </main>
   <input type="file" id="files" accept=".png,.webp,.jxl,.jpg,.jpeg,image/png,image/webp,image/jxl,image/jpeg" multiple hidden>
-  <input type="file" id="json-file" accept=".json,application/json" hidden>
+  <input type="file" id="library-file" accept=".js,.mjs,.json,text/javascript,application/javascript,application/json" hidden>
   <dialog id="name-dialog">
     <form method="dialog"><h2>Save a named crop</h2><label>Preset name<input id="new-name" required autocomplete="off"></label>
       <div class="dialog-actions"><button type="button" id="cancel-name">Cancel</button><button class="accent" value="save">Save preset</button></div>

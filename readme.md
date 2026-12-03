@@ -6,15 +6,17 @@
 
 Choose an aspect ratio, drag the frame to position it and drag its lower-right corner to resize it. The inspector also accepts exact numbers. The preview uses [normal-crop](https://github.com/Jaid/normal-crop/blob/main/src/main.ts): `ratio` is width ÷ height × 100 (omit for source aspect), `size` is a percentage of the largest fitting rectangle and `x`/`y` are percentages of the remaining travel, not of the source dimensions. The MIT implementation is vendored unmodified at revision `99ffc4a` so building does not require access to another repository.
 
-Edits autosave to the current entry and preset in this browser. **Save as…** keeps another framing. **Copy JSON** copies just the options for `normalCrop({width, height, ...options})`. **Export library** downloads `paintify-crops.json`; **Import JSON** merges that file and asks before replacing matching names. For example:
+Edits autosave to the current entry and preset in this browser. **Save as…** keeps another framing. **Copy JavaScript** copies an object literal for `normalCrop({width, height, ...options})`. Ratios are division expressions rather than rounded decimals; **Source** omits `ratio`. **Export library** downloads `paintify-crops.js` as an ES module:
 
-```json
-{
+```js
+export default {
   "input/hey_guys": {
-    "square": {"ratio": 100, "size": 80, "x": 50, "y": 35}
-  }
+    landscape: {ratio: 4 / 3 * 100, size: 80, x: 50, y: 35},
+  },
 }
 ```
+
+**Import library** reads this data-only module or an earlier JSON backup and asks before replacing matching names. It parses object literals and numeric fractions without executing code from the file.
 
 Dropped images stay in the tab. JPEG XL falls back to a self-hosted WASM decoder in a worker when native decoding is unavailable. Presets do not overwrite the images or change generation settings in `src/input.yml`.
 

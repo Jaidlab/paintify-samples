@@ -4,7 +4,8 @@ import type {CropPreset} from '../src/lib/crop/geometry.ts'
 import {aspectRatios, reverseRatio} from '../src/lib/crop/aspects.ts'
 import {entryForFile, supportedFilename} from '../src/lib/crop/entries.ts'
 import {defaultPreset, snapPreset} from '../src/lib/crop/geometry.ts'
-import {PresetBook} from '../src/lib/crop/presets.ts'
+import {formatLibrary, formatPreset} from '../src/lib/crop/presetCode.ts'
+import {readLibrary} from '../src/lib/crop/readLibrary.ts'
 import {CropStage} from './CropStage.ts'
 import {LocalPresets} from './LocalPresets.ts'
 import {decodeImage} from './decode.ts'
@@ -216,7 +217,7 @@ function render(typing?: HTMLInputElement) {
       number.value = String(preset[key])
     }
   }
-  element('options').textContent = entry ? JSON.stringify(preset) : '–'
+  element('options').textContent = entry ? formatPreset(preset) : '–'
 }
 async function fetchSample(sample: Sample, signal: AbortSignal): Promise<Blob> {
   const response = await fetch(sample.url, {signal})
@@ -370,7 +371,7 @@ button('remove').addEventListener('click', () => {
 button('reset').addEventListener('click', () => edit(defaultPreset()))
 button('copy').addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(JSON.stringify(preset))
+    await navigator.clipboard.writeText(formatPreset(preset))
     status(`Copied normal-crop options for ${entry}.`)
   } catch {
     status('Clipboard unavailable. Select and copy the options shown in the inspector.', true)
@@ -380,23 +381,23 @@ button('export').addEventListener('click', () => {
   const library = book.toJSON()
   // Include the visible framing, without quantizing other entries or changing them on disk.
   if (snap.checked && book.get(entry, name)) library[entry][name] = preset
-  const url = URL.createObjectURL(new Blob([`${JSON.stringify(library, null, 2)}\n`], {type: 'application/json'}))
+  const url = URL.createObjectURL(new Blob([formatLibrary(library)], {type: 'text/javascript;charset=utf-8'}))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'paintify-crops.json'
+  link.download = 'paintify-crops.js'
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 })
-const jsonFile = input('json-file')
-button('import').addEventListener('click', () => jsonFile.click())
-jsonFile.addEventListener('change', async () => {
-  const file = jsonFile.files?.[0]
-  jsonFile.value = ''
+const libraryFile = input('library-file')
+button('import').addEventListener('click', () => libraryFile.click())
+libraryFile.addEventListener('change', async () => {
+  const file = libraryFile.files?.[0]
+  libraryFile.value = ''
   if (!file) {
     return
   }
   try {
-    const imported = PresetBook.parse(await file.text())
+    const imported = await readLibrary(await file.text())
     const keys = imported.keys()
     if (!keys.length) {
       throw new Error('The file contains no named presets.')

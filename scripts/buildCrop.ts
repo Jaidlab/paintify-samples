@@ -18,6 +18,7 @@ await Bun.build({
   entrypoints: ['app.ts', 'jxl.worker.ts'].map(file => path.join(app, file)),
   target: 'browser',
   format: 'esm',
+  splitting: true, // Fetch the JavaScript parser only when importing a module.
   minify: true,
   outdir,
 })
@@ -27,6 +28,8 @@ for (const file of ['index.html', 'style.css', 'mark.svg']) {
 const jxl = path.dirname(Bun.resolveSync('@jsquash/jxl/package.json', root))
 await copyFile(path.join(jxl, 'codec/dec/jxl_dec.wasm'), path.join(outdir, 'jxl_dec.wasm'))
 await copyFile(path.join(jxl, 'LICENSE'), path.join(outdir, 'licenses/jsquash.txt'))
+const acorn = path.dirname(Bun.resolveSync('acorn/package.json', root))
+await copyFile(path.join(acorn, 'LICENSE'), path.join(outdir, 'licenses/acorn.txt'))
 await copyFile(path.join(root, 'src/lib/crop/vendor/normal-crop/license.txt'), path.join(outdir, 'licenses/normal-crop.txt'))
 // Only publish source images. Never copy generation traces, configuration or the workspace wholesale.
 const samples: Array<Sample> = []
