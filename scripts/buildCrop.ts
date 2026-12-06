@@ -1,7 +1,7 @@
 import {copyFile, mkdir, rm} from 'node:fs/promises'
 import path from 'node:path'
 
-import {readCorpusCatalog} from './cropCatalog.ts'
+import {publishCorpusCatalog} from './cropCatalog.ts'
 
 const root = path.resolve(import.meta.dir, '..')
 const app = path.join(root, 'crop')
@@ -31,11 +31,6 @@ await copyFile(path.join(root, 'src/lib/crop/vendor/normal-crop/license.txt'), p
 // Only publish source images. Never copy generation traces, configuration or the workspace wholesale.
 const corpus = path.join(root, 'src/corpus')
 const target = path.join(outdir, 'samples/corpus')
-const samples = await readCorpusCatalog(corpus)
-await mkdir(target, {recursive: true})
-for (const sample of samples) {
-  const id = sample.key.slice('corpus/'.length)
-  await copyFile(path.join(corpus, id, 'image.jxl'), path.join(target, sample.filename))
-}
+const samples = await publishCorpusCatalog(corpus, target, path.join(root, 'out/cache/corpus'))
 await Bun.write(path.join(outdir, 'entries.json'), JSON.stringify(samples))
 console.log(`Built crop desk with ${samples.length} sample originals in dist/crop.`)

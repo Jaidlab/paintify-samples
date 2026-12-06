@@ -12,7 +12,7 @@ Muse Image 1.0 uses a fixed 2.56 MP output budget (1600 × 1600 for square image
 
 ## Corpus inputs
 
-By default, `bun run build` reads each complete `src/corpus/<id>/{image.jxl,meta.ts}` entry. The directory ID is the input name for `--only-image` and generated filenames. The default-exported metadata may specify a crop in normal-crop units, for example:
+By default, `bun run build` reads entries from `src/corpus/<id>/meta.ts`. Each entry needs either an optional local `image.jxl` or a direct HTTP(S) image URL in its metadata `source` field. The directory ID is the input name for `--only-image` and generated filenames. The default-exported metadata may specify a crop in normal-crop units, for example:
 
 ```ts
 export default {
@@ -22,7 +22,9 @@ export default {
 }
 ```
 
-The original stays unchanged. On load, `djxl` decodes the JPEG XL and the same pixel geometry as the crop desk is used to extract the crop (the whole image if no crop is specified). Each model receives the resulting lossless PNG, and the cropped dimensions determine the output aspect ratio unless explicitly overridden.
+A local `image.jxl` takes precedence. If it is absent, the source is fetched only when the entry is needed and the original response bytes are saved at `out/cache/corpus/<id>/source/<sha256-of-url>.bin`. Subsequent loads reuse that file offline; changing the URL selects a different source cache key. Delete the cached source file to refresh the same URL. Failed downloads and invalid images are not cached. The corpus directory itself is never modified.
+
+On load, `djxl` decodes JPEG XL and Sharp decodes supported raster formats such as JPEG, PNG and WebP. The same pixel geometry as the crop desk is used to extract the crop (the whole image if no crop is specified). Each model receives the resulting lossless PNG, and the cropped dimensions determine the output aspect ratio unless explicitly overridden.
 
 Prepared PNGs are cached at `out/cache/corpus/<id>/<sha256>.png`. The key covers the source image bytes, normalized crop options and preparation algorithm version, not the title or source URL. Changing the image or crop produces a new cache entry; repeated runs reuse it. The cache is disposable and ignored by Git. Existing generated outputs still follow the normal skip rules, so choose a new output directory or remove the relevant outputs to regenerate after editing a crop.
 
@@ -32,7 +34,7 @@ An explicit `--input-dir` may point to another structured corpus or a legacy dir
 
 ## Crop desk
 
-[paintify-crop.hive.lan](https://paintify-crop.hive.lan/) prepares named, resolution-independent crop presets. The catalog lists only complete entries in `src/corpus/<id>/{image.jxl,meta.ts}`. A dropped `two_eyed_mike_wazowski.muse.painting.jxl` selects `corpus/two_eyed_mike_wazowski`. You can still open PNG, WebP, JXL or JPEG files and assign them to a corpus entry without changing the reference image. Presets belonging to removed or legacy entries remain stored and exportable, but do not appear in the entry selector.
+[paintify-crop.hive.lan](https://paintify-crop.hive.lan/) prepares named, resolution-independent crop presets. The catalog lists entries with `meta.ts` and either a local `image.jxl` or a source URL. Building the static crop desk materializes full, uncropped references from the shared source cache (source-only entries are published as PNGs), so the deployed site does not need to contact the source server. A dropped `two_eyed_mike_wazowski.muse.painting.jxl` selects `corpus/two_eyed_mike_wazowski`. You can still open PNG, WebP, JXL or JPEG files and assign them to a corpus entry without changing the reference image. Presets belonging to removed or legacy entries remain stored and exportable, but do not appear in the entry selector.
 
 Choose an aspect ratio, drag the frame to position it and drag its lower-right corner to resize it. The inspector also accepts exact numbers. `ratio` is width ÷ height: `1` means square, `4 / 3` means landscape and omitting it keeps the source aspect. Only `size` and `x`/`y` are percentages: size is relative to the largest fitting rectangle and position is relative to the remaining travel. The preview uses the vendored [normal-crop](https://github.com/Jaid/normal-crop/blob/99ffc4a18a364f91cdf43b6af85bc6c3cb62c079/src/main.ts) geometry, adapted to accept mathematical ratios.
 

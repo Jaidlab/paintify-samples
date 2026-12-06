@@ -8,7 +8,8 @@ import {parsePreset} from '../crop/presets.ts'
 
 export type CorpusEntry = {
   id: string
-  imagePath: string
+  imagePath?: string
+  source?: string
   title?: string
   crop?: CropPreset
 }
@@ -26,9 +27,12 @@ export async function readCorpusEntries(dir: string): Promise<Array<CorpusEntry>
     const folder = path.resolve(dir, id)
     const files = await readdir(folder, {withFileTypes: true})
     const names = new Set(files.filter(file => file.isFile()).map(file => file.name))
-    if (!names.has('image.jxl') || !names.has('meta.ts')) continue
+    if (!names.has('meta.ts')) continue
     const {default: meta} = await import(pathToFileURL(path.join(folder, 'meta.ts')).href)
     if (!meta || typeof meta !== 'object' || Array.isArray(meta)) throw new Error('Expected a metadata object for corpus entry ' + id)
+    const imagePath = names.has('image.jxl') ? path.join(folder, 'image.jxl') : undefined
+    const source = typeof meta.source === 'string' ? meta.source.trim() : ''
+    if (!imagePath && !source) continue
     const title = typeof meta.title === 'string' ? meta.title.trim() : ''
     let crop: CropPreset | undefined
     if (meta.crop !== undefined) {
@@ -40,7 +44,8 @@ export async function readCorpusEntries(dir: string): Promise<Array<CorpusEntry>
     }
     corpus.push({
       id,
-      imagePath: path.join(folder, 'image.jxl'),
+      ...(imagePath ? {imagePath} : {}),
+      ...(source ? {source} : {}),
       ...(title ? {title} : {}),
       ...(crop ? {crop} : {}),
     })

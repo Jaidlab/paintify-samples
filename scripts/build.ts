@@ -487,7 +487,7 @@ type GenerationInput = { name: string; inputPath: string; corpus?: CorpusEntry }
 const corpusEntries = await readCorpusEntries(inputRoot)
 const inputs: GenerationInput[] = []
 if (inputRoot === defaultCorpus || corpusEntries.length) {
-  for (const corpus of corpusEntries) inputs.push({ name: corpus.id, inputPath: corpus.imagePath, corpus })
+  for (const corpus of corpusEntries) inputs.push({ name: corpus.id, inputPath: corpus.imagePath ?? path.join(inputRoot, corpus.id, 'meta.ts'), corpus })
 } else {
   // Explicit alternate input directories still support the old flat-image layout.
   for await (const relative of new Bun.Glob("**/*").scan({ cwd: inputRoot, onlyFiles: true })) {
