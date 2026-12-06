@@ -1,12 +1,42 @@
 # paintify-samples
 
+Generated images are saved as JPEG XL using `cjxl` from PATH: quality 90, effort 11, Brotli effort 11 and 100 iterations. Expert options are enabled and JPEG lossless transcoding is disabled so JPEG responses also use quality 90. Existing image outputs are skipped, not converted. MessagePack traces retain the original provider response bytes.
+
+Outputs use `out/generated/<input>/<input>.<model>.<style>.jxl`, for example `out/generated/hey_guys/hey_guys.imagine.oil.jxl`. Traces use the same stem with `.msgpack.br`; repeated traces receive `_2`, `_3` and so on. Skip checks match the input, model and style. Legacy filenames are left unchanged and do not count as completed outputs under this naming scheme.
+
+Use `--style oil` to override the default painting style (or the per-entry style in `src/corpus.yml`) for all selected inputs. Available presets: `painting`, `oil`, `watercolor`, `impressionist`, `impasto`, `abstract`, `3d`, `hyperrealistic` and `svg`. The SVG preset produces a raster image in a vector-friendly style, not an actual SVG file.
+
+Use `--attributes "dimensional,well-balanced,bold"` to replace the default prompt attributes. Custom attributes are included in image and trace filenames, for example `loss.imagine.painting.dimensional+well-balanced+bold.jxl`.
+
+Muse Image 1.0 uses a fixed 2.56 MP output budget (1600 × 1600 for square images). Input sizes (1K/2K) do not affect Muse; the requested size only specifies the aspect ratio. Muse always requests high reasoning and PNG output, with all planning tools left enabled. Each generation still returns one sample.
+
+## Corpus inputs
+
+By default, `bun run build` reads each complete `src/corpus/<id>/{image.jxl,meta.ts}` entry. The directory ID is the input name for `--only-image` and generated filenames. The default-exported metadata may specify a crop in normal-crop units, for example:
+
+```ts
+export default {
+  title: 'two-eyed Mike Wazowski',
+  source: 'https://i.kym-cdn.com/photos/images/original/001/561/343/e75.jpg',
+  crop: {ratio: 1, size: 54, x: 81, y: 100},
+}
+```
+
+The original stays unchanged. On load, `djxl` decodes the JPEG XL and the same pixel geometry as the crop desk is used to extract the crop (the whole image if no crop is specified). Each model receives the resulting lossless PNG, and the cropped dimensions determine the output aspect ratio unless explicitly overridden.
+
+Prepared PNGs are cached at `out/cache/corpus/<id>/<sha256>.png`. The key covers the source image bytes, normalized crop options and preparation algorithm version, not the title or source URL. Changing the image or crop produces a new cache entry; repeated runs reuse it. The cache is disposable and ignored by Git. Existing generated outputs still follow the normal skip rules, so choose a new output directory or remove the relevant outputs to regenerate after editing a crop.
+
+Use `bun run build --prepare-only` to populate the cache without calling an image model. It also accepts `--only-image <id>`.
+
+An explicit `--input-dir` may point to another structured corpus or a legacy directory of images; `--output-dir` keeps separate generations apart. Optional generation settings are read from the YAML file beside the input directory (for example `src/corpus.yml`). Both `djxl` for corpus input preparation and `cjxl` for generated output encoding must be on PATH when needed.
+
 ## Crop desk
 
 [paintify-crop.hive.lan](https://paintify-crop.hive.lan/) prepares named, resolution-independent crop presets. The catalog lists only complete entries in `src/corpus/<id>/{image.jxl,meta.ts}`. A dropped `two_eyed_mike_wazowski.muse.painting.jxl` selects `corpus/two_eyed_mike_wazowski`. You can still open PNG, WebP, JXL or JPEG files and assign them to a corpus entry without changing the reference image. Presets belonging to removed or legacy entries remain stored and exportable, but do not appear in the entry selector.
 
 Choose an aspect ratio, drag the frame to position it and drag its lower-right corner to resize it. The inspector also accepts exact numbers. `ratio` is width ÷ height: `1` means square, `4 / 3` means landscape and omitting it keeps the source aspect. Only `size` and `x`/`y` are percentages: size is relative to the largest fitting rectangle and position is relative to the remaining travel. The preview uses the vendored [normal-crop](https://github.com/Jaid/normal-crop/blob/99ffc4a18a364f91cdf43b6af85bc6c3cb62c079/src/main.ts) geometry, adapted to accept mathematical ratios.
 
-Edits autosave to the current entry and preset in this browser. **Save as…** keeps another framing. **Copy JavaScript** copies an object literal for `normalCrop({width, height, ...options})`. The output omits `size` at 100 and each of `x` and `y` at 50. It also omits `ratio` in **Source** mode or when the active preset’s ratio exactly matches the reference image. A fully default crop is `{}`. Otherwise, an explicit square ratio is `ratio: 1` and other ratios use division expressions. **Export library** downloads `paintify-crops.js` as an ES module:
+When an original has a crop in `meta.ts`, the desk opens the full reference with **Corpus crop (meta.ts)** selected. Editing that framing creates a separate local draft; it never changes the repository crop or overwrites older browser presets. Copy the crop options back into `meta.ts` and rebuild to change the generation input. Other edits autosave to the current entry and preset in this browser. **Save as…** keeps another framing. **Copy JavaScript** copies an object literal for `normalCrop({width, height, ...options})`. The output omits `size` at 100 and each of `x` and `y` at 50. It also omits `ratio` in **Source** mode or when the active preset’s ratio exactly matches the reference image. A fully default crop is `{}`. Otherwise, an explicit square ratio is `ratio: 1` and other ratios use division expressions. **Export library** downloads `paintify-crops.js` as an ES module:
 
 ```js
 // paintify-crops: ratio = width / height
@@ -19,7 +49,7 @@ export default {
 
 New modules include a comment identifying their ratio units. **Import library** reads them directly and converts old JSON backups from percentages. For a JavaScript file without that comment, choose **Legacy %** if it came from an older Crop desk or **Width ÷ height** for mathematical ratios. The importer never executes the file. Existing presets in browser storage migrate automatically.
 
-Dropped images stay in the tab. JPEG XL falls back to a self-hosted WASM decoder in a worker when native decoding is unavailable. Presets do not overwrite the images or change generation settings in `src/input.yml`.
+Dropped images stay in the tab. JPEG XL falls back to a self-hosted WASM decoder in a worker when native decoding is unavailable. Browser presets do not overwrite the source images, repository metadata or generation settings.
 
 ```sh
 bun run crop:build   # build the static site in dist/crop and refresh its sample catalog
