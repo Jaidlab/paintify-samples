@@ -1,4 +1,4 @@
 export default {
   title: 'Agartha Math',
-  crop: {ratio: 1, size: 92, y: 88},
+  crop: {ratio: 1, size: 86, x: 52, y: 82},
 }
