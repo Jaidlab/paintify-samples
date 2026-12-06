@@ -1,4 +1,4 @@
 export default {
-  title: 'Screenshot (2026-10-21)',
+  title: 'Claude',
   crop: {ratio: 4 / 3},
 }

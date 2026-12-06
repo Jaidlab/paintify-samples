@@ -1,4 +1,4 @@
 export default {
-  title: 'Crack',
+  title: 'FitGirl',
   crop: {ratio: 1, x: 43},
 }
