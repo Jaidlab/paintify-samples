@@ -141,7 +141,7 @@ test('valid explicit crops or exact preferred source ratios are marked complete'
     expect(flags).toEqual(Object.fromEntries(fixtures.map(({id, valid}) => ['corpus/' + id, valid])))
     for (const sample of samples) {
       const fixture = fixtures.find(({id}) => sample.key === 'corpus/' + id)!
-      expect(sampleOptionLabel(sample)).toBe((fixture.valid ? '✓ ' : '') + fixture.id)
+      expect(sampleOptionLabel(sample)).toBe((fixture.valid ? fixture.crop ? '✓ ' : '◇ ' : '') + fixture.id)
       expect(Boolean(sample.crop)).toBe(Boolean(fixture.crop))
     }
   } finally {

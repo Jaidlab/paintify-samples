@@ -11,7 +11,7 @@ export type Sample = {
 
 export const sampleLabel = (sample: Sample) => sample.title?.trim() || sample.key.slice(sample.key.indexOf('/') + 1)
 
-export const sampleOptionLabel = (sample: Sample) => (sample.cropValid ? '✓ ' : '') + sampleLabel(sample)
+export const sampleOptionLabel = (sample: Sample) => (sample.cropValid ? sample.crop ? '✓ ' : '◇ ' : '') + sampleLabel(sample)
 
 export const supportedFilename = /\.(?:jpe?g|jxl|png|webp)$/i
 

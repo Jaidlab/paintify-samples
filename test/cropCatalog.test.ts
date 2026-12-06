@@ -27,6 +27,8 @@ test('publishes only immediate structured corpus entries with unique ID-based fi
     expect(samples.map(sampleLabel)).toEqual(['a b', 'A sample title'])
     expect(samples.map(sampleOptionLabel)).toEqual(['a b', 'A sample title'])
     expect(sampleOptionLabel({...samples[1], cropValid: true})).toBe('✓ A sample title')
+    expect(sampleOptionLabel({...samples[0], cropValid: true})).toBe('◇ a b')
+    expect(sampleOptionLabel({...samples[0], cropValid: false})).toBe('a b')
     expect(sampleOptionLabel({...samples[1], cropValid: false})).toBe('A sample title')
     expect(sampleLabel({key: 'corpus/untitled', filename: 'untitled.jxl', url: ''})).toBe('untitled')
     expect(await readCorpusCatalog(path.join(root, 'missing'))).toEqual([])

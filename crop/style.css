@@ -28,7 +28,8 @@ main { width: min(100%, 1680px); padding: clamp(1rem, 2vw, 2rem) clamp(1rem, 4vw
 h1 { font-size: clamp(2rem, 3vw, 3rem); line-height: 1.08; letter-spacing: -.065em; }
 h1 span { color: var(--lime); }
 .intro, .note, .proof p, small, #empty p { color: var(--soft); }
-.intro { margin: .35rem 0 1.25rem; }
+.intro { margin: .35rem 0 .45rem; }
+.crop-markers { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0 0 1.25rem; color: var(--soft); font-size: .8rem; }
 .bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 350px); gap: 1rem; align-items: start; }
 .panel, dialog { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; }
 .workspace { overflow: clip; }
