@@ -16,13 +16,13 @@ export function entryForFile(filename: string, samples: ReadonlyArray<Sample>, c
   }))
     .filter(({name}) => lower === name || lower.startsWith(`${name}.`))
   if (!candidates.length) {
-    return `local/${stem}`
+    return ''
   }
   const longest = Math.max(...candidates.map(({name}) => name.length))
   const keys = candidates.filter(({name}) => name.length === longest).map(({key}) => key)
   if (keys.length === 1) {
     return keys[0]
   }
-  // input and corpus can contain different originals with the same stem. Don’t save to the wrong one.
+  // Case-insensitive matches can be ambiguous. Don’t save to the wrong entry.
   return current && keys.includes(current) ? current : ''
 }

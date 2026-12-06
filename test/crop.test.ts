@@ -140,18 +140,18 @@ test('corner resizing follows the ratio and stops at the image edge without movi
     })
   }
 })
-test('maps generated filenames to entries without losing dotted names or conflating collections', () => {
-  const samples = ['input/pet', 'corpus/pet', 'input/pet.cat', 'input/hey_guys'].map(key => ({
+test('maps generated filenames to corpus entries without inventing entries or losing dotted names', () => {
+  const samples = ['corpus/pet', 'corpus/pet.cat', 'corpus/hey_guys'].map(key => ({
     key,
     url: '',
     filename: '',
   }) satisfies Sample)
-  expect(entryForFile('hey_guys.muse.painting.jxl', samples)).toBe('input/hey_guys')
-  expect(entryForFile('PET.CAT.imagine.oil.deep+blue.JXL', samples)).toBe('input/pet.cat')
-  expect(entryForFile('pet.png', samples)).toBe('')
-  expect(entryForFile('pet.muse.3d.jxl', samples, 'corpus/pet')).toBe('corpus/pet')
-  expect(entryForFile('pet.png', samples, 'input/hey_guys')).toBe('')
-  expect(entryForFile('other.name.WEBP', samples)).toBe('local/other.name')
+  expect(entryForFile('hey_guys.muse.painting.jxl', samples)).toBe('corpus/hey_guys')
+  expect(entryForFile('PET.CAT.imagine.oil.deep+blue.JXL', samples)).toBe('corpus/pet.cat')
+  expect(entryForFile('pet.png', samples)).toBe('corpus/pet')
+  expect(entryForFile('pet.muse.3d.jxl', samples, 'corpus/pet.cat')).toBe('corpus/pet')
+  expect(entryForFile('other.name.WEBP', samples)).toBe('')
+  expect(entryForFile('image.jxl', samples)).toBe('')
 })
 test('round-trips a named library and expands normal-crop position fallbacks', () => {
   const book = PresetBook.parse('{"input/pet":{"wide":{"ratio":2,"position":85,"y":10},"full":{}}}')

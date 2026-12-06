@@ -64,10 +64,8 @@ for (const sample of samples) {
 }
 function updateEntryList() {
   entries.replaceChildren(new Option('Choose an entry…', ''))
-  const keys = new Set([...byKey.keys(), ...book.keys(), ...fileEntries.values(), entry])
-  for (const key of [...keys].filter(Boolean).toSorted()) {
-    const group = key.includes('/') ? key.split('/')[0] : 'Imported'
-    groupOption(entries, group, new Option(key, key))
+  for (const key of byKey.keys()) {
+    groupOption(entries, 'corpus', new Option(key, key))
   }
   entries.value = entry
 }
@@ -84,6 +82,7 @@ function updateNames() {
   button('export').disabled = !book.keys().length
 }
 function chooseEntry(key: string, requested = lastNames.get(key)) {
+  if (!byKey.has(key)) key = ''
   entry = key
   entries.value = key
   const fallback = book.get(key, 'default') ? 'default' : book.names(key).toSorted()[0] ?? 'default'
@@ -255,7 +254,7 @@ async function openReference(id: string, readyMessage = '') {
     }
     updateEntryList()
     chooseEntry(key)
-    status(key ? readyMessage : 'This name matches more than one sample. Choose its entry before editing.')
+    status(key ? readyMessage : 'Choose a corpus entry for this reference before editing.')
   } catch (error) {
     if (!signal.aborted) {
       references.value = reference
@@ -421,7 +420,7 @@ libraryFile.addEventListener('change', async () => {
     }
     book.merge(imported)
     updateEntryList()
-    chooseEntry(entry || keys[0])
+    chooseEntry(entry || keys.find(key => byKey.has(key)) || '')
     status(`Imported presets for ${keys.length} ${keys.length === 1 ? 'entry' : 'entries'}.`)
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') return
