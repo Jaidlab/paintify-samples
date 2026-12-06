@@ -3,7 +3,7 @@ import {mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import path from 'node:path'
 
-import {sampleLabel} from '../src/lib/crop/entries.ts'
+import {sampleLabel, sampleOptionLabel} from '../src/lib/crop/entries.ts'
 import {readCorpusCatalog} from '../scripts/cropCatalog.ts'
 
 test('publishes only immediate structured corpus entries with unique ID-based filenames', async () => {
@@ -25,6 +25,9 @@ test('publishes only immediate structured corpus entries with unique ID-based fi
       {key: 'corpus/z', filename: 'z.jxl', title: 'A sample title', crop: {ratio: 1, size: 54, x: 81, y: 100}, url: './samples/corpus/z.jxl'},
     ])
     expect(samples.map(sampleLabel)).toEqual(['a b', 'A sample title'])
+    expect(samples.map(sampleOptionLabel)).toEqual(['a b', 'A sample title'])
+    expect(sampleOptionLabel({...samples[1], cropValid: true})).toBe('✓ A sample title')
+    expect(sampleOptionLabel({...samples[1], cropValid: false})).toBe('A sample title')
     expect(sampleLabel({key: 'corpus/untitled', filename: 'untitled.jxl', url: ''})).toBe('untitled')
     expect(await readCorpusCatalog(path.join(root, 'missing'))).toEqual([])
   } finally {

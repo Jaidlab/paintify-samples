@@ -8,6 +8,7 @@ import sharp from 'sharp'
 import {readCorpusEntries} from '#src/lib/corpus/entries.ts'
 import {prepareCorpusInput} from '#src/lib/corpus/prepare.ts'
 import {readCorpusSource} from '#src/lib/corpus/source.ts'
+import {sampleOptionLabel} from '#src/lib/crop/entries.ts'
 import {readCorpusCatalog, publishCorpusCatalog} from '../scripts/cropCatalog.ts'
 
 test('source-only entries are discovered without downloading; crop desk and generator share cached source bytes', async () => {
@@ -65,7 +66,9 @@ test('source-only entries are discovered without downloading; crop desk and gene
     expect((await readFile(sourceCache)).equals(jpeg)).toBe(true)
     expect(requests).toEqual(['/original.jpg'])
 
-    expect(await publishCorpusCatalog(corpus, target, cache)).toEqual(samples)
+    const publishedSamples = samples.map(sample => ({...sample, cropValid: true}))
+    expect(await publishCorpusCatalog(corpus, target, cache)).toEqual(publishedSamples)
+    expect(publishedSamples.map(sampleOptionLabel)).toEqual(['✓ Remote entry'])
     const published = await readFile(path.join(target, 'remote.png'))
     const metadata = await sharp(published).metadata()
     expect([metadata.width, metadata.height]).toEqual([8, 12])
@@ -96,9 +99,45 @@ test('source-only entries are discovered without downloading; crop desk and gene
     const changedCrop = await prepareCorpusInput({...entry, crop: {...entry.crop!, x: 0}}, cache)
     expect(changedCrop.cacheHit).toBe(false)
     expect(changedCrop.cachePath).not.toBe(first.cachePath)
-    expect(await publishCorpusCatalog(corpus, target, cache)).toEqual(samples)
+    expect(await publishCorpusCatalog(corpus, target, cache)).toEqual(publishedSamples)
   } finally {
     if (!stopped) server.stop(true)
     await rm(root, {recursive: true, force: true})
   }
 }, 30_000)
+
+test('only explicit crops that produce nonempty pixel rectangles are marked complete', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'paintify-crop-marker-'))
+  const corpus = path.join(root, 'corpus')
+  const target = path.join(root, 'public')
+  const cache = path.join(root, 'cache')
+  const image = await sharp({create: {width: 8, height: 6, channels: 3, background: '#112233'}}).png().toBuffer()
+  const server = Bun.serve({hostname: '127.0.0.1', port: 0, fetch: () => new Response(image)})
+  try {
+    const source = 'http://127.0.0.1:' + server.port + '/source.png'
+    for (const [id, crop] of Object.entries({
+      full: {},
+      missing: undefined,
+      valid: {ratio: 1, size: 50},
+      zero: {size: 0},
+      subpixel: {ratio: 1, size: 1},
+    })) {
+      const dir = path.join(corpus, id)
+      await mkdir(dir, {recursive: true})
+      await writeFile(path.join(dir, 'meta.ts'), 'export default ' + JSON.stringify({source, crop}))
+    }
+    const samples = await publishCorpusCatalog(corpus, target, cache)
+    const flags = Object.fromEntries(samples.map(sample => [sample.key, sample.cropValid]))
+    expect(flags).toEqual({
+      'corpus/full': true,
+      'corpus/missing': undefined,
+      'corpus/subpixel': false,
+      'corpus/valid': true,
+      'corpus/zero': false,
+    })
+    expect(samples.map(sampleOptionLabel)).toEqual(['✓ full', 'missing', 'subpixel', '✓ valid', 'zero'])
+  } finally {
+    server.stop(true)
+    await rm(root, {recursive: true, force: true})
+  }
+})

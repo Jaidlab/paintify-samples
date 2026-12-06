@@ -6,6 +6,7 @@ import path from 'node:path'
 
 import {readCorpusEntries} from '../src/lib/corpus/entries.ts'
 import {prepareCorpusInput} from '../src/lib/corpus/prepare.ts'
+import {rectangle} from '../src/lib/crop/geometry.ts'
 
 function toSample({id, title, crop, imagePath}: CorpusEntry): Sample {
   const filename = id + (imagePath ? '.jxl' : '.png')
@@ -31,11 +32,16 @@ export async function publishCorpusCatalog(dir: string, target: string, cacheRoo
   for (const entry of entries) {
     const sample = toSample(entry)
     const destination = path.join(target, sample.filename)
-    if (entry.imagePath) {
+    if (entry.imagePath && !entry.crop) {
       await copyFile(entry.imagePath, destination)
     } else {
-      const prepared = await prepareCorpusInput({...entry, crop: undefined}, cacheRoot)
-      await writeFile(destination, prepared.bytes)
+      const original = await prepareCorpusInput({...entry, crop: undefined}, cacheRoot)
+      if (entry.imagePath) await copyFile(entry.imagePath, destination)
+      else await writeFile(destination, original.bytes)
+      if (entry.crop) {
+        const box = rectangle(original, entry.crop)
+        sample.cropValid = box.width > 0 && box.height > 0
+      }
     }
     samples.push(sample)
   }

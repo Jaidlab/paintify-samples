@@ -3,7 +3,7 @@ import type {CropPreset} from '../src/lib/crop/geometry.ts'
 import type {RatioUnits} from '../src/lib/crop/presets.ts'
 
 import {aspectRatios, reverseRatio} from '../src/lib/crop/aspects.ts'
-import {entryForFile, sampleLabel, supportedFilename} from '../src/lib/crop/entries.ts'
+import {entryForFile, sampleLabel, sampleOptionLabel, supportedFilename} from '../src/lib/crop/entries.ts'
 import {defaultPreset, snapPreset} from '../src/lib/crop/geometry.ts'
 import {formatLibrary, formatPreset, omitSourceRatio} from '../src/lib/crop/presetCode.ts'
 import {readLibrary} from '../src/lib/crop/readLibrary.ts'
@@ -62,12 +62,12 @@ function groupOption(target: HTMLSelectElement, group: string, option: HTMLOptio
   parent.append(option)
 }
 for (const sample of samples) {
-  groupOption(references, sample.key.split('/')[0], new Option(sampleLabel(sample), sample.key))
+  groupOption(references, sample.key.split('/')[0], new Option(sampleOptionLabel(sample), sample.key))
 }
 function updateEntryList() {
   entries.replaceChildren(new Option('Choose an entry…', ''))
   for (const sample of samples) {
-    groupOption(entries, 'corpus', new Option(sampleLabel(sample), sample.key))
+    groupOption(entries, 'corpus', new Option(sampleOptionLabel(sample), sample.key))
   }
   entries.value = entry
 }

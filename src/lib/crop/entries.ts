@@ -5,10 +5,13 @@ export type Sample = {
   key: string
   title?: string
   crop?: CropPreset
+  cropValid?: boolean
   url: string
 }
 
 export const sampleLabel = (sample: Sample) => sample.title?.trim() || sample.key.slice(sample.key.indexOf('/') + 1)
+
+export const sampleOptionLabel = (sample: Sample) => (sample.cropValid ? '✓ ' : '') + sampleLabel(sample)
 
 export const supportedFilename = /\.(?:jpe?g|jxl|png|webp)$/i
 
