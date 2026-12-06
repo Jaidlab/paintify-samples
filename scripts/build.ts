@@ -3,7 +3,8 @@ import encodeJxl, { resolveJxlEncoder } from '../src/encodeJxl.ts'
 import makePrompt from '../src/makePrompt.ts'
 import { museImageFields, musePixelBudgetLabel } from '../src/lib/museImage.ts'
 import { readCorpusEntries, type CorpusEntry } from '../src/lib/corpus/entries.ts'
-import { prepareCorpusInput } from '../src/lib/corpus/prepare.ts'
+import { prepareCorpusUploadInput, prepareUploadInput } from '../src/lib/corpus/prepareUpload.ts'
+import type { PreparedCorpusInput } from '../src/lib/corpus/prepare.ts'
 import styles, { type StyleId } from '../src/lib/styles.ts'
 import { encode } from '@msgpack/msgpack'
 import { generateImage, type GeneratedFile, type GenerateImageResult, type ImageModel } from 'ai'
@@ -513,8 +514,9 @@ for (const {name, inputPath, corpus} of selectedInputs) {
   const { size, ...shapeConfig } = config
   console.log(`\n${path.relative(root, inputPath)} (${config.style})`)
   // Prepare even when generation outputs already exist so the current framing is always cached.
-  const prepared = corpus ? await prepareCorpusInput(corpus, cacheRoot) : path.extname(inputPath).toLowerCase() === '.jxl' ? await prepareCorpusInput({id: name, imagePath: inputPath}, cacheRoot) : undefined
-  const input = prepared ?? await readInput(inputPath)
+  const croppedUpload = corpus ? await prepareCorpusUploadInput(corpus, cacheRoot) : path.extname(inputPath).toLowerCase() === '.jxl' ? await prepareCorpusUploadInput({id: name, imagePath: inputPath}, cacheRoot) : undefined
+  const input = croppedUpload ?? await prepareUploadInput(await readInput(inputPath), path.join(cacheRoot, name, 'upload'))
+  const prepared = 'cachePath' in input ? input as PreparedCorpusInput : undefined
   const metadata = prepared ?? await sharp(input.bytes).metadata()
   if (!metadata.width || !metadata.height) throw new Error(`Could not determine dimensions for ${path.relative(root, inputPath)}`)
   if (prepared) console.log(`  ${prepared.cacheHit ? 'cached input' : 'prepared input'}: ${path.relative(root, prepared.cachePath)}`)
