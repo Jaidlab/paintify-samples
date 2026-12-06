@@ -3,7 +3,7 @@ import type {CropPreset} from '../src/lib/crop/geometry.ts'
 import type {RatioUnits} from '../src/lib/crop/presets.ts'
 
 import {aspectRatios, reverseRatio} from '../src/lib/crop/aspects.ts'
-import {entryForFile, supportedFilename} from '../src/lib/crop/entries.ts'
+import {entryForFile, sampleLabel, supportedFilename} from '../src/lib/crop/entries.ts'
 import {defaultPreset, snapPreset} from '../src/lib/crop/geometry.ts'
 import {formatLibrary, formatPreset, omitSourceRatio} from '../src/lib/crop/presetCode.ts'
 import {readLibrary} from '../src/lib/crop/readLibrary.ts'
@@ -60,12 +60,12 @@ function groupOption(target: HTMLSelectElement, group: string, option: HTMLOptio
   parent.append(option)
 }
 for (const sample of samples) {
-  groupOption(references, sample.key.split('/')[0], new Option(sample.filename, sample.key))
+  groupOption(references, sample.key.split('/')[0], new Option(sampleLabel(sample), sample.key))
 }
 function updateEntryList() {
   entries.replaceChildren(new Option('Choose an entry…', ''))
-  for (const key of byKey.keys()) {
-    groupOption(entries, 'corpus', new Option(key, key))
+  for (const sample of samples) {
+    groupOption(entries, 'corpus', new Option(sampleLabel(sample), sample.key))
   }
   entries.value = entry
 }
@@ -238,7 +238,7 @@ async function openReference(id: string, readyMessage = '') {
     references.value = reference
     return
   }
-  const filename = file?.name ?? sample!.filename
+  const filename = file?.name ?? sampleLabel(sample!)
   references.value = id
   status(`Opening ${filename}…`)
   let bitmap: ImageBitmap | undefined

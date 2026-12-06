@@ -3,6 +3,7 @@ import {mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import path from 'node:path'
 
+import {sampleLabel} from '../src/lib/crop/entries.ts'
 import {readCorpusCatalog} from '../scripts/cropCatalog.ts'
 
 test('publishes only immediate structured corpus entries with unique ID-based filenames', async () => {
@@ -15,11 +16,16 @@ test('publishes only immediate structured corpus entries with unique ID-based fi
       await writeFile(path.join(dir, 'image.jxl'), '')
       if (!name.endsWith('incomplete')) await writeFile(path.join(dir, 'meta.ts'), 'export default {}')
     }
+    await writeFile(path.join(corpus, 'z', 'meta.ts'), "export default {title: '  A sample title  ', source: 'not published'}")
+    await writeFile(path.join(corpus, 'a b', 'meta.ts'), "export default {title: '  '}")
     await writeFile(path.join(corpus, 'flat.jxl'), '')
-    expect(await readCorpusCatalog(corpus)).toEqual([
+    const samples = await readCorpusCatalog(corpus)
+    expect(samples).toEqual([
       {key: 'corpus/a b', filename: 'a b.jxl', url: './samples/corpus/a%20b.jxl'},
-      {key: 'corpus/z', filename: 'z.jxl', url: './samples/corpus/z.jxl'},
+      {key: 'corpus/z', filename: 'z.jxl', title: 'A sample title', url: './samples/corpus/z.jxl'},
     ])
+    expect(samples.map(sampleLabel)).toEqual(['a b', 'A sample title'])
+    expect(sampleLabel({key: 'corpus/untitled', filename: 'untitled.jxl', url: ''})).toBe('untitled')
     expect(await readCorpusCatalog(path.join(root, 'missing'))).toEqual([])
   } finally {
     await rm(root, {recursive: true, force: true})

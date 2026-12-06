@@ -1,8 +1,11 @@
 export type Sample = {
   filename: string
   key: string
+  title?: string
   url: string
 }
+
+export const sampleLabel = (sample: Sample) => sample.title?.trim() || sample.key.slice(sample.key.indexOf('/') + 1)
 
 export const supportedFilename = /\.(?:jpe?g|jxl|png|webp)$/i
 
