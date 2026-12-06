@@ -1,0 +1,4 @@
+export default {
+  title: 'Tung Tung Tung Sahur',
+  source: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Full_image_of_Tung_Tung_Tung_Sahur.png',
+}
