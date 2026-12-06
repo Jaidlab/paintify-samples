@@ -106,36 +106,44 @@ test('source-only entries are discovered without downloading; crop desk and gene
   }
 }, 30_000)
 
-test('only explicit crops that produce nonempty pixel rectangles are marked complete', async () => {
+test('valid explicit crops or exact preferred source ratios are marked complete', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'paintify-crop-marker-'))
   const corpus = path.join(root, 'corpus')
   const target = path.join(root, 'public')
   const cache = path.join(root, 'cache')
-  const image = await sharp({create: {width: 8, height: 6, channels: 3, background: '#112233'}}).png().toBuffer()
-  const server = Bun.serve({hostname: '127.0.0.1', port: 0, fetch: () => new Response(image)})
+  const fixtures = [
+    {id: 'full', width: 7, height: 6, crop: {}, valid: true},
+    {id: 'square', width: 8, height: 8, valid: true},
+    {id: 'landscape_4_3', width: 8, height: 6, valid: true},
+    {id: 'portrait_3_4', width: 6, height: 8, valid: true},
+    {id: 'landscape_16_9', width: 16, height: 9, valid: true},
+    {id: 'portrait_9_16', width: 9, height: 16, valid: true},
+    {id: 'almost_square', width: 674, height: 670, valid: false},
+    {id: 'unsupported', width: 3, height: 2, valid: false},
+    {id: 'valid', width: 7, height: 6, crop: {ratio: 1, size: 50}, valid: true},
+    {id: 'zero', width: 8, height: 6, crop: {size: 0}, valid: false},
+    {id: 'subpixel', width: 8, height: 6, crop: {ratio: 1, size: 1}, valid: false},
+  ]
+  const images = new Map<string, Uint8Array>()
+  for (const {id, width, height} of fixtures) {
+    images.set('/' + id + '.png', await sharp({create: {width, height, channels: 3, background: '#112233'}}).png().toBuffer())
+  }
+  const server = Bun.serve({hostname: '127.0.0.1', port: 0, fetch: request => new Response(images.get(new URL(request.url).pathname))})
   try {
-    const source = 'http://127.0.0.1:' + server.port + '/source.png'
-    for (const [id, crop] of Object.entries({
-      full: {},
-      missing: undefined,
-      valid: {ratio: 1, size: 50},
-      zero: {size: 0},
-      subpixel: {ratio: 1, size: 1},
-    })) {
+    for (const {id, crop} of fixtures) {
+      const source = 'http://127.0.0.1:' + server.port + '/' + id + '.png'
       const dir = path.join(corpus, id)
       await mkdir(dir, {recursive: true})
       await writeFile(path.join(dir, 'meta.ts'), 'export default ' + JSON.stringify({source, crop}))
     }
     const samples = await publishCorpusCatalog(corpus, target, cache)
     const flags = Object.fromEntries(samples.map(sample => [sample.key, sample.cropValid]))
-    expect(flags).toEqual({
-      'corpus/full': true,
-      'corpus/missing': undefined,
-      'corpus/subpixel': false,
-      'corpus/valid': true,
-      'corpus/zero': false,
-    })
-    expect(samples.map(sampleOptionLabel)).toEqual(['✓ full', 'missing', 'subpixel', '✓ valid', 'zero'])
+    expect(flags).toEqual(Object.fromEntries(fixtures.map(({id, valid}) => ['corpus/' + id, valid])))
+    for (const sample of samples) {
+      const fixture = fixtures.find(({id}) => sample.key === 'corpus/' + id)!
+      expect(sampleOptionLabel(sample)).toBe((fixture.valid ? '✓ ' : '') + fixture.id)
+      expect(Boolean(sample.crop)).toBe(Boolean(fixture.crop))
+    }
   } finally {
     server.stop(true)
     await rm(root, {recursive: true, force: true})

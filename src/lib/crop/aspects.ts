@@ -8,6 +8,14 @@ export const aspectRatios = [[1, 1], [3, 2], [4, 3], [5, 4], [16, 9], [21, 9], [
   reverse: height / width,
 }))
 
+/** The source ratios that need no explicit corpus crop. Compare integer pixel dimensions exactly. */
+export function hasPreferredRatio({width, height}: Dimensions) {
+  if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width <= 0 || height <= 0) return false
+  const long = Math.max(width, height)
+  const short = Math.min(width, height)
+  return long === short || long * 3 === short * 4 || long * 9 === short * 16
+}
+
 /** Emit the exact width/height ratio, using a plain 1 for square. */
 export function formatRatio(ratio: number): string {
   if (!Number.isFinite(ratio) || ratio <= 0) throw new RangeError('Expected a positive finite crop ratio.')
