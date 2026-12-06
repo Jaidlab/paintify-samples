@@ -1,7 +1,10 @@
+import type {CropPreset} from './geometry.ts'
+
 export type Sample = {
   filename: string
   key: string
   title?: string
+  crop?: CropPreset
   url: string
 }
 

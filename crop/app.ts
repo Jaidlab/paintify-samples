@@ -43,6 +43,8 @@ const presets = select('preset')
 const snap = input('snap-integers')
 const snapPreference = 'paintify-crop/snap-integers'
 const onGrid = (value: CropPreset) => snap.checked ? snapPreset(value) : value
+// An empty preset name identifies the read-only, repository-defined crop. Saved names are never empty.
+const corpusPreset = ''
 let reference = ''
 let entry = ''
 let name = 'default'
@@ -71,10 +73,12 @@ function updateEntryList() {
 }
 function updateNames() {
   const names = book.names(entry)
-  if (!names.includes(name)) {
+  if (name !== corpusPreset && !names.includes(name)) {
     names.unshift(name)
   }
-  presets.replaceChildren(...names.map(value => new Option(value, value)))
+  const options = names.map(value => new Option(value, value))
+  if (byKey.get(entry)?.crop) options.unshift(new Option('Corpus crop (meta.ts)', corpusPreset))
+  presets.replaceChildren(...options)
   presets.value = name
   presets.disabled = !entry
   button('save-as').disabled = !entry
@@ -85,11 +89,12 @@ function chooseEntry(key: string, requested = lastNames.get(key)) {
   if (!byKey.has(key)) key = ''
   entry = key
   entries.value = key
-  const fallback = book.get(key, 'default') ? 'default' : book.names(key).toSorted()[0] ?? 'default'
-  name = requested && book.get(key, requested) ? requested : fallback
+  const corpusCrop = byKey.get(key)?.crop
+  const fallback = corpusCrop ? corpusPreset : book.get(key, 'default') ? 'default' : book.names(key).toSorted()[0] ?? 'default'
+  name = requested !== undefined && (requested === corpusPreset ? corpusCrop : book.get(key, requested)) ? requested : fallback
   lastNames.set(key, name)
-  // Browsing a saved preset previews the grid without overwriting its original precision.
-  preset = onGrid(book.get(key, name) ?? defaultPreset())
+  // The repository crop is displayed exactly; browser drafts remain independently editable.
+  preset = name === corpusPreset && corpusCrop ? {...corpusCrop} : onGrid(book.get(key, name) ?? defaultPreset())
   element<HTMLFieldSetElement>('controls').disabled = !key
   element('surface').inert = !key
   button('copy').disabled = !key
@@ -101,6 +106,12 @@ function edit(next: CropPreset, typing?: HTMLInputElement) {
     return
   }
   preset = onGrid(next)
+  if (name === corpusPreset) {
+    // Editing the repository crop creates a new local draft without overwriting it or older drafts.
+    name = 'draft'
+    for (let index = 2; book.get(entry, name); index++) name = 'draft ' + index
+    lastNames.set(entry, name)
+  }
   const firstEdit = !book.get(entry, name)
   book.set(entry, name, preset)
   if (firstEdit) {
@@ -188,7 +199,8 @@ function updateSnapControls() {
 snap.addEventListener('change', () => {
   updateSnapControls()
   const next = onGrid(preset)
-  if (next !== preset) edit(next)
+  if (name === corpusPreset) render()
+  else if (next !== preset) edit(next)
   else chooseEntry(entry, name)
   try {
     localStorage.setItem(snapPreference, String(snap.checked))
@@ -253,7 +265,7 @@ async function openReference(id: string, readyMessage = '') {
       fileEntries.set(id, key)
     }
     updateEntryList()
-    chooseEntry(key)
+    chooseEntry(key, sample?.crop ? corpusPreset : undefined)
     status(key ? readyMessage : 'Choose a corpus entry for this reference before editing.')
   } catch (error) {
     if (!signal.aborted) {
