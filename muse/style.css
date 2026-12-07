@@ -49,6 +49,17 @@ h2 { font-size: clamp(1rem, 2vw, 1.4rem); }
 .viewer-tools { flex-wrap: wrap; justify-content: center; padding: .7rem; }
 .viewer-tools a { text-decoration: none; }
 .stepper { display: flex; align-items: center; gap: .25rem; }
+.lock-style { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+.lock-style input { accent-color: var(--mint); }
+#visibility { width: min(36rem, 94vw); height: auto; max-height: 85dvh; }
+#visibility-hint { color: var(--muted); font-size: .85rem; }
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: 0 1rem .75rem; }
+#list-search { flex: 1; min-width: 8rem; }
+#choices { overflow-y: auto; min-height: 0; padding: .3rem .8rem; border-block: 1px solid var(--line); }
+#choices label { display: flex; align-items: center; gap: .6rem; padding: .4rem; cursor: pointer; }
+#choices label:hover, #choices label:focus-within { background: #253034; }
+#choices input { accent-color: var(--mint); }
+#list-count { padding: .65rem 1rem; text-align: left; }
 #compare { touch-action: none; user-select: none; }
 button:disabled { opacity: .5; cursor: default; }
 footer { font: .75rem/1.4 ui-monospace, monospace; text-align: center; padding: 0 .8rem .7rem; overflow-wrap: anywhere; }

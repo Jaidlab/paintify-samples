@@ -3,7 +3,9 @@ import type {MuseCatalog, MuseRow, MuseShot} from '../src/lib/muse/catalog.ts'
 import {decodeImage} from '../crop/decode.ts'
 import {button, element, input, select} from '../crop/dom.ts'
 import {originalUrl, referenceThumbUrl, shotUrl, thumbUrl} from '../src/lib/muse/catalog.ts'
+import {cycleShot} from '../src/lib/muse/cycle.ts'
 import {ReviewBook} from './ReviewBook.ts'
+import {VisibilityPicker} from './VisibilityPicker.ts'
 
 const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) => {
   const node = document.createElement(tag)
@@ -19,12 +21,18 @@ const canvas = element<HTMLCanvasElement>('art')
 const original = element<HTMLImageElement>('original')
 const comparison = button('compare')
 const picker = select('shot')
+const lockStyle = input('lock-style')
+const lockStyleKey = 'paintify.muse-review.lock-style'
+try { lockStyle.checked = localStorage.getItem(lockStyleKey) !== 'false' } catch { /* Use the default when storage is unavailable. */ }
 const styleFilter = select('style')
 const search = input('search')
 const sheet = element('sheet')
-type Stack = {row: MuseRow; style: string; shots: MuseShot[]; key: string; tile: HTMLButtonElement}
+type Stack = {row: MuseRow; style: string; shots: MuseShot[]; key: string; tile?: HTMLButtonElement}
+const stackFor = (row: MuseRow, style: string, tile?: HTMLButtonElement): Stack => ({row, style, tile, shots: row.cells[style]!, key: JSON.stringify([row.id, style])})
 const visible: Stack[] = []
 let catalog: MuseCatalog
+let visibility: VisibilityPicker
+let enabledStyles: string[] = []
 let all: MuseShot[] = []
 let active: Stack | undefined
 let hasFrame = false
@@ -40,6 +48,7 @@ function progress() {
 }
 
 function label(stack: Stack) {
+  if (!stack.tile) return // An unlocked viewer can reach a column hidden by the matrix filter.
   const seen = stack.shots.filter(shot => book.seen.has(shot.hash)).length
   const total = stack.shots.length
   const done = seen === total
@@ -61,7 +70,7 @@ function image(url: string, kind: string) {
 
 function renderSheet() {
   visible.length = 0
-  const columns = styleFilter.value ? [styleFilter.value] : catalog.styles
+  const columns = styleFilter.value ? [styleFilter.value] : enabledStyles
   const headings = make('tr')
   for (const name of ['Corpus item', ...columns.map(styleName)]) {
     const th = make('th', name)
@@ -72,6 +81,8 @@ function renderSheet() {
   const query = search.value.toLowerCase().trim()
   const fragment = document.createDocumentFragment()
   for (const row of catalog.rows) {
+    if (!columns.length) break
+    if (!visibility.isVisible('items', row.id)) continue
     if (!`${row.title} ${row.id}`.toLowerCase().includes(query)) continue
     const tr = make('tr')
     const heading = make('th', row.title)
@@ -83,7 +94,7 @@ function renderSheet() {
       const shots = row.cells[style]
       if (shots?.length) {
         const tile = make('button')
-        const stack = {row, style, shots, tile, key: JSON.stringify([row.id, style])}
+        const stack = stackFor(row, style, tile)
         visible.push(stack)
         tile.className = 'tile'
         tile.append(image(thumbUrl(shots[0]!), 'cover'), image(referenceThumbUrl(shots[0]!), 'ref'), make('span'))
@@ -99,11 +110,23 @@ function renderSheet() {
     }
     fragment.append(tr)
   }
-  element('message').textContent = fragment.childElementCount ? '' : 'No corpus items match your search.'
+  let message = ''
+  if (!columns.length) message = 'No styles are visible. Open Styles to show columns.'
+  else if (!catalog.rows.some(row => visibility.isVisible('items', row.id))) message = 'No items are visible. Open Items to show rows.'
+  else if (!fragment.childElementCount) message = 'No visible corpus items match your search.'
+  element('message').textContent = message
   element('message').hidden = Boolean(fragment.childElementCount)
   element('rows').replaceChildren(fragment)
   progress()
   sheet.scrollTo(0, 0)
+}
+
+function refreshVisibility() {
+  enabledStyles = catalog.styles.filter(style => visibility.isVisible('styles', style))
+  const previous = styleFilter.value
+  styleFilter.replaceChildren(new Option('All styles', ''), ...enabledStyles.map(style => new Option(styleName(style), style)))
+  if (enabledStyles.includes(previous)) styleFilter.value = previous
+  renderSheet()
 }
 
 function compare() {
@@ -167,18 +190,39 @@ async function show(position: number) {
   }
 }
 
+function updateCycleControls() {
+  if (!active) return
+  const {row, style, shots} = active
+  picker.disabled = shots.length === 1
+  const canCross = !lockStyle.checked && enabledStyles.some(column => column !== style && row.cells[column]?.length)
+  button('prev').disabled = button('next').disabled = picker.disabled && !canCross
+}
+
 function openStack(stack: Stack, position = book.position(stack.key, stack.shots)) {
-  release()
+  if (!viewer.open) release()
   active = stack
   picker.replaceChildren(...stack.shots.map((_, i) => new Option(`Shot ${i + 1} / ${stack.shots.length}`)))
-  button('prev').disabled = button('next').disabled = picker.disabled = stack.shots.length === 1
+  updateCycleControls()
   if (!viewer.open) viewer.showModal()
   void show(position)
 }
 
+function cycle(direction: -1 | 1) {
+  if (!active) return
+  const {row, style} = active
+  const next = cycleShot(row, enabledStyles, style, index, direction, lockStyle.checked)
+  if (next.style === style) {
+    if (next.index !== index) void show(next.index)
+  } else {
+    const stack = visible.find(item => item.row === row && item.style === next.style) ?? stackFor(row, next.style)
+    openStack(stack, next.index)
+  }
+}
+
 /** Finish the current stack, then walk the filtered matrix in reading order. */
 function nextUnseen() {
-  const start = active ? visible.indexOf(active) : 0
+  const activeCell = active ? visible.indexOf(active) : 0
+  const start = activeCell < 0 ? Math.max(0, visible.findIndex(stack => stack.row === active?.row)) : activeCell
   for (let offset = 0; offset < visible.length; offset++) {
     const stack = visible[(start + offset) % visible.length]!
     const first = stack === active ? index + 1 : 0
@@ -202,9 +246,15 @@ viewer.onclose = () => {
 }
 button('close').onclick = () => viewer.close()
 button('start-unseen').onclick = button('next-unseen').onclick = nextUnseen
-button('prev').onclick = () => void show(index - 1)
-button('next').onclick = stage.onclick = () => { if (!spaceHeld && !pointerHeld && (active?.shots.length ?? 0) > 1) void show(index + 1) }
+button('prev').onclick = () => cycle(-1)
+button('next').onclick = stage.onclick = () => { if (!spaceHeld && !pointerHeld) cycle(1) }
 picker.onchange = () => void show(picker.selectedIndex)
+lockStyle.onchange = () => {
+  updateCycleControls()
+  try { localStorage.setItem(lockStyleKey, String(lockStyle.checked)) } catch { /* Keep the preference for this tab. */ }
+}
+// After a pointer click, Space should still compare; when tabbed to, the checkbox uses native Space activation.
+lockStyle.onclick = event => { if (event.detail) stage.focus({preventScroll: true}) }
 comparison.onpointerdown = event => {
   if (event.button !== 0) return
   comparison.setPointerCapture(event.pointerId)
@@ -213,14 +263,15 @@ comparison.onpointerdown = event => {
 }
 comparison.onlostpointercapture = () => { pointerHeld = false; compare() }
 window.addEventListener('keydown', event => {
-  if (event.ctrlKey || event.altKey || event.metaKey || event.target === search || event.target === styleFilter) return
+  if (visibility?.open || event.ctrlKey || event.altKey || event.metaKey || event.target === search || event.target === styleFilter) return
   if (event.code === 'Space') {
+    if (event.target === lockStyle) return
     event.preventDefault()
     spaceHeld = true
     compare()
   } else if (active && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
     event.preventDefault()
-    if (active.shots.length > 1) void show(index + (event.key === 'ArrowRight' ? 1 : -1))
+    cycle(event.key === 'ArrowRight' ? 1 : -1)
   } else if (active && event.key.toLowerCase() === 'n' && !event.repeat) {
     event.preventDefault()
     nextUnseen()
@@ -241,9 +292,9 @@ try {
   catalog = await response.json() as MuseCatalog
   all = catalog.rows.flatMap(row => Object.values(row.cells).flat())
   element('inventory').textContent = `${catalog.rows.length} items × ${catalog.styles.length} styles`
-  styleFilter.append(...catalog.styles.map(style => new Option(styleName(style), style)))
+  visibility = new VisibilityPicker({items: catalog.rows.map(row => ({id: row.id, label: row.title})), styles: catalog.styles.map(id => ({id, label: styleName(id)}))}, refreshVisibility)
   styleFilter.onchange = search.oninput = renderSheet
-  renderSheet()
+  refreshVisibility()
 } catch (error) {
   element('inventory').textContent = 'Catalog unavailable'
   element('message').textContent = `Could not open the contact sheet: ${error instanceof Error ? error.message : error}`
