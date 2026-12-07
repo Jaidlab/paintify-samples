@@ -27,6 +27,7 @@ const visible: Stack[] = []
 let catalog: MuseCatalog
 let all: MuseShot[] = []
 let active: Stack | undefined
+let hasFrame = false
 let index = 0
 let controller: AbortController | undefined
 let spaceHeld = false
@@ -114,15 +115,9 @@ function release() {
   compare()
 }
 
-async function show(position: number) {
-  const stack = active
-  if (!stack) return
-  controller?.abort()
-  controller = new AbortController()
-  const {signal} = controller
-  index = (position + stack.shots.length) % stack.shots.length
-  picker.selectedIndex = index
-  const shot = stack.shots[index]!
+function describeShot(stack: Stack, shot: MuseShot) {
+  element('subject').textContent = stack.row.title
+  element('variant').textContent = `Muse / ${styleName(stack.style)}`
   const ref = originalUrl(shot)
   const compareText = shot.fallback ? 'Current corpus input' : 'Original input'
   const refLabel = () => { element('compare-label').textContent = original.complete && !original.naturalWidth ? 'Original unavailable' : compareText }
@@ -133,34 +128,48 @@ async function show(position: number) {
   file.href = shotUrl(shot)
   file.download = shot.source.split('/').at(-1)!
   element('source').textContent = shot.source
+}
+
+async function show(position: number) {
+  const stack = active
+  if (!stack) return
+  controller?.abort()
+  controller = new AbortController()
+  const {signal} = controller
+  index = (position + stack.shots.length) % stack.shots.length
+  picker.selectedIndex = index
+  const shot = stack.shots[index]!
   const notice = element('notice')
-  canvas.hidden = true
-  notice.textContent = 'Loading shot…'
+  stage.ariaBusy = 'true'
+  notice.textContent = hasFrame ? '' : 'Loading shot…'
+  if (!hasFrame) describeShot(stack, shot)
   try {
     const response = await fetch(shotUrl(shot), {signal})
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
     const bitmap = await decodeImage(await response.blob(), signal)
     try {
       if (signal.aborted) return
-      canvas.width = bitmap.width
-      canvas.height = bitmap.height
+      // Never clear the presented frame during fetch or decode. Resize and swap in one paint.
+      if (canvas.width !== bitmap.width) canvas.width = bitmap.width
+      if (canvas.height !== bitmap.height) canvas.height = bitmap.height
       canvas.getContext('bitmaprenderer')!.transferFromImageBitmap(bitmap)
-      canvas.hidden = false
+      if (hasFrame) describeShot(stack, shot)
+      hasFrame = true
       notice.textContent = ''
       book.record(stack.key, shot)
       label(stack)
       progress()
     } finally { bitmap.close() }
   } catch (error) {
-    if (!signal.aborted) notice.textContent = `Could not display this shot: ${error instanceof Error ? error.message : error}`
+    if (!signal.aborted) notice.textContent = `Could not display shot ${index + 1}: ${error instanceof Error ? error.message : error}`
+  } finally {
+    if (!signal.aborted) stage.ariaBusy = 'false'
   }
 }
 
 function openStack(stack: Stack, position = book.position(stack.key, stack.shots)) {
   release()
   active = stack
-  element('subject').textContent = stack.row.title
-  element('variant').textContent = `Muse / ${styleName(stack.style)}`
   picker.replaceChildren(...stack.shots.map((_, i) => new Option(`Shot ${i + 1} / ${stack.shots.length}`)))
   button('prev').disabled = button('next').disabled = picker.disabled = stack.shots.length === 1
   if (!viewer.open) viewer.showModal()
@@ -187,6 +196,7 @@ function nextUnseen() {
 viewer.onclose = () => {
   controller?.abort()
   active = undefined
+  hasFrame = false
   release()
   canvas.width = canvas.height = 1
 }
