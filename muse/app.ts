@@ -5,6 +5,7 @@ import {button, element, input, select} from '../crop/dom.ts'
 import {originalUrl, referenceThumbUrl, shotUrl, thumbUrl} from '../src/lib/muse/catalog.ts'
 import {cycleShot} from '../src/lib/muse/cycle.ts'
 import {visibilityLists} from '../src/lib/muse/visibility.ts'
+import {Filmstrip} from './Filmstrip.ts'
 import {ReviewBook} from './ReviewBook.ts'
 import {VisibilityPicker} from './VisibilityPicker.ts'
 
@@ -28,6 +29,7 @@ try { lockStyle.checked = localStorage.getItem(lockStyleKey) !== 'false' } catch
 const styleFilter = select('style')
 const search = input('search')
 const sheet = element('sheet')
+const filmstrip = new Filmstrip(element('filmstrip'), styleName, jumpToShot)
 type Stack = {row: MuseRow; style: string; shots: MuseShot[]; key: string; tile?: HTMLButtonElement}
 const stackFor = (row: MuseRow, style: string, tile?: HTMLButtonElement): Stack => ({row, style, tile, shots: row.cells[style]!, key: JSON.stringify([row.id, style])})
 const visible: Stack[] = []
@@ -36,7 +38,7 @@ let visibility: VisibilityPicker
 let enabledStyles: string[] = []
 let all: MuseShot[] = []
 let active: Stack | undefined
-let hasFrame = false
+let presented: {stack: Stack; index: number} | undefined
 let index = 0
 let controller: AbortController | undefined
 let spaceHeld = false
@@ -165,8 +167,11 @@ async function show(position: number) {
   const shot = stack.shots[index]!
   const notice = element('notice')
   stage.ariaBusy = 'true'
-  notice.textContent = hasFrame ? '' : 'Loading shot…'
-  if (!hasFrame) describeShot(stack, shot)
+  notice.textContent = presented ? '' : 'Loading shot…'
+  if (!presented) {
+    describeShot(stack, shot)
+    updateFilmstrip()
+  }
   try {
     const response = await fetch(shotUrl(shot), {signal})
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
@@ -177,8 +182,9 @@ async function show(position: number) {
       if (canvas.width !== bitmap.width) canvas.width = bitmap.width
       if (canvas.height !== bitmap.height) canvas.height = bitmap.height
       canvas.getContext('bitmaprenderer')!.transferFromImageBitmap(bitmap)
-      if (hasFrame) describeShot(stack, shot)
-      hasFrame = true
+      if (presented) describeShot(stack, shot)
+      presented = {stack, index}
+      updateFilmstrip()
       notice.textContent = ''
       book.record(stack.key, shot)
       label(stack)
@@ -189,6 +195,11 @@ async function show(position: number) {
   } finally {
     if (!signal.aborted) stage.ariaBusy = 'false'
   }
+}
+
+function updateFilmstrip() {
+  const stack = presented?.stack ?? active
+  if (stack) filmstrip.update(stack.row, lockStyle.checked ? [stack.style] : enabledStyles, stack.style, presented?.index ?? index, Boolean(presented))
 }
 
 function updateCycleControls() {
@@ -208,16 +219,20 @@ function openStack(stack: Stack, position = book.position(stack.key, stack.shots
   void show(position)
 }
 
+function jumpToShot(row: MuseRow, style: string, position: number) {
+  if (active?.row === row && active.style === style) {
+    if (position !== index || stage.ariaBusy === 'false' && element('notice').textContent) void show(position)
+  } else {
+    const stack = visible.find(item => item.row === row && item.style === style) ?? stackFor(row, style)
+    openStack(stack, position)
+  }
+}
+
 function cycle(direction: -1 | 1) {
   if (!active) return
   const {row, style} = active
   const next = cycleShot(row, enabledStyles, style, index, direction, lockStyle.checked)
-  if (next.style === style) {
-    if (next.index !== index) void show(next.index)
-  } else {
-    const stack = visible.find(item => item.row === row && item.style === next.style) ?? stackFor(row, next.style)
-    openStack(stack, next.index)
-  }
+  if (next.index !== index || next.style !== style) jumpToShot(row, next.style, next.index)
 }
 
 /** Finish the current stack, then walk the filtered matrix in reading order. */
@@ -241,7 +256,8 @@ function nextUnseen() {
 viewer.onclose = () => {
   controller?.abort()
   active = undefined
-  hasFrame = false
+  presented = undefined
+  filmstrip.clear()
   release()
   canvas.width = canvas.height = 1
 }
@@ -252,6 +268,7 @@ button('next').onclick = stage.onclick = () => { if (!spaceHeld && !pointerHeld)
 picker.onchange = () => void show(picker.selectedIndex)
 lockStyle.onchange = () => {
   updateCycleControls()
+  updateFilmstrip()
   try { localStorage.setItem(lockStyleKey, String(lockStyle.checked)) } catch { /* Keep the preference for this tab. */ }
 }
 // After a pointer click, Space should still compare; when tabbed to, the checkbox uses native Space activation.

@@ -46,7 +46,16 @@ h2 { font-size: clamp(1rem, 2vw, 1.4rem); }
 .stage.comparing #original, .stage.comparing .flag { display: block; }
 .flag { top: .7rem; left: .7rem; color: var(--mint); }
 .notice { top: 50%; left: 50%; transform: translate(-50%, -50%); }
-.viewer-tools { flex-wrap: wrap; justify-content: center; padding: .7rem; }
+.viewer-tools { justify-content: center; padding: .55rem .7rem; }
+.viewer-tools > :not(#filmstrip) { flex: none; }
+#filmstrip { display: flex; align-items: center; justify-content: safe center; gap: .45rem; height: 3.8rem; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+#filmstrip > div { flex: none; display: flex; gap: .25rem; }
+#filmstrip > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: .45rem; }
+#filmstrip button { position: relative; width: 4rem; height: 3rem; padding: 0; overflow: hidden; background: #0a1012; }
+#filmstrip img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#filmstrip span { position: absolute; right: 0; bottom: 0; padding: 0 .25rem; border-radius: .2rem; background: #091213ed; font: 600 .68rem/1.4 ui-monospace, monospace; }
+#filmstrip [aria-current=true] { border: 2px solid var(--mint); }
+#filmstrip [aria-current=true] span { background: var(--mint); color: #101619; }
 .viewer-tools a { text-decoration: none; }
 .stepper { display: flex; align-items: center; gap: .25rem; }
 .lock-style { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
@@ -63,4 +72,5 @@ h2 { font-size: clamp(1rem, 2vw, 1.4rem); }
 #compare { touch-action: none; user-select: none; }
 button:disabled { opacity: .5; cursor: default; }
 footer { font: .75rem/1.4 ui-monospace, monospace; text-align: center; padding: 0 .8rem .7rem; overflow-wrap: anywhere; }
+@media (max-width: 68rem) { .viewer-tools { flex-wrap: wrap; } #filmstrip { flex-basis: 100%; } }
 @media (max-width: 700px) { .hint { margin: 0; } .toolbar { gap: .4rem; } .stats { font-size: .75rem; } .tile { width: 6rem; } .viewer-tools { gap: .3rem; } }

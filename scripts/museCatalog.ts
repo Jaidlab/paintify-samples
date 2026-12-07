@@ -86,7 +86,7 @@ export async function publishMuseCatalog(entries: CorpusEntry[], out: string, de
     return name
   }
 
-  const covers = new Map<string, string>()
+  const thumbnailHashes = new Set<string>()
   const entriesById = new Map(entries.map(entry => [entry.id, entry]))
   const currentInputs = new Map<string, string>()
   const columns = new Set(Object.keys(styles))
@@ -112,27 +112,28 @@ export async function publishMuseCatalog(entries: CorpusEntry[], out: string, de
       }
     }
     const cell = rows.get(shot.id)!.cells[shot.style] ??= []
-    if (!cell.length) covers.set(hash, shot.file)
+    thumbnailHashes.add(hash)
     columns.add(shot.style)
     cell.push({hash, source: shot.source, original: ref, ...(fallback ? {fallback: true} : {})})
     await Bun.write(path.join(dest, 'shots', hash + '.jxl'), bytes)
   }
 
-  // Full-resolution JXLs are fetched on demand. Decode just the covers for the contact sheet.
-  console.log(`Preparing ${covers.size} stack thumbnails for ${shots.length} shots …`)
-  const queue = covers.entries()
-  async function renderCovers() {
-    for (const [hash, file] of queue) {
+  // The sheet and filmstrip share small previews; only the selected shot needs a full JXL in the browser.
+  console.log(`Preparing ${thumbnailHashes.size} thumbnails for ${shots.length} shots …`)
+  const queue = thumbnailHashes.values()
+  async function renderThumbnails() {
+    for (const hash of queue) {
       const name = hash + '.webp'
       const cached = path.join(thumbs, name)
       if (!await Bun.file(cached).exists()) {
+        const file = path.join(dest, 'shots', hash + '.jxl')
         const jpg = await Bun.$`djxl ${file} - --output_format jpg --pixels_to_jpeg --num_threads=2 --downsampling=4`.quiet().arrayBuffer()
         await writeCache(cached, await miniature(sharp(jpg)).toBuffer())
       }
       await copyFile(cached, path.join(dest, 'thumbs', name))
     }
   }
-  await Promise.all(Array.from({length: 4}, renderCovers))
+  await Promise.all(Array.from({length: 4}, renderThumbnails))
   const rank = (style: string) => Object.hasOwn(styles, style) ? 0 : style.startsWith('orb_') ? 1 : 2
   return {styles: [...columns].sort((a, b) => rank(a) - rank(b) || (rank(a) === 0 ? 0 : natural.compare(a, b))), rows: [...rows.values()]}
 }

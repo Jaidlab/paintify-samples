@@ -40,6 +40,8 @@ Use **Items** and **Styles** in the toolbar to choose which rows and columns are
 
 **Lock style** is checked by default. Uncheck it to cycle through the enabled styles for the same corpus item, even if the quick style filter is set to a single column. At a stack boundary the viewer moves to the next or previous nonempty style in column order, wrapping within the row. Checking the box again locks the current style. The preference is saved in this browser.
 
+The viewer toolbar includes a scrollable filmstrip. Click a thumbnail to jump directly to that shot. With **Lock style** checked it shows the current stack; unchecked, it groups the item’s shots by enabled style in navigation order. The highlighted thumbnail follows the displayed image, not a pending request.
+
 Search by title or corpus ID, or filter to a single style. **Next unseen** (**N** in the viewer) visits unreviewed shots in the filtered matrix without making you close each stack. Reviewed counts and the last opened shot in each stack survive a reload in this browser. The grid loads small WebP covers, not thousands of JXLs. The viewer opens the saved full-resolution JXL, with the same self-hosted decoder fallback as the crop desk. The filename below the viewer identifies the source relative to `out/`.
 
 ```sh

@@ -31,7 +31,7 @@ test('builds playable stacks from saved outputs, not request counts, traces or r
     await run('run_muse_2/item/style_oil.aa', 1, 'style', 'oil')
     await run('run_muse/item/style_oil.aa', 0, 'style', 'oil')
     await run('run_muse/retro_cgi_2/item/prompt_custom.aa', 0, 'prompt', 'custom')
-    await run('run_muse/item/orb_paint_seed_0.bb', 1, 'orb', 'paint')
+    await run('run_muse/item/orb_paint_seed_0.bb', 0, 'orb', 'paint')
     await write('cache/corpus/item/upload/first.png', inputs[0]!)
     await write('cache/corpus/item/second.png', inputs[1]!)
     await write('generated/item/item.muse.painting.bold+tactile.jxl', jxls[0]!)
@@ -51,8 +51,9 @@ test('builds playable stacks from saved outputs, not request counts, traces or r
       expect(await Bun.file(path.join(dest, shotUrl(shot))).bytes()).toEqual(jxls[i]!)
       expect(await Bun.file(path.join(dest, originalUrl(shot))).bytes()).toEqual(new Uint8Array(inputs[i]!))
       expect(await Bun.file(path.join(dest, referenceThumbUrl(shot))).exists()).toBe(true)
+      const thumbnail = await Bun.file(path.join(dest, thumbUrl(shot))).bytes()
+      expect((await sharp(thumbnail).metadata()).format).toBe('webp')
     }
-    expect(await Bun.file(path.join(dest, thumbUrl(shots[0]!))).exists()).toBe(true)
     expect((await readdir(dest)).sort()).toEqual(['originals', 'shots', 'thumbs'])
     expect((await discoverMuseShots(out, new Set(['empty']))).length).toBe(0)
   } finally {
