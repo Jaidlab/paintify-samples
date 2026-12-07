@@ -4,6 +4,7 @@ import {decodeImage} from '../crop/decode.ts'
 import {button, element, input, select} from '../crop/dom.ts'
 import {originalUrl, referenceThumbUrl, shotUrl, thumbUrl} from '../src/lib/muse/catalog.ts'
 import {cycleShot} from '../src/lib/muse/cycle.ts'
+import {visibilityLists} from '../src/lib/muse/visibility.ts'
 import {ReviewBook} from './ReviewBook.ts'
 import {VisibilityPicker} from './VisibilityPicker.ts'
 
@@ -292,7 +293,7 @@ try {
   catalog = await response.json() as MuseCatalog
   all = catalog.rows.flatMap(row => Object.values(row.cells).flat())
   element('inventory').textContent = `${catalog.rows.length} items × ${catalog.styles.length} styles`
-  visibility = new VisibilityPicker({items: catalog.rows.map(row => ({id: row.id, label: row.title})), styles: catalog.styles.map(id => ({id, label: styleName(id)}))}, refreshVisibility)
+  visibility = new VisibilityPicker(visibilityLists(catalog, styleName), refreshVisibility)
   styleFilter.onchange = search.oninput = renderSheet
   refreshVisibility()
 } catch (error) {

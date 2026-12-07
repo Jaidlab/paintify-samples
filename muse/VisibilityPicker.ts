@@ -1,27 +1,24 @@
+import {VisibilitySelection, type VisibilityLists} from '../src/lib/muse/visibility.ts'
 import {button, element, input} from '../crop/dom.ts'
 
-type Lists = Record<'items' | 'styles', {id: string; label: string}[]>
-type Kind = keyof Lists
-const storageKey = 'paintify.muse-review.visibility.v1'
+type Kind = keyof VisibilityLists
+const storageKey = 'paintify.muse-review.visibility.v2'
+const legacyKey = 'paintify.muse-review.visibility.v1'
 
-/** Store exclusions rather than an allowlist, so new corpus items and styles start visible. */
 export class VisibilityPicker {
-  private readonly hidden = {items: new Set<string>(), styles: new Set<string>()}
+  private readonly selections: Record<Kind, VisibilitySelection>
   private readonly dialog = element<HTMLDialogElement>('visibility')
   private readonly search = input('list-search')
   private readonly choices = element('choices')
   private kind: Kind = 'items'
   private changed = false
 
-  constructor(private readonly lists: Lists, refresh: () => void) {
+  constructor(private readonly lists: VisibilityLists, refresh: () => void) {
+    let saved: Partial<Record<Kind, unknown>> | null = null
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}')
-      for (const kind of ['items', 'styles'] as const) {
-        if (Array.isArray(saved?.[kind])) {
-          for (const {id} of lists[kind]) if (saved[kind].includes(id)) this.hidden[kind].add(id)
-        }
-      }
-    } catch { /* Use the full matrix when storage is unavailable. */ }
+      saved = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem(legacyKey) ?? 'null')
+    } catch { /* Use catalog defaults when storage is unavailable. */ }
+    this.selections = {items: new VisibilitySelection(lists.items, saved?.items), styles: new VisibilitySelection(lists.styles, saved?.styles)}
     for (const kind of ['items', 'styles'] as const) {
       const trigger = button(kind + '-list')
       trigger.disabled = false
@@ -45,27 +42,25 @@ export class VisibilityPicker {
 
   get open() { return this.dialog.open }
 
-  isVisible(kind: Kind, id: string) { return !this.hidden[kind].has(id) }
+  isVisible(kind: Kind, id: string) { return this.selections[kind].isVisible(id) }
 
   private updateCount(kind: Kind) {
     const total = this.lists[kind].length
-    const count = total - this.hidden[kind].size
+    const count = this.lists[kind].filter(({id}) => this.isVisible(kind, id)).length
     const title = kind === 'items' ? 'Items' : 'Styles'
     button(kind + '-list').textContent = count === total ? title : `${title} (${count}/${total})`
     if (kind === this.kind) element('list-count').textContent = `${count} of ${total} ${kind} visible`
   }
 
   private setVisible(boxes: Iterable<HTMLInputElement>, visible: boolean) {
-    const hidden = this.hidden[this.kind]
     for (const box of boxes) {
-      if (visible) hidden.delete(box.value)
-      else hidden.add(box.value)
+      this.selections[this.kind].setVisible(box.value, visible)
       box.checked = visible
     }
     this.changed = true
     this.updateCount(this.kind)
     try {
-      localStorage.setItem(storageKey, JSON.stringify({items: [...this.hidden.items], styles: [...this.hidden.styles]}))
+      localStorage.setItem(storageKey, JSON.stringify(this.selections))
     } catch { /* Keep the selection for this tab. */ }
   }
 
