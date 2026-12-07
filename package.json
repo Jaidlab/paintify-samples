@@ -19,7 +19,9 @@
     "test": "bun test --max-concurrency 1 ./test",
     "build": "bun scripts/build.ts",
     "crop:build": "bun scripts/buildCrop.ts",
-    "crop:deploy": "bun run crop:build && bun scripts/deployCrop.ts"
+    "crop:deploy": "bun run crop:build && bun scripts/deployCrop.ts",
+    "muse:build": "bun scripts/buildMuse.ts",
+    "muse:deploy": "bun run muse:build && bun scripts/deployMuse.ts"
   },
   "devDependencies": {
     "@jsquash/jxl": "^1.3.0",

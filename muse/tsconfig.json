@@ -1,0 +1,4 @@
+{
+  "extends": "../crop/tsconfig.json",
+  "include": ["./*.ts", "../crop/decode.ts", "../crop/dom.ts"]
+}

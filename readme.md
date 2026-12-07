@@ -32,6 +32,19 @@ Use `bun run build --prepare-only` to populate the cache without calling an imag
 
 An explicit `--input-dir` may point to another structured corpus or a legacy directory of images; `--output-dir` keeps separate generations apart. Optional generation settings are read from the YAML file beside the input directory (for example `src/corpus.yml`). Both `djxl` for corpus input preparation and `cjxl` for generated output encoding must be on PATH when needed.
 
+## Muse contact sheet
+
+[paintify-muse.hive.lan](https://paintify-muse.hive.lan/) lays out corpus items by row and styles by column. A numbered thumbnail opens the stack for that cell; a dash means there are no saved shots. Click the large image or use **← / →** to cycle in either direction with wraparound. The shot picker jumps directly to any take. Hold **Space** to compare with the original input and release to return to the same shot. On touchscreens, hold **Hold for original** instead. **Esc** returns to the matrix. Holding Space in the matrix compares the cover thumbnails with their inputs.
+
+Search by title or corpus ID, or filter to a single style. **Next unseen** (**N** in the viewer) visits unreviewed shots in the filtered matrix without making you close each stack. Reviewed counts and the last opened shot in each stack survive a reload in this browser. The grid loads small WebP covers, not thousands of JXLs. The viewer opens the saved full-resolution JXL, with the same self-hosted decoder fallback as the crop desk. The filename below the viewer identifies the source relative to `out/`.
+
+```sh
+bun run muse:build   # rebuild dist/muse from existing outputs; no generation calls
+bun run muse:deploy  # build, sync and atomically publish to ~/serve/paintify-muse on Hive
+```
+
+The build reads `src/corpus`, the `out/run_muse` and numbered `out/run_muse_N` JXL/JSON pairs (including nested custom-prompt runs) and legacy `*.muse.<style>[.<attributes>].jxl` outputs in `generated`, `corpus`, `sunburst-corpus` and `muse-smoke-test` under `out/`. Repeated requests in separate runs are separate shots; attribute variants share the base style’s column. Counts come from saved files, not a frozen inventory. For comparison, the build resolves each recorded input hash against cached uploads or extracts the input image from the matching legacy trace. If neither is available it labels the current prepared corpus input as a fallback. Only images, the review catalog and static app assets are published – not traces or raw sidecars. Deployment requires SSH and rsync (cwRsync on Windows); unchanged media are hard-linked from the previous release on Hive.
+
 ## Crop desk
 
 [paintify-crop.hive.lan](https://paintify-crop.hive.lan/) prepares named, resolution-independent crop presets. The catalog lists entries with `meta.ts` and either a local `image.jxl` or a source URL. Building the static crop desk materializes full, uncropped references from the shared source cache (source-only entries are published as PNGs), so the deployed site does not need to contact the source server. A dropped `two_eyed_mike_wazowski.muse.painting.jxl` selects `corpus/two_eyed_mike_wazowski`. You can still open PNG, WebP, JXL or JPEG files and assign them to a corpus entry without changing the reference image. Presets belonging to removed or legacy entries remain stored and exportable, but do not appear in the entry selector.
