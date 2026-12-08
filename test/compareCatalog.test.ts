@@ -19,6 +19,7 @@ async function fixture() {
   const suggestions: Suggestions = {
     version: 1,
     auditDate: '2026-12-07',
+    focusIds: ['sample'],
     entries: [{
       id: entry.id,
       status: 'recommended',
@@ -80,6 +81,7 @@ test('publishes live originals, exact alpha crops, oriented candidates and nativ
     const added = {...entry, id: 'added', title: 'New entry', crop: undefined}
     const catalog = await publishComparisonCatalog([entry, added], suggestions, options)
     expect(catalog.entries).toHaveLength(2)
+    expect(catalog.focusIds).toEqual(['sample'])
     expect(catalog.builtAt).toBe(options.builtAt)
     const [item, newItem] = catalog.entries
     expect(item.status).toBe('recommended')

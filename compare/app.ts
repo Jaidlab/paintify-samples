@@ -65,6 +65,7 @@ const statusLabels: Record<VerdictStatus, string> = {
 }
 
 const filterLabels: Record<string, string> = {
+  latest: 'Newly audited',
   candidates: 'With suggestions',
   recommended: 'Recommended',
   review: 'Review first',
@@ -76,7 +77,7 @@ const filterLabels: Record<string, string> = {
   decided: 'Decided',
 }
 
-const store = new ReviewStore()
+let store = new ReviewStore()
 const preferredCandidates = new Map<string, string>()
 let catalog: Catalog
 let entries: Array<ComparisonEntry> = []
@@ -136,6 +137,7 @@ function isDecided(entry: ComparisonEntry) {
 
 function matchesFilter(entry: ComparisonEntry, filter = el.filter.value) {
   switch (filter) {
+    case 'latest': return catalog.focusIds?.includes(entry.id) ?? true
     case 'all': return true
     case 'candidates': return entry.candidates.length > 0
     case 'undecided': return entry.candidates.length > 0 && !isDecided(entry)
@@ -477,7 +479,7 @@ el.importFile.addEventListener('change', async () => {
   if (!file || !ready) return
   try {
     if (file.size > 5_000_000) throw new Error('The review file is too large.')
-    const result = store.import(await file.text(), entries)
+    const result = store.import(await file.text(), entries, catalog.focusIds ? catalog.auditDate : undefined)
     applyFilter()
     renderReview()
     announce('Imported ' + result.imported + ' reviews.' + (result.skipped ? ' Skipped ' + result.skipped + ' entries outside this catalog.' : ''))
@@ -561,6 +563,13 @@ async function start() {
   const rank: Record<VerdictStatus, number> = {recommended: 0, review: 1, master: 2, no_upgrade: 3, not_audited: 4}
   entries = [...catalog.entries].sort((a, b) => rank[a.status] - rank[b.status] || a.title.localeCompare(b.title))
   if (!entries.length) throw new Error('The comparison catalog is empty.')
+  if (catalog.focusIds) {
+    // Preserve earlier choices in their original store; new candidates start undecided.
+    store = new ReviewStore(undefined, 'paintify-source-review:' + catalog.auditDate + ':v1')
+  } else {
+    el.filter.value = 'candidates'
+  }
+  el.inventory.title = 'Audit updated ' + catalog.auditDate
   const requested = entryFromHash()
   if (requested && !matchesFilter(requested.entry)) el.filter.value = 'all'
   renderList()

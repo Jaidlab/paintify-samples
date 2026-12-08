@@ -25,6 +25,32 @@ describe('source review persistence', () => {
     expect(imported.get('fitgirl')?.note).toBe('Prefer this color.')
   })
 
+  test('isolates a follow-up audit without losing earlier decisions or notes', () => {
+    const backend = storage()
+    const previous = new ReviewStore(backend)
+    previous.set('fitgirl', {choice: 'candidate', candidateId: 'candidate-1', note: 'Already applied.'})
+    const before = previous.snapshot()
+    const current = new ReviewStore(backend, 'paintify-source-review:2026-12-08:v1')
+    expect(current.reviews.size).toBe(0)
+    current.set('tay', {choice: 'revisit', note: 'Check the new source.'})
+    expect(new ReviewStore(backend).snapshot()).toEqual(before)
+    expect(new ReviewStore(backend, 'paintify-source-review:2026-12-08:v1').get('tay')).toEqual(current.get('tay'))
+  })
+
+  test('rejects prior-round and undated imports before changing current decisions', () => {
+    const book = new ReviewStore(storage(), 'paintify-source-review:2026-12-08:v1')
+    book.set('tay', {choice: 'revisit', note: 'Current round.'})
+    const before = book.snapshot()
+    const prior = {version: 1, auditDate: '2026-12-07', reviews: {
+      fitgirl: {choice: 'keep', note: 'Old choice.', updatedAt: '2026-12-07T12:00:00Z'},
+    }}
+    expect(() => book.import(JSON.stringify(prior), entries, '2026-12-08')).toThrow('different or unspecified audit')
+    expect(() => book.import(JSON.stringify({...prior, auditDate: undefined}), entries, '2026-12-08')).toThrow('different or unspecified audit')
+    expect(book.snapshot()).toEqual(before)
+    expect(book.import(JSON.stringify({...prior, auditDate: '2026-12-08'}), entries, '2026-12-08')).toEqual({imported: 1, skipped: 0})
+    expect(book.get('tay')?.note).toBe('Current round.')
+  })
+
   test('rejects an invalid candidate atomically without overwriting existing choices', () => {
     const book = new ReviewStore(storage())
     book.set('fitgirl', {choice: 'keep', note: 'Existing decision.'})

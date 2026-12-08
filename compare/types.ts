@@ -50,6 +50,8 @@ export type ComparisonEntry = {
 export type Catalog = {
   version: 1
   auditDate: string
+  /** Entries researched in the latest follow-up pass. */
+  focusIds?: Array<string>
   builtAt: string
   entries: Array<ComparisonEntry>
 }

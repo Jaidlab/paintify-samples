@@ -17,15 +17,15 @@ const {values} = parseArgs({
 if (values.help) {
   console.log('Build the static corpus comparison in dist/compare.')
   console.log('Usage: bun scripts/buildCompare.ts [--candidates path/to/staged-audit-images]')
-  console.log('Default candidates: private/agent/downloads/corpus-quality-2026-12-07')
+  console.log('Default candidates: private/agent/downloads/corpus-quality-<auditDate>')
   process.exit(0)
 }
 
 const outdir = path.join(root, 'dist/compare')
+const suggestions = await readSuggestions(path.join(root, 'compare/suggestions.json'))
 const candidatesRoot = values.candidates
   ? path.resolve(values.candidates)
-  : path.join(root, 'private/agent/downloads/corpus-quality-2026-12-07')
-const suggestions = await readSuggestions(path.join(root, 'compare/suggestions.json'))
+  : path.join(root, 'private/agent/downloads/corpus-quality-' + suggestions.auditDate)
 const corpus = await readCorpusEntries(path.join(root, 'src/corpus'))
 await rm(outdir, {recursive: true, force: true})
 await mkdir(outdir, {recursive: true})

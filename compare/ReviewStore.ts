@@ -9,6 +9,7 @@ export type Review = {
 
 export type ReviewLibrary = {
   version: 1
+  auditDate?: string
   reviews: Record<string, Review>
 }
 
@@ -23,10 +24,10 @@ export class ReviewStore {
   persistent = true
   private storage?: StorageLike
 
-  constructor(storage?: StorageLike) {
+  constructor(storage?: StorageLike, private readonly key = storageKey) {
     try {
       this.storage = storage ?? globalThis.localStorage
-      const saved = this.storage?.getItem(storageKey)
+      const saved = this.storage?.getItem(this.key)
       if (saved) {
         const data = this.parse(saved)
         for (const [id, review] of Object.entries(data.reviews)) this.reviews.set(id, review)
@@ -60,8 +61,11 @@ export class ReviewStore {
   }
 
   /** Validate the entire import before applying anything; reject unknown candidate choices. */
-  import(text: string, entries: Array<KnownEntry>) {
+  import(text: string, entries: Array<KnownEntry>, expectedAuditDate?: string) {
     const data = this.parse(text)
+    if (expectedAuditDate && data.auditDate !== expectedAuditDate) {
+      throw new Error('This review is from a different or unspecified audit. Import a ' + expectedAuditDate + ' review export.')
+    }
     const known = new Map(entries.map(entry => [entry.id, entry]))
     const additions: Array<[string, Review]> = []
     let skipped = 0
@@ -101,7 +105,7 @@ export class ReviewStore {
         updatedAt: review.updatedAt,
       }
     }
-    return {version: 1, reviews}
+    return {version: 1, ...('auditDate' in data && typeof data.auditDate === 'string' ? {auditDate: data.auditDate} : {}), reviews}
   }
 
   private save() {
@@ -110,7 +114,7 @@ export class ReviewStore {
         this.persistent = false
         return
       }
-      this.storage.setItem(storageKey, JSON.stringify(this.snapshot()))
+      this.storage.setItem(this.key, JSON.stringify(this.snapshot()))
       this.persistent = true
     } catch {
       this.persistent = false

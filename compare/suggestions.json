@@ -1,6 +1,25 @@
 {
   "version": 1,
-  "auditDate": "2026-12-07",
+  "auditDate": "2026-12-08",
+  "focusIds": [
+    "astronaut_riding_a_horse",
+    "bobrito_bandito",
+    "bombini_gusini",
+    "burbaloni_luliloli",
+    "cocofanto_elefanto",
+    "crungus",
+    "espressona_signora",
+    "girafa_celeste",
+    "giraffa_celeste",
+    "glorbo_fruttodrillo",
+    "la_vaca_saturno_saturnita",
+    "loab",
+    "puffer_jacket_pope",
+    "sad_hamster",
+    "spijuniro_golubiro",
+    "spiral_village",
+    "will_smith_eating_spaghetti"
+  ],
   "entries": [
     {
       "id": "agartha_math",
@@ -83,21 +102,20 @@
     },
     {
       "id": "ankha",
-      "status": "review",
-      "summary": "Located the creator's clothed dance animation with a 2160×3840 upload stream. Staged a sharp PNG at 0.5 s showing essentially the same dance pose, plus the full source video. The still is not proven to be the exact animation frame and has more top/bottom framing, including creator credit, so choose the frame/crop before replacement.",
-      "confidence": "high source; moderate frame equivalence",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 588,
-        "height": 891,
-        "bytes": 337308,
+        "width": 2160,
+        "height": 3840,
+        "bytes": 1239743,
         "format": "jxl",
         "hasLocalImage": true,
         "title": "Ankha",
         "crop": {
           "ratio": 0.5625,
-          "size": 100,
-          "x": 50,
-          "y": 50
+          "size": 82,
+          "x": 51,
+          "y": 99
         }
       },
       "sources": [
@@ -110,34 +128,20 @@
           "label": "KYM identification of official clothed animation"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Creator video frame at 0.5 s",
-          "asset": "ankha/candidate-1.png",
-          "sourceUrl": "https://www.youtube.com/watch?v=aAu91571IeY",
-          "pageUrl": "https://www.youtube.com/watch?v=aAu91571IeY",
-          "match": "Same original clothed animation, near matching pose; expanded framing",
-          "provenance": "Cleaner line art from creator's 4K vertical upload, not a third-party AI upscale. Native detail beyond author rendering not independently provable.",
-          "notes": "",
-          "isVector": false,
-          "isVideo": true
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "anubis_chan",
-      "status": "recommended",
-      "summary": "Recovered the creator’s original 1600 × 1600 JPEG upload, before Bluesky CDN WebP recompression. It has the exact artwork and framing. Original upload: 752 153 bytes, 4:4:4 chroma; current WebP: 95 570 bytes. This improves source fidelity without changing resolution.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
         "width": 1600,
         "height": 1600,
-        "bytes": 95570,
-        "format": "webp",
+        "bytes": 752153,
+        "format": "jpeg",
         "hasLocalImage": false,
         "title": "Anubis-Chan",
-        "sourceUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:hxpehe76bbtkuene7ylrbomi/bafkreiardp2kppakteh2d2cgzg6iovpnmii4b3cppfow3n2mi46uvgowia",
+        "sourceUrl": "https://boletus.us-west.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Ahxpehe76bbtkuene7ylrbomi&cid=bafkreiardp2kppakteh2d2cgzg6iovpnmii4b3cppfow3n2mi46uvgowia",
         "crop": {
           "size": 94,
           "x": 89,
@@ -150,20 +154,43 @@
           "label": "Celphase's original 2025-03-27 post"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Creator’s original upload",
-          "asset": "anubis_chan/candidate-1.jpeg",
-          "sourceUrl": "https://boletus.us-west.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Ahxpehe76bbtkuene7ylrbomi&cid=bafkreiardp2kppakteh2d2cgzg6iovpnmii4b3cppfow3n2mi46uvgowia",
-          "pageUrl": "https://bsky.app/profile/celphase.bsky.social/post/3llev5c4nas25",
-          "match": "Exact artwork and framing",
-          "provenance": "Original upload before CDN WebP transcoding; decoded channel MAE 0.695569 versus current; 27.1% of channel values differ.",
-          "notes": "",
-          "isVector": false,
-          "isVideo": false
+      "candidates": []
+    },
+    {
+      "id": "astronaut_riding_a_horse",
+      "status": "no_upgrade",
+      "summary": "The current 1024 × 1024 JPEG is already the official DALL-E 2 demonstration asset. The older OpenAI CDN copy is byte-for-byte identical; no better same-image source was verified.",
+      "confidence": "High: inspected current image and compared the two official downloads byte-for-byte.",
+      "auditedCurrent": {
+        "title": "Astronaut Riding a Horse",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 113034,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "sourceUrl": "https://images.ctfassets.net/kftzwdyauwt9/5GOIjwbUjLZHoGhX6q5oQg/d2984681d2a9466b71b7ca7632a8481c/Anastronautridingahorseinaphotorealisticstyle0.jpg",
+        "crop": {
+          "ratio": 1,
+          "size": 91,
+          "x": 0,
+          "y": 100
         }
-      ]
+      },
+      "sources": [
+        {
+          "url": "https://openai.com/index/dall-e-2/",
+          "label": "OpenAI DALL-E 2 demonstration page"
+        },
+        {
+          "url": "https://cdn.openai.com/dall-e-2/demos/text2im/astronaut/horse/photo/0.jpg",
+          "label": "Older official CDN file; identical 1024×1024 JPEG"
+        },
+        {
+          "url": "https://images.ctfassets.net/kftzwdyauwt9/5GOIjwbUjLZHoGhX6q5oQg/d2984681d2a9466b71b7ca7632a8481c/Anastronautridingahorseinaphotorealisticstyle0.jpg",
+          "label": "Current official image asset"
+        }
+      ],
+      "candidates": []
     },
     {
       "id": "ballerina_cappuccina",
@@ -237,18 +264,77 @@
       "candidates": []
     },
     {
-      "id": "bombardiro_crocodilo",
-      "status": "review",
-      "summary": "1000×992 WebP is the same full crocodile-bomber scene, with visibly cleaner teeth, cockpit framing and scales than the 500×500 current file when compared at equal scale. Approximately 3.97× the pixels. Native original provenance is not documented; this is an observed better-looking copy, not a verified original-generation file.",
-      "confidence": "high visual match; medium quality/provenance",
+      "id": "bobrito_bandito",
+      "status": "no_upgrade",
+      "summary": "The current canal-street beaver scene is already the publisher's 1008 × 1792 original WebP tier. A requested 3840-pixel optimizer rendition still decodes to 1008 × 1792 and adds compression; the PNG download converts that same WebP. The social card and white-background version use a different beaver rendering and omit the canal scene. The public manifest and generation scripts reveal no downloadable upstream PNG master of this exact scene.",
+      "confidence": "High for the inspected published variants; a larger or lossless upstream master may exist privately, but none was verified publicly.",
       "auditedCurrent": {
-        "width": 500,
-        "height": 500,
-        "bytes": 71558,
-        "format": "jpeg",
+        "title": "Bobrito Bandito",
+        "width": 1008,
+        "height": 1792,
+        "bytes": 487692,
+        "format": "webp",
+        "hasLocalImage": false,
+        "sourceUrl": "https://yumcut.com/brainrot-data/bobrito-bandito/original/prepared.webp",
+        "crop": {
+          "ratio": 0.5625,
+          "size": 78,
+          "x": 45,
+          "y": 44
+        }
+      },
+      "sources": [
+        {
+          "url": "https://yumcut.com/brainrot-characters/image/bobrito-bandito",
+          "label": "Publisher page for the selected recreation"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/bobrito-bandito/original/prepared.webp",
+          "label": "Current original scene: 1008 × 1792 WebP"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/manifest.json",
+          "label": "Public asset manifest: original WebP and smaller preview tiers"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/app.yumcut.com/blob/master/scripts/characters/prepare-character-images.ts",
+          "label": "Publisher asset pipeline: original tier is quality-95 WebP without resizing"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/yumcut-characters/blob/master/scripts/character-convert/README.md",
+          "label": "Publisher recreation pipeline: prepared PNG is generated upstream"
+        },
+        {
+          "url": "https://yumcut.com/_next/static/chunks/aecb024d196c5680.js",
+          "label": "Published download component: PNG is a native-size canvas conversion"
+        },
+        {
+          "url": "https://yumcut.com/_next/image?url=%2Fbrainrot-data%2Fbobrito-bandito%2Foriginal%2Fprepared.webp&w=3840&q=75",
+          "label": "Checked optimizer: still 1008 × 1792, recompressed"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/bobrito-bandito/original/empty.webp",
+          "label": "Checked white-background rendering: different scene and details"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/bobrito-bandito/social/square.jpg",
+          "label": "Checked 1200-square social card: different white-background rendering"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "bombardiro_crocodilo",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
+      "auditedCurrent": {
+        "width": 1000,
+        "height": 992,
+        "bytes": 65094,
+        "format": "webp",
         "hasLocalImage": false,
         "title": "Bombardiro Crocodilo",
-        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Bombardiro_Crocodillo.jpg",
+        "sourceUrl": "https://www.playbrainrot.org/images/characters/bombardiro-crocodilo.webp",
         "crop": {
           "ratio": 1.3333333333333333,
           "size": 100,
@@ -266,38 +352,68 @@
           "label": "Current Commons file"
         }
       ],
-      "candidates": [
+      "candidates": []
+    },
+    {
+      "id": "bombini_gusini",
+      "status": "no_upgrade",
+      "summary": "No better verified copy of the exact 686 × 386 goose-and-engines scene was found. PlayBrainrot carries the same scene at 686 × 386; matched-scale head and engine inspection shows no additional detail. Two 1600 × 1600 music-cover results were inspected and rejected because their goose anatomy, engine arrangement or composition is different.",
+      "confidence": "High for the inspected matches and rejections; no larger exact original established",
+      "sources": [
         {
-          "id": "candidate-1",
-          "label": "Larger PlayBrainrot copy",
-          "asset": "bombardiro_crocodilo/candidate-1.webp",
-          "sourceUrl": "https://www.playbrainrot.org/images/characters/bombardiro-crocodilo.webp",
-          "pageUrl": "https://www.playbrainrot.org/en/character/bombardiro-crocodilo/",
-          "match": "Recommend review/replacement: same scene, visibly cleaner resolved contours",
-          "provenance": "Unverified; same-image copy with observed visual differences",
-          "notes": "",
-          "isVector": false,
-          "isVideo": false
+          "url": "https://commons.wikimedia.org/wiki/File:Bombini_Gusini.webp",
+          "label": "Current Commons original and Fandom source history"
+        },
+        {
+          "url": "https://www.playbrainrot.org/en/character/bombombini-gusini/",
+          "label": "Matching 686 × 386 copy; no verified improvement"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/bombombini-gusini",
+          "label": "Meme origin reference checked"
+        },
+        {
+          "url": "https://audiomack.com/italian-brainrot/song/bombombini-gusini",
+          "label": "Larger music-cover rendition; different image"
+        },
+        {
+          "url": "https://audiomack.com/brainrot-italiano-music/song/bombombini-gusini-edm-1",
+          "label": "Larger music-cover rendition; altered goose and engines"
         }
-      ]
+      ],
+      "candidates": [],
+      "auditedCurrent": {
+        "title": "Bombini Gusini",
+        "width": 686,
+        "height": 386,
+        "bytes": 58316,
+        "format": "webp",
+        "hasLocalImage": false,
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bombini_Gusini.webp",
+        "crop": {
+          "ratio": 1.7777777777777777,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      }
     },
     {
       "id": "boneca_ambalabu",
-      "status": "review",
-      "summary": "Found a 1078 × 1074 copy of the same tire-frog scene with clearer tread and skin texture. It uses wider framing, with more space above the head and below the feet, so it requires a fresh crop. Processing history is undocumented; treat it as a cleaner-looking copy rather than a proven larger native generation.",
-      "confidence": "high visual match; medium provenance",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 474,
-        "height": 484,
-        "bytes": 35732,
-        "format": "jpeg",
+        "width": 1078,
+        "height": 1074,
+        "bytes": 98108,
+        "format": "webp",
         "hasLocalImage": false,
         "title": "Boneca Ambalabu",
-        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Boneca_Ambalabu.jpg",
+        "sourceUrl": "https://www.playbrainrot.org/images/characters/boneca-ambalabu.webp",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
-          "x": 71,
+          "size": 89.7,
+          "x": 56,
           "y": 50
         }
       },
@@ -311,20 +427,7 @@
           "label": "Current Commons file"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Larger PlayBrainrot copy",
-          "asset": "boneca_ambalabu/candidate-1.webp",
-          "sourceUrl": "https://www.playbrainrot.org/images/characters/boneca-ambalabu.webp",
-          "pageUrl": "https://www.playbrainrot.org/en/character/boneca-ambalabu/",
-          "match": "Recommend review/replacement: clearly cleaner visible tread/scales; slight framing change",
-          "provenance": "Unverified; same-image copy with observed visual differences",
-          "notes": "",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "brainrot_relapse",
@@ -359,9 +462,8 @@
     },
     {
       "id": "brr_brr_patapim",
-      "status": "recommended",
-      "summary": "922×1230 PNG from Know Your Meme's Original AI Image archive is a clean portrait version of the same scene. Current 936×936 file has white subtitle text across the feet and appears vertically compressed relative to this portrait. This is a framing/text-cleanliness upgrade, with about 1.29× total pixels, rather than a blanket 2× resolution claim. Rework/review the crop for the changed aspect.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "Kept after the 2026-12-08 review: the current copy has a caption and the earlier proposed copy is cropped. Neither met the requested preference, so that proposal is retired.",
       "auditedCurrent": {
         "width": 936,
         "height": 936,
@@ -381,34 +483,65 @@
           "label": "Current Commons file"
         }
       ],
-      "candidates": [
+      "candidates": []
+    },
+    {
+      "id": "burbaloni_luliloli",
+      "status": "no_upgrade",
+      "summary": "The current 1079 × 1078 image is already a detailed copy of this exact coconut-capybara beach scene. A matching 1080 × 1078 PlayBrainrot copy adds only one column and no meaningful detail in the matched-scale eye, fur and whisker comparison. A 1254 × 1254 gallery image changes the beach and animal rendering; a 1024 × 1024 DeviantArt PNG also changes the face, teeth and fur. Those larger or lossless-format alternatives are different renderings, not upgrades to this image.",
+      "confidence": "High visual comparison confidence; no superior exact source established",
+      "sources": [
         {
-          "id": "candidate-1",
-          "label": "Clean portrait without subtitles",
-          "asset": "brr_brr_patapim/candidate-1.png",
-          "sourceUrl": "https://i.kym-cdn.com/photos/images/original/003/034/351/8c5.png",
-          "pageUrl": "https://knowyourmeme.com/photos/3034351-brr-brr-patapim",
-          "match": "Recommend: removes subtitle overlay and restores the portrait composition",
-          "provenance": "KYM labels this Original AI Image and links TikTok as source; original generator master is not established",
-          "notes": "",
-          "isVector": false,
-          "isVideo": false
+          "url": "https://www.playbrainrot.org/en/character/burbaloni-lulilolli/",
+          "label": "Matching 1080 × 1078 copy; negligible dimension difference"
+        },
+        {
+          "url": "https://brainrotcharacters.net/character/burbaloni-luliloli/",
+          "label": "1254 × 1254 gallery image; different beach and rendering"
+        },
+        {
+          "url": "https://www.deviantart.com/thebrainrotter/art/Burbaloni-Luliloli-1220710418",
+          "label": "1024 × 1024 PNG; different face and fur"
+        },
+        {
+          "url": "https://italianbrainrot.wikioasis.org/wiki/Capibarello_Coccosini",
+          "label": "Creator and original-video trail checked"
         }
-      ]
+      ],
+      "candidates": [],
+      "auditedCurrent": {
+        "title": "Burbaloni Luliloli",
+        "width": 1079,
+        "height": 1078,
+        "bytes": 147905,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "crop": {
+          "ratio": 1,
+          "size": 96,
+          "x": 100,
+          "y": 100
+        }
+      }
     },
     {
       "id": "cappuccino_assassino",
-      "status": "review",
-      "summary": "1000×992 WebP matches the current moonlit ninja-cup scene. Equal-size detail crops show cleaner headband/logo contours and much less compression/noise than the 576×576 WebP. Roughly 2.99× the pixels. Processing history is unknown, so treat this as a visually cleaner copy rather than proof of a larger native generation.",
-      "confidence": "high match; medium improvement/provenance",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 576,
-        "height": 576,
-        "bytes": 43200,
+        "width": 1000,
+        "height": 992,
+        "bytes": 91418,
         "format": "webp",
         "hasLocalImage": false,
         "title": "Cappuccino Assassino",
-        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Cappucino_assasino.webp"
+        "sourceUrl": "https://www.playbrainrot.org/images/characters/cappuccino-assassino.webp",
+        "crop": {
+          "ratio": 1,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
       },
       "sources": [
         {
@@ -420,38 +553,24 @@
           "label": "Origin and source trail"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Larger PlayBrainrot copy",
-          "asset": "cappuccino_assassino/candidate-1.webp",
-          "sourceUrl": "https://www.playbrainrot.org/images/characters/cappuccino-assassino.webp",
-          "pageUrl": "https://www.playbrainrot.org/en/character/cappuccino-assassino/",
-          "match": "Recommend review: same scene, cleaner edges and smoother compressed areas; possible processing history unknown",
-          "provenance": "Unverified; same-image copy with observed visual differences",
-          "notes": "",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "car_screamer",
-      "status": "review",
-      "summary": "Found and downloaded an archival K-fee upload whose maximum video stream is 640 × 480. The landscape is visibly cleaner than the current 480 × 360 capture. A frame at 8 s is staged; timestamp/camera/car position should be matched before replacement. Treat as a promising cleaner SD source, not a proven original master.",
-      "confidence": "medium",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 480,
-        "height": 360,
-        "bytes": 13635,
+        "width": 640,
+        "height": 480,
+        "bytes": 175907,
         "format": "jxl",
         "hasLocalImage": true,
         "title": "Car Screamer",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 92,
+          "size": 84,
           "x": 0,
-          "y": 0
+          "y": 25
         }
       },
       "sources": [
@@ -464,20 +583,7 @@
           "label": "Commercial identification"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Archival video frame at 8 s",
-          "asset": "car_screamer/candidate-1.png",
-          "sourceUrl": "https://www.youtube.com/watch?v=Oa7M5LdJieU",
-          "pageUrl": "https://www.youtube.com/watch?v=Oa7M5LdJieU",
-          "match": "Same commercial and landscape shot; exact timestamp not locked",
-          "provenance": "Cleaner SD copy and 1.33× linear resolution",
-          "notes": "Existing crop yields approximately 589 × 442 versus 442 × 331, but check camera position/timestamp",
-          "isVector": false,
-          "isVideo": true
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "chimpanzini_bananini",
@@ -513,13 +619,12 @@
     },
     {
       "id": "claude",
-      "status": "recommended",
-      "summary": "Anthropic serves a clean transparent PNG of the same idle pixel mascot. It removes the blurred edges and opaque screenshot background in the current 308 × 235 image. The full canvas is 2750 × 1850, but the actual nontransparent sprite is 1200 × 800; crop and pad around the sprite before preserving the present framing.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement. The official sprite was cropped and transparently padded to preserve the existing 4:3 framing.",
       "auditedCurrent": {
-        "width": 308,
-        "height": 235,
-        "bytes": 3661,
+        "width": 1400,
+        "height": 1050,
+        "bytes": 1544,
         "format": "jxl",
         "hasLocalImage": true,
         "title": "Claude",
@@ -540,26 +645,12 @@
           "label": "Asset provenance and dimensions"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Official transparent Clawd still",
-          "asset": "claude/candidate-1.png",
-          "sourceUrl": "https://claude.ai/images/clawd/core/Clawd-Still.png",
-          "pageUrl": "https://github.com/yucapro/clawdmeter-codex/blob/main/research/clawd-official/README.md",
-          "match": "Same idle pose and pixel geometry; different canvas and transparency",
-          "provenance": "Official pixel-art asset; clean edges, not extra photographic detail",
-          "notes": "Active alpha bounds: x=736, y=1050, width=1200, height=800. The existing crop cannot be copied blindly onto the full asset.",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "clawd_sticker",
-      "status": "review",
-      "summary": "Theia Vogel's creator-hosted happy sticker is a clean 2000 × 2000 transparent PNG and is offered under CC0. It is a revised drawing: the face, stroke thickness and petal shapes differ from your 1251 × 1251 sticker. Useful as an optional cleaner rendition, not an exact replacement.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "Kept after the 2026-12-08 review: the proposed sticker was a different drawing. The current sticker remains the reference and the earlier proposal is retired.",
       "auditedCurrent": {
         "width": 1251,
         "height": 1251,
@@ -574,37 +665,23 @@
           "label": "Creator download page and CC0 statement"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Creator’s revised happy sticker",
-          "asset": "clawd_sticker/candidate-1.png",
-          "sourceUrl": "https://vgel.me/misc/claude-stickers/no_outline/happy_no_outline.png",
-          "pageUrl": "https://vgel.me/misc/claude-stickers/",
-          "match": "Revised drawing of same character and expression",
-          "provenance": "Creator-hosted PNG",
-          "notes": "Visually verified changed face and petal geometry. Current intentional square padding should be preserved if retaining the existing drawing.",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "clickbait_tree",
-      "status": "review",
-      "summary": "Found a visibly cleaner 755 × 755 version of the same frontal tree composition on DeviantArt. It has square framing and altered-looking fine texture; no earlier native master or enhancement history was documented. Treat it as an enhanced-looking alternative, not proven recovered detail. The archived meme original is only 260 × 217, matching the current source.",
-      "confidence": "medium",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 260,
-        "height": 217,
-        "bytes": 22710,
+        "width": 755,
+        "height": 755,
+        "bytes": 139745,
         "format": "jxl",
         "hasLocalImage": true,
         "title": "Clickbait Tree",
         "crop": {
           "ratio": 1,
           "size": 88,
-          "x": 48,
+          "x": 44,
           "y": 0
         }
       },
@@ -618,15 +695,131 @@
           "label": "Archived 260 × 217 frontal original"
         }
       ],
+      "candidates": []
+    },
+    {
+      "id": "cocofanto_elefanto",
+      "status": "no_upgrade",
+      "summary": "The current tropical-beach coconut elephant scene is already the publisher's 1008 × 1792 original WebP tier. A requested 3840-pixel optimizer rendition still decodes to 1008 × 1792 and adds compression; the PNG download converts that same WebP. The social card and white-background version change the elephant's pose and coconut shell and omit the beach scene. The public manifest and generation scripts reveal no downloadable upstream PNG master of this exact scene.",
+      "confidence": "High for the inspected published variants; a larger or lossless upstream master may exist privately, but none was verified publicly.",
+      "auditedCurrent": {
+        "title": "Cocofanto Elefanto",
+        "width": 1008,
+        "height": 1792,
+        "bytes": 504444,
+        "format": "webp",
+        "hasLocalImage": false,
+        "sourceUrl": "https://yumcut.com/brainrot-data/cocofanto-elefanto/original/prepared.webp",
+        "crop": {
+          "ratio": 1,
+          "size": 73,
+          "x": 51,
+          "y": 55
+        }
+      },
+      "sources": [
+        {
+          "url": "https://yumcut.com/brainrot-characters/image/cocofanto-elefanto",
+          "label": "Publisher page for the selected recreation"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/cocofanto-elefanto/original/prepared.webp",
+          "label": "Current original scene: 1008 × 1792 WebP"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/manifest.json",
+          "label": "Public asset manifest: original WebP and smaller preview tiers"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/app.yumcut.com/blob/master/scripts/characters/prepare-character-images.ts",
+          "label": "Publisher asset pipeline: original tier is quality-95 WebP without resizing"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/yumcut-characters/blob/master/scripts/character-convert/README.md",
+          "label": "Publisher recreation pipeline: prepared PNG is generated upstream"
+        },
+        {
+          "url": "https://yumcut.com/_next/static/chunks/aecb024d196c5680.js",
+          "label": "Published download component: PNG is a native-size canvas conversion"
+        },
+        {
+          "url": "https://yumcut.com/_next/image?url=%2Fbrainrot-data%2Fcocofanto-elefanto%2Foriginal%2Fprepared.webp&w=3840&q=75",
+          "label": "Checked optimizer: still 1008 × 1792, recompressed"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/cocofanto-elefanto/original/empty.webp",
+          "label": "Checked white-background rendering: different scene and details"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/cocofanto-elefanto/social/square.jpg",
+          "label": "Checked 1200-square social card: different white-background rendering"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "crungus",
+      "status": "recommended",
+      "summary": "An archived June 2022 PNG contains the exact nine-image grid and center creature. A lossless 940 × 943 crop matches the current framing and visibly avoids the Guardian JPEG’s compression smearing. This is a cleaner source at the same scale, with no upscaling.",
+      "confidence": "High: exact grid identity visually checked; x29,y197,940 × 943 crop aligns with current source; downloaded PNG SHA-1 matches the Commons archive.",
+      "auditedCurrent": {
+        "title": "Crungus",
+        "width": 940,
+        "height": 943,
+        "bytes": 143519,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "sourceUrl": "https://i.guim.co.uk/img/media/ceb453005b220d52e8d90dd0c55f747b56380e2f/29_197_940_943/master/940.jpg?crop=none&dpr=1&s=none&width=940",
+        "crop": {
+          "ratio": 1,
+          "size": 29,
+          "x": 50,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://naked-science.ru/community/468980",
+          "label": "June 23, 2022 article carrying the original screenshot"
+        },
+        {
+          "url": "https://naked-science.ru/wp-content/uploads/2022/06/image-318.png",
+          "label": "Full 994×1170 PNG screenshot; source of the lossless crop"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Craiyon_images_of_crungus_(2).png",
+          "label": "Commons archive with matching PNG checksum"
+        },
+        {
+          "url": "https://twitter.com/Brainmage/status/1538111384390619136",
+          "label": "Guy Kelly’s original Crungus post"
+        },
+        {
+          "url": "https://www.theguardian.com/technology/2023/mar/16/the-stupidity-of-ai-artificial-intelligence-dall-e-chatgpt",
+          "label": "Current JPEG publication"
+        }
+      ],
       "candidates": [
         {
-          "id": "candidate-1",
-          "label": "Cleaner-looking square rendition",
-          "asset": "clickbait_tree/candidate-1.jpeg",
-          "pageUrl": "https://www.deviantart.com/wessieboi99/art/Wise-Mystical-Tree-946370848",
-          "match": "Same composition with different aspect ratio and fine texture",
-          "provenance": "Unknown; do not assume native extra detail",
-          "notes": "Downloaded public full-view JPEG. Original PNG download returned 404. Page flags alone do not establish whether earlier enhancement occurred.",
+          "id": "candidate-3",
+          "label": "Losslessly cropped archived PNG · same framing",
+          "asset": "crungus/candidate-3.png",
+          "pageUrl": "https://naked-science.ru/community/468980",
+          "match": "Exact same nine-image grid and center creature. Extracted x29,y197,width940,height943 from the archived 994 × 1170 screenshot to match the current Guardian crop.",
+          "provenance": "Derived locally by lossless pixel extraction from the June 2022 PNG served by Naked Science. Its full-file SHA-1 is 9be0b0f4d2209935f5f65c4fb3083506ba5d373b, matching Commons.",
+          "notes": "940 × 943 PNG. No resampling, enhancement or upscaling. The center creature remains approximately 280 pixels across; the improvement is avoiding a later JPEG encoding, not greater native resolution. Existing center-selection crop can retain its placement because the complete grid framing matches.",
+          "isVector": false,
+          "isVideo": false
+        },
+        {
+          "id": "candidate-2",
+          "label": "Untouched PNG screenshot · includes interface",
+          "asset": "crungus/candidate-2.png",
+          "sourceUrl": "https://naked-science.ru/wp-content/uploads/2022/06/image-318.png",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Craiyon_images_of_crungus_(2).png",
+          "match": "Same exact grid and center creature, but the full screenshot includes the Craiyon prompt and button above the grid.",
+          "provenance": "Unmodified 994 × 1170, 456172-byte PNG downloaded from the June 2022 article. SHA-1 matches the Commons archive.",
+          "notes": "Retained as the source master for the preferred cropped PNG. Extra dimensions are interface/padding, not additional image detail. Applying the existing normalized center crop directly to this full screenshot would change the selected region; use the first candidate to preserve current framing.",
           "isVector": false,
           "isVideo": false
         }
@@ -719,17 +912,16 @@
     },
     {
       "id": "e",
-      "status": "recommended",
-      "summary": "Traced Farquadiplier to Cyndago's original 2015 tweet. Original image is 627 × 627 versus current 600 × 600. This is a small genuine source-resolution improvement, about 9.2% more full-image pixels, with better provenance rather than a dramatic visual gain.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 600,
-        "height": 600,
-        "bytes": 56639,
+        "width": 627,
+        "height": 627,
+        "bytes": 46391,
         "format": "jpeg",
         "hasLocalImage": false,
         "title": "E",
-        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/365/843/65d.jpg",
+        "sourceUrl": "https://pbs.twimg.com/media/CF2ENulUUAAFAvD.jpg?name=orig",
         "crop": {
           "ratio": 1,
           "size": 80,
@@ -751,20 +943,7 @@
           "label": "Current 600 × 600 copy"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Cyndago’s original JPEG",
-          "asset": "e/candidate-1.jpg",
-          "sourceUrl": "https://pbs.twimg.com/media/CF2ENulUUAAFAvD.jpg?name=orig",
-          "pageUrl": "https://twitter.com/cyndago/status/602783297001824256",
-          "match": "Same original composite",
-          "provenance": "Original creator JPEG, 4.5% more pixels per side",
-          "notes": "Existing 80% crop becomes about 502 × 502 versus 480 × 480; check same framing",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "ecce_homo",
@@ -803,22 +982,80 @@
       "candidates": []
     },
     {
-      "id": "fitgirl",
-      "status": "recommended",
-      "summary": "Verified the same Amélie spoon still at 1600 × 900 from Cineville's cinema listing. Current is 600 × 374. The cinema image has visibly finer detail and is a useful replacement. The image-search URL advertised w=3840, but the untransformed underlying asset is only 1600 × 900, so 3840 would be an upscale. A separate wallpaper mirror also decodes to 1600 × 900 despite claiming 1920 × 1080.",
-      "confidence": "high",
+      "id": "espressona_signora",
+      "status": "no_upgrade",
+      "summary": "The current coffee-cup woman in the warm bar interior is already the publisher's 1008 × 1792 original WebP tier. A requested 3840-pixel optimizer rendition still decodes to 1008 × 1792 and adds compression; the PNG download converts that same WebP. The social card and white-background version use a more stylized woman and omit the bar scene. The public manifest and generation scripts reveal no downloadable upstream PNG master of this exact scene.",
+      "confidence": "High for the inspected published variants; a larger or lossless upstream master may exist privately, but none was verified publicly.",
       "auditedCurrent": {
-        "width": 600,
-        "height": 374,
-        "bytes": 20122,
+        "title": "Espressona Signora",
+        "width": 1008,
+        "height": 1792,
+        "bytes": 440278,
+        "format": "webp",
+        "hasLocalImage": false,
+        "sourceUrl": "https://yumcut.com/brainrot-data/espressona-signora/original/prepared.webp",
+        "crop": {
+          "size": 73,
+          "x": 49,
+          "y": 64
+        }
+      },
+      "sources": [
+        {
+          "url": "https://yumcut.com/brainrot-characters/image/espressona-signora",
+          "label": "Publisher page for the selected recreation"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/espressona-signora/original/prepared.webp",
+          "label": "Current original scene: 1008 × 1792 WebP"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/manifest.json",
+          "label": "Public asset manifest: original WebP and smaller preview tiers"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/app.yumcut.com/blob/master/scripts/characters/prepare-character-images.ts",
+          "label": "Publisher asset pipeline: original tier is quality-95 WebP without resizing"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/yumcut-characters/blob/master/scripts/character-convert/README.md",
+          "label": "Publisher recreation pipeline: prepared PNG is generated upstream"
+        },
+        {
+          "url": "https://yumcut.com/_next/static/chunks/aecb024d196c5680.js",
+          "label": "Published download component: PNG is a native-size canvas conversion"
+        },
+        {
+          "url": "https://yumcut.com/_next/image?url=%2Fbrainrot-data%2Fespressona-signora%2Foriginal%2Fprepared.webp&w=3840&q=75",
+          "label": "Checked optimizer: still 1008 × 1792, recompressed"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/espressona-signora/original/empty.webp",
+          "label": "Checked white-background rendering: different scene and details"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/espressona-signora/social/square.jpg",
+          "label": "Checked 1200-square social card: different white-background rendering"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "fitgirl",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
+      "auditedCurrent": {
+        "width": 1600,
+        "height": 900,
+        "bytes": 98726,
         "format": "jxl",
         "hasLocalImage": true,
         "title": "FitGirl",
         "crop": {
           "ratio": 1,
-          "size": 100,
-          "x": 43,
-          "y": 50
+          "size": 96,
+          "x": 53,
+          "y": 69
         }
       },
       "sources": [
@@ -831,32 +1068,7 @@
           "label": "Mirror; real decoded file is 1600 × 900"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Cineville film still",
-          "asset": "fitgirl/candidate-1.jpg",
-          "sourceUrl": "https://culturekit-assets.imgix.net/1/assets/4b3e5c25-e280-4e1d-9bd9-42b28917a0ef.jpg",
-          "pageUrl": "https://cineville.nl/en-GB/films/amelie",
-          "match": "Same film still and spoon pose",
-          "provenance": "Higher detail; cinema-distributed source",
-          "notes": "Source aspect differs from 600 × 374; square crop could be 900 × 900 versus 374 × 374, but recheck position",
-          "isVector": false,
-          "isVideo": false
-        },
-        {
-          "id": "candidate-2",
-          "label": "Wallpaper mirror of the film still",
-          "asset": "fitgirl/candidate-2.jpg",
-          "sourceUrl": "https://wallpapersbin.com/wallpapers/original/63a6e1238bf70.jpg",
-          "pageUrl": "https://wallpapersbin.com",
-          "match": "Same still, slight color/compression differences",
-          "provenance": "Alternative larger copy; not 1920 × 1080 as claimed",
-          "notes": "Same crop considerations",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "frieren",
@@ -892,21 +1104,20 @@
     },
     {
       "id": "frigo_camelo",
-      "status": "review",
-      "summary": "1000×1000 WebP matches the current 573×572 city/camel/fridge/boots image and reveals finer camel fur and crisper refrigerator handle/door edges in equal-scale crops. Roughly 3.05× the pixels. Prefer this over the 680×679 KYM screenshot, which has a fullscreen-control icon. Native generation provenance is undocumented.",
-      "confidence": "high visual match; medium provenance",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 573,
-        "height": 572,
-        "bytes": 464534,
-        "format": "png",
+        "width": 1000,
+        "height": 1000,
+        "bytes": 72514,
+        "format": "webp",
         "hasLocalImage": false,
         "title": "Frigo Camelo",
-        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Frigo_Camelo.png",
+        "sourceUrl": "https://www.playbrainrot.org/images/characters/frigo-camelo.webp",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
-          "x": 50,
+          "size": 98.2,
+          "x": 51,
           "y": 50
         }
       },
@@ -920,20 +1131,7 @@
           "label": "KYM source trail"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Larger PlayBrainrot copy",
-          "asset": "frigo_camelo/candidate-1.webp",
-          "sourceUrl": "https://www.playbrainrot.org/images/characters/frigo-camelo.webp",
-          "pageUrl": "https://www.playbrainrot.org/en/character/frigo-camelo/",
-          "match": "Recommend review/replacement: sharper fur and door details, no fullscreen UI",
-          "provenance": "Unverified; same-image copy with observed visual differences",
-          "notes": "",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "fukouna_shoujo",
@@ -957,6 +1155,183 @@
         {
           "url": "https://knowyourmeme.com/sensitive/memes/fukouna-shoujo-03",
           "label": "History documents the empty-machine edit by imOlallie on 2018-03-18"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "girafa_celeste",
+      "status": "no_upgrade",
+      "summary": "The current alternate Girafa Celeste in the greenhouse is already the publisher's 1008 × 1792 original WebP tier. A requested 3840-pixel optimizer rendition still decodes to 1008 × 1792 and adds compression; the PNG download converts that same WebP. The social card and white-background version alter the body proportions and omit the greenhouse scene; the canonical moon scene is separate artwork. The public manifest and generation scripts reveal no downloadable upstream PNG master of this exact scene.",
+      "confidence": "High for the inspected published variants; a larger or lossless upstream master may exist privately, but none was verified publicly.",
+      "auditedCurrent": {
+        "title": "Girafa Celeste (alternate)",
+        "width": 1008,
+        "height": 1792,
+        "bytes": 641506,
+        "format": "webp",
+        "hasLocalImage": false,
+        "sourceUrl": "https://yumcut.com/brainrot-data/girafa-celeste/original/prepared.webp",
+        "crop": {
+          "ratio": 0.75,
+          "size": 77,
+          "x": 48,
+          "y": 52
+        }
+      },
+      "sources": [
+        {
+          "url": "https://yumcut.com/brainrot-characters/image/girafa-celeste",
+          "label": "Publisher page for the selected recreation"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/girafa-celeste/original/prepared.webp",
+          "label": "Current original scene: 1008 × 1792 WebP"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/manifest.json",
+          "label": "Public asset manifest: original WebP and smaller preview tiers"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/app.yumcut.com/blob/master/scripts/characters/prepare-character-images.ts",
+          "label": "Publisher asset pipeline: original tier is quality-95 WebP without resizing"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/yumcut-characters/blob/master/scripts/character-convert/README.md",
+          "label": "Publisher recreation pipeline: prepared PNG is generated upstream"
+        },
+        {
+          "url": "https://yumcut.com/_next/static/chunks/aecb024d196c5680.js",
+          "label": "Published download component: PNG is a native-size canvas conversion"
+        },
+        {
+          "url": "https://yumcut.com/_next/image?url=%2Fbrainrot-data%2Fgirafa-celeste%2Foriginal%2Fprepared.webp&w=3840&q=75",
+          "label": "Checked optimizer: still 1008 × 1792, recompressed"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/girafa-celeste/original/empty.webp",
+          "label": "Checked white-background rendering: different scene and details"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/girafa-celeste/social/square.jpg",
+          "label": "Checked 1200-square social card: different white-background rendering"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "giraffa_celeste",
+      "status": "review",
+      "summary": "Found a wider 857 × 832 copy of the same watermelon-giraffe, helmet and boots scene. It restores the complete left boot and side scenery clipped from the current 479 × 640 Commons copy. Matched-scale helmet and lace details are visibly smoother, so the larger dimensions are not a verified native-detail improvement. Offer this only as an optional framing alternative with a softness tradeoff. Other larger gallery, album and puzzle results were different renderings.",
+      "confidence": "High scene match and framing benefit; high observed smoothing; original processing history unknown",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Giraffa_Celeste.jpg",
+          "label": "Current 479 × 640 Commons image and source history"
+        },
+        {
+          "url": "https://www.playbrainrot.org/en/character/girafa-celeste/",
+          "label": "Wider matching scene; smoother detail"
+        },
+        {
+          "url": "https://italianbrainrotwiki.com/character/giraffa-celeste/",
+          "label": "1024 × 621 illustration; different rendering"
+        },
+        {
+          "url": "https://music.amazon.co.uk/albums/B0FM8P2R8C",
+          "label": "500 × 500 album artwork; different rendering"
+        },
+        {
+          "url": "https://puzzlefactory.com/puzzles-for-kids/639955-giraffa-celeste-italian-brainrot-jigsaw-puzzle",
+          "label": "969 × 974 cartoon version; different rendering"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Wider scene with complete boot; softer detail",
+          "asset": "giraffa_celeste/candidate-1.webp",
+          "sourceUrl": "https://www.playbrainrot.org/images/characters/girafa-celeste.webp",
+          "pageUrl": "https://www.playbrainrot.org/en/character/girafa-celeste/",
+          "match": "Same base illustration and pose, with wider framing around the boots and background",
+          "provenance": "Public PlayBrainrot copy. Its original generation resolution and processing history are undocumented. Larger dimensions do not establish additional native detail.",
+          "notes": "The framing benefit is the reason to review this image. Helmet and boot-lace details are smoother than the current Commons copy at matched subject scale. Do not describe this as a detail or resolution recommendation. The current 3:4 crop must be recalculated on the 857 × 832 canvas; a full-height 3:4 crop is 624 × 832. The website uses the spelling Girafa, but this asset matches the Commons Giraffa scene rather than the separate Yumcut variant.",
+          "isVector": false,
+          "isVideo": false
+        }
+      ],
+      "auditedCurrent": {
+        "title": "Giraffa Celeste",
+        "width": 479,
+        "height": 640,
+        "bytes": 41433,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Giraffa_Celeste.jpg",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    {
+      "id": "glorbo_fruttodrillo",
+      "status": "no_upgrade",
+      "summary": "The current watermelon crocodile beside a farm field is already the publisher's 1008 × 1792 original WebP tier. A requested 3840-pixel optimizer rendition still decodes to 1008 × 1792 and adds compression; the PNG download converts that same WebP. The social card and white-background version change the crocodile's pose and omit the farm scene. The public manifest and generation scripts reveal no downloadable upstream PNG master of this exact scene.",
+      "confidence": "High for the inspected published variants; a larger or lossless upstream master may exist privately, but none was verified publicly.",
+      "auditedCurrent": {
+        "title": "Glorbo Fruttodrillo",
+        "width": 1008,
+        "height": 1792,
+        "bytes": 587636,
+        "format": "webp",
+        "hasLocalImage": false,
+        "sourceUrl": "https://yumcut.com/brainrot-data/glorbo-fruttodrillo/original/prepared.webp",
+        "crop": {
+          "ratio": 1,
+          "size": 76,
+          "x": 49,
+          "y": 56
+        }
+      },
+      "sources": [
+        {
+          "url": "https://yumcut.com/brainrot-characters/image/glorbo-fruttodrillo",
+          "label": "Publisher page for the selected recreation"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/glorbo-fruttodrillo/original/prepared.webp",
+          "label": "Current original scene: 1008 × 1792 WebP"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/manifest.json",
+          "label": "Public asset manifest: original WebP and smaller preview tiers"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/app.yumcut.com/blob/master/scripts/characters/prepare-character-images.ts",
+          "label": "Publisher asset pipeline: original tier is quality-95 WebP without resizing"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/yumcut-characters/blob/master/scripts/character-convert/README.md",
+          "label": "Publisher recreation pipeline: prepared PNG is generated upstream"
+        },
+        {
+          "url": "https://yumcut.com/_next/static/chunks/aecb024d196c5680.js",
+          "label": "Published download component: PNG is a native-size canvas conversion"
+        },
+        {
+          "url": "https://yumcut.com/_next/image?url=%2Fbrainrot-data%2Fglorbo-fruttodrillo%2Foriginal%2Fprepared.webp&w=3840&q=75",
+          "label": "Checked optimizer: still 1008 × 1792, recompressed"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/glorbo-fruttodrillo/original/empty.webp",
+          "label": "Checked white-background rendering: different scene and details"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/glorbo-fruttodrillo/social/square.jpg",
+          "label": "Checked 1200-square social card: different white-background rendering"
         }
       ],
       "candidates": []
@@ -994,20 +1369,20 @@
     },
     {
       "id": "harry_dresden",
-      "status": "review",
-      "summary": "Found and downloaded the original public YouTube source (2880×2160) linked by Commons. The exact screenshot moment is at 128 s / 09:05:48, but the pause icon is baked into that source too. Staged a clean nearby frame at 130 s / 09:05:50. It changes the pose and includes blurred side padding; larger stream dimensions are not proof of native 4K camera detail.",
-      "confidence": "high match to video; no exact-frame upgrade proven",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement. The selected frame favors source quality over the previous pose; its portrait crop excludes the blurred side padding.",
       "auditedCurrent": {
-        "width": 720,
-        "height": 1052,
-        "bytes": 141668,
+        "width": 2880,
+        "height": 2160,
+        "bytes": 1343925,
         "format": "jxl",
         "hasLocalImage": true,
         "title": "Harry Dresden",
         "crop": {
-          "size": 61,
-          "x": 68,
-          "y": 46
+          "ratio": 0.6844106463878327,
+          "size": 84,
+          "x": 63,
+          "y": 80
         }
       },
       "sources": [
@@ -1020,20 +1395,7 @@
           "label": "Commons extracted frame"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Nearby video frame without pause icon",
-          "asset": "harry_dresden/candidate-1.png",
-          "sourceUrl": "https://www.youtube.com/watch?v=CKqMt9KqcEo&t=130s",
-          "pageUrl": "https://commons.wikimedia.org/wiki/File:Doorbell_Chud_-_Full_Original_Unedited_Ring_Doorbell_Encounter_Without_Commentary.webm",
-          "match": "Same footage, two seconds later, changed pose",
-          "provenance": "No pause icon at selected moment; native detail unclear and side padding should be excluded by crop",
-          "notes": "",
-          "isVector": false,
-          "isVideo": true
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "homeless_ant",
@@ -1104,21 +1466,20 @@
     },
     {
       "id": "kid_named_finger",
-      "status": "recommended",
-      "summary": "Found the same Mike Ehrmantraut studio portrait at 1280 × 720, credited to AMC / Sony via TMDB, versus current 590 × 375. It has visibly finer facial detail. A 4500 × 3376 wallpaper listing was found but could not be downloaded/verified; do not count that larger claim. A 1080 × 1440 Rotten Tomatoes portrait was downloaded and rejected because it is a different photo.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 590,
-        "height": 375,
-        "bytes": 18390,
+        "width": 1280,
+        "height": 720,
+        "bytes": 105255,
         "format": "jpeg",
         "hasLocalImage": false,
         "title": "Kid Named Finger",
-        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/002/483/763/fa0.jpg",
+        "sourceUrl": "https://mysterytribune.com/wp-content/uploads/2026/12/better-call-saul-mike-ehrmantraut-jonathan-banks.jpg",
         "crop": {
           "ratio": 1.3333333333333333,
           "size": 100,
-          "x": 100,
+          "x": 83,
           "y": 50
         }
       },
@@ -1136,20 +1497,7 @@
           "label": "Current 590 × 375 portrait"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Larger AMC / Sony portrait",
-          "asset": "kid_named_finger/candidate-1.jpg",
-          "sourceUrl": "https://mysterytribune.com/wp-content/uploads/2026/12/better-call-saul-mike-ehrmantraut-jonathan-banks.jpg",
-          "pageUrl": "https://mysterytribune.com/better-call-saul-guide/",
-          "match": "Same exact studio portrait; different framing",
-          "provenance": "Higher facial detail",
-          "notes": "4:3 crop could be 960 × 720 versus 500 × 375. Aspect/framing changed, so recheck head crop",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "knight_kitten",
@@ -1188,6 +1536,58 @@
       "candidates": []
     },
     {
+      "id": "la_vaca_saturno_saturnita",
+      "status": "no_upgrade",
+      "summary": "No better exact copy of the current 576 × 576 city-street image was verified. The matching PlayBrainrot and Italian-Brainrot mirrors are only 464 × 464. Sprites also exposes an archive of the original creator video, but that stream is 576 × 576; inspected frames change the pose slightly and add no resolution or clear detail benefit. A 1600 × 1600 Audiomack cover and an 817 × 701 Pinterest PNG redraw the cow, feet or background and were rejected.",
+      "confidence": "High for measured source dimensions and visual rejections; no higher-quality exact master established",
+      "sources": [
+        {
+          "url": "https://www.sprites.ai/ai-characters/la-vaca-saturno-saturnita",
+          "label": "Current 576 × 576 still and archived 576 × 576 creator video"
+        },
+        {
+          "url": "https://www.tiktok.com/@ofuscabreno/video/7468324871072795910",
+          "label": "Original creator post identified by the archived source"
+        },
+        {
+          "url": "https://www.playbrainrot.org/en/character/la-vaca-saturno-saturnita/",
+          "label": "Smaller 464 × 464 copy"
+        },
+        {
+          "url": "https://italian-brainrot.org/characters/la-vaca-saturno-saturnita",
+          "label": "Same smaller 464 × 464 mirror"
+        },
+        {
+          "url": "https://audiomack.com/italian-brainrot/song/la-vaca-saturno-saturnita",
+          "label": "1600 × 1600 cover; different rendering"
+        },
+        {
+          "url": "https://mx.pinterest.com/pin/112660428173461393/",
+          "label": "817 × 701 PNG; different rendering"
+        },
+        {
+          "url": "https://skibiditimes.com/italian-brainrot/la-vaca-saturno-saturnita-meaning-what-is-la-vaca-saturno-saturnita/",
+          "label": "750 × 500 space-background rendition; different image"
+        }
+      ],
+      "candidates": [],
+      "auditedCurrent": {
+        "title": "La Vaca Saturno Saturnita",
+        "width": 576,
+        "height": 576,
+        "bytes": 63048,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "sourceUrl": "https://spritesai.b-cdn.net/static/ai-characters/heroes/2026-10-04/la-vaca-saturno-saturnita-v1.jpg",
+        "crop": {
+          "ratio": 1,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      }
+    },
+    {
       "id": "lirili_larila",
       "status": "no_upgrade",
       "summary": "Found a matching 1071×1080 copy, but equal-scale head/trunk crops remain comparably soft and do not establish recovered detail over the current 576×576 source. The gallery original is only 320×320; Sprites and Brainrotify show different generated scenes. Keep current pending a cleaner master.",
@@ -1222,6 +1622,63 @@
         }
       ],
       "candidates": []
+    },
+    {
+      "id": "loab",
+      "status": "review",
+      "summary": "The creator’s website serves the same Loab image as a 1080 × 1080 PNG. It is an authentic creator-hosted alternative, but matched-scale inspection looks smoother and does not establish additional native detail over the current 1024 × 1024 Twitter original.",
+      "confidence": "High for exact image match and creator-hosted provenance; low for a native-resolution or detail improvement.",
+      "auditedCurrent": {
+        "title": "Loab",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 147693,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "sourceUrl": "https://pbs.twimg.com/media/Fb91GM2XwAYMo54.jpg?name=orig",
+        "crop": {
+          "ratio": 0.75,
+          "size": 90,
+          "x": 100,
+          "y": 0
+        }
+      },
+      "sources": [
+        {
+          "url": "https://supercompo.site/",
+          "label": "Steph Maj Swanson’s official site and Loab artwork"
+        },
+        {
+          "url": "https://supercompo.site/gallery/60a3a3d4-a962-46c4-ac40-785eb148_gans-ts1664055830f5b8.png",
+          "label": "Creator-hosted 1080×1080 PNG"
+        },
+        {
+          "url": "https://loab.ai/",
+          "label": "Creator’s Loab site; also hosts a 1080×1080 JPEG"
+        },
+        {
+          "url": "https://threadreaderapp.com/thread/1567162288087470081.html",
+          "label": "Archive of the original Loab thread"
+        },
+        {
+          "url": "https://pbs.twimg.com/media/Fb91GM2XwAYMo54.jpg?name=orig",
+          "label": "Current 1024×1024 original Twitter JPEG"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Creator-hosted PNG · detail gain uncertain",
+          "asset": "loab/candidate-1.png",
+          "sourceUrl": "https://supercompo.site/gallery/60a3a3d4-a962-46c4-ac40-785eb148_gans-ts1664055830f5b8.png",
+          "pageUrl": "https://supercompo.site/",
+          "match": "Same composition, face, background and held creature. Full square frame matches the current image.",
+          "provenance": "Downloaded directly from the artist’s official portfolio, where it is labeled Loab artwork. A separate JPEG of the same size appears on the linked official Loab site.",
+          "notes": "1080 × 1080 PNG, 1793021 bytes, compared at an equal 1024-pixel scale. It looks smoother than the Twitter original. No published generation-size or processing history was found, so PNG format and the 5.5% increase in side length are not proof of extra native detail. Review visually before replacing the current source.",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
     },
     {
       "id": "metaverse",
@@ -1307,6 +1764,59 @@
       "candidates": []
     },
     {
+      "id": "puffer_jacket_pope",
+      "status": "recommended",
+      "summary": "The original Reddit post supplies a cleaner 960 × 1200 JPEG of the same picture. It has clearer face, glasses and coat detail than the current 1080 × 1323 Commons copy, plus slightly fuller vertical framing. This improves source quality despite fewer pixels.",
+      "confidence": "High: original post asset identified, visually matched and aligned at equal width for direct detail comparison.",
+      "auditedCurrent": {
+        "title": "Puffer Jacket Pope",
+        "width": 1080,
+        "height": 1323,
+        "bytes": 79102,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Pope_Francis_in_puffy_winter_jacket.jpg",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 13,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/midjourney/comments/120vhdc/the_pope_drip/",
+          "label": "Original The Pope Drip Reddit post"
+        },
+        {
+          "url": "https://i.redd.it/de6cf3omoqpa1.jpg",
+          "label": "Original-post 960×1200 image asset"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Pope_Francis_in_puffy_winter_jacket.jpg",
+          "label": "Current Commons copy and source history"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/pope-in-white-puffer-jacket-pope-francis-drip",
+          "label": "Origin documentation identifying the original post"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Original Reddit image · cleaner, fuller frame",
+          "asset": "puffer_jacket_pope/candidate-1.jpg",
+          "sourceUrl": "https://i.redd.it/de6cf3omoqpa1.jpg",
+          "pageUrl": "https://www.reddit.com/r/midjourney/comments/120vhdc/the_pope_drip/",
+          "match": "Exact same generated image. At a shared 960-pixel width, current framing corresponds approximately to y14..1189 of this 1200-pixel-tall original.",
+          "provenance": "Direct i.redd.it file identified from the first image in the original March 2023 Reddit post, rather than a later repost.",
+          "notes": "960 × 1200 JPEG, 93917 bytes. Matched-scale inspection shows substantially clearer face, glasses, hair, coat stitching and zipper. Current 1080 × 1323 copy looks enlarged/recompressed; the candidate restores about 14 pixels above and 10 below at 960-pixel width. Review the existing crop because the source aspect ratio changes from about 0.816 to 0.8. No upscaling or reconstruction was applied.",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
       "id": "red_dog",
       "status": "no_upgrade",
       "summary": "Identified Chicky's exact dance source as @pikimoves' March 15, 2026 TikTok. Current 720 × 1300 is a frame/crop from this animation. A source-video extraction could improve compression or framing, but no higher-resolution exact frame was verified in this pass.",
@@ -1339,21 +1849,20 @@
     },
     {
       "id": "rtx_morshu",
-      "status": "recommended",
-      "summary": "Downloaded Hoolopee’s original video at 3840 × 2160 and extracted the matching clasped-hands pose at 9.2 seconds. It supplies substantially clearer detail than the current 716 × 654 crop and restores the full scene. The full frame retains the creator watermark; choose a fresh crop rather than reusing the old normalized coordinates.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 716,
-        "height": 654,
-        "bytes": 320103,
+        "width": 3840,
+        "height": 2160,
+        "bytes": 2327633,
         "format": "jxl",
         "hasLocalImage": true,
         "title": "RTX Morshu",
         "crop": {
           "ratio": 1,
-          "size": 100,
-          "x": 79,
-          "y": 50
+          "size": 90,
+          "x": 48,
+          "y": 70
         }
       },
       "sources": [
@@ -1366,20 +1875,51 @@
           "label": "Provenance confirms Hoolopee and2021 upload"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Hoolopee video frame at 9.2 s",
-          "asset": "rtx_morshu/candidate-1.png",
-          "sourceUrl": "https://www.youtube.com/watch?v=Z7Rj9mHj79E&t=9",
-          "pageUrl": "https://www.youtube.com/watch?v=Z7Rj9mHj79E",
-          "match": "Same scene and matching clasped-hands pose; frame selected visually at 9.2 s",
-          "provenance": "Creator’s 3840 × 2160 video rendition; extracted as PNG without another lossy encode.",
-          "notes": "New source is full 16:9 frame; old crop coordinates cannot be reused. A square crop can reach 2160 ×2160 versus current 654 ×654, depending desired framing",
-          "isVector": false,
-          "isVideo": true
+      "candidates": []
+    },
+    {
+      "id": "sad_hamster",
+      "status": "no_upgrade",
+      "summary": "Traced the exact exaggerated-eye edit to the original February 2024 TikTok. Its highest available video is 540 × 360; the downloaded frame remains soft and does not add detail beyond the current 1636 × 910 enlarged crop. The 1280 × 990 “Hi definition” Imgflip template and a 589 × 599 template have different eye, cheek and head proportions. No higher-detail copy preserving this exact edit was verified.",
+      "confidence": "high for the measured source files; no claim that an undiscovered master cannot exist",
+      "auditedCurrent": {
+        "title": "Sad Hamster",
+        "width": 1636,
+        "height": 910,
+        "bytes": 116042,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "sourceUrl": "https://i.kym-cdn.com/entries/icons/original/000/048/516/Screenshot_2024-02-20_at_10.43.43_AM.jpg",
+        "crop": {
+          "ratio": 1,
+          "size": 100,
+          "x": 43,
+          "y": 50
         }
-      ]
+      },
+      "sources": [
+        {
+          "url": "https://www.tiktok.com/@afexix/video/7333332260483009835",
+          "label": "Original 2024 TikTok; measured maximum 540 × 360"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/sad-hamster-hamster-with-big-eyes",
+          "label": "Meme origin and current reference"
+        },
+        {
+          "url": "https://imgflip.com/memetemplate/544889897/Sad-Hamster-Hi-definition",
+          "label": "Rejected sharper template: different face proportions"
+        },
+        {
+          "url": "https://memes.co.in/meme-templates/sad-hamster-meme-template/9240",
+          "label": "Rejected 589 × 599 template: different edit"
+        },
+        {
+          "url": "https://memepedia.world/grustnyj-xomyak-s-bolshimi-glazami/",
+          "label": "Smaller 770 × 513 reproduction"
+        }
+      ],
+      "candidates": []
     },
     {
       "id": "saki_yoshida",
@@ -1427,14 +1967,13 @@
     },
     {
       "id": "simons_pelican",
-      "status": "master",
-      "summary": "Recovered the exact Gemini 4 Neon medium-thinking SVG embedded in Simon Willison's comparison page. Your raster is already 4096 × 3072 and does not need a larger online raster. Preserve the SVG as the resolution-independent master for future rendering.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement. The original SVG is now the source master, rendered at a 4096-pixel longest edge for raster use.",
       "auditedCurrent": {
         "width": 4096,
         "height": 3072,
-        "bytes": 263175,
-        "format": "jxl",
+        "bytes": 12168,
+        "format": "svg",
         "hasLocalImage": true,
         "title": "Simon’s Pelican",
         "crop": {
@@ -1454,19 +1993,7 @@
           "label": "Creator's source transcript"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Exact original SVG",
-          "asset": "simons_pelican/candidate-1.svg",
-          "pageUrl": "https://static.simonwillison.net/static/2026/gemini-4-carbon-neon-hydrogen.html",
-          "match": "Exact scene, verified visually",
-          "provenance": "Vector source; 800 × 600 viewBox, scalable without raster enlargement",
-          "notes": "Extracted the fifth of nine embedded SVG assets: medium row, Neon column. Do not confuse the SVG viewBox with a raster resolution limit. Current input loader does not accept SVG directly.",
-          "isVector": true,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "sloperator",
@@ -1516,18 +2043,101 @@
       "candidates": []
     },
     {
-      "id": "tay",
-      "status": "recommended",
-      "summary": "Found and verified the same official-style avatar at 400×400 on KYM: 2× each dimension, 4× pixels, visibly more portrait texture. Recommended replacement for the current 200×200 Twitter repost.",
-      "confidence": "high",
+      "id": "spijuniro_golubiro",
+      "status": "no_upgrade",
+      "summary": "The current 1008 × 1792 direct Yumcut WebP is already the largest exposed file for this exact robotic-pigeon rooftop scene. Requesting the site image optimizer at width 3840 still returned 1008 × 1792, with an additional JPEG encode. The PNG download decodes the same WebP instead of retrieving a higher-quality master. The 1000 × 1007 PlayBrainrot image uses a different background and pose. No better verified version of the selected Yumcut recreation was found.",
+      "confidence": "High for public asset dimensions and download-pipeline behavior; no public upstream PNG master located",
+      "sources": [
+        {
+          "url": "https://yumcut.com/brainrot-characters/image/spijuniro-golubiro",
+          "label": "Current recreation and image download interface"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/spijuniro-golubiro/original/prepared.webp",
+          "label": "Direct 1008 × 1792 scene image"
+        },
+        {
+          "url": "https://yumcut.com/brainrot-data/manifest.json",
+          "label": "Public asset manifest points to the same prepared WebP"
+        },
+        {
+          "url": "https://github.com/IgorShadurin/app.yumcut.com/blob/master/scripts/characters/prepare-character-images.ts",
+          "label": "Public preparation pipeline: quality-95 WebP without resizing"
+        },
+        {
+          "url": "https://www.playbrainrot.org/en/character/spijuniro-golubiro/",
+          "label": "1000 × 1007 image; different background and pose"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/spijuniro-golubiro-balkan-brainrot",
+          "label": "Original meme trail; distinct from the chosen Yumcut scene"
+        }
+      ],
+      "candidates": [],
       "auditedCurrent": {
-        "width": 200,
-        "height": 200,
-        "bytes": 82744,
-        "format": "png",
+        "title": "Spijuniro Golubiro",
+        "width": 1008,
+        "height": 1792,
+        "bytes": 440256,
+        "format": "webp",
+        "hasLocalImage": false,
+        "sourceUrl": "https://yumcut.com/brainrot-data/spijuniro-golubiro/original/prepared.webp",
+        "crop": {
+          "ratio": 0.75,
+          "size": 71,
+          "x": 59,
+          "y": 56
+        }
+      }
+    },
+    {
+      "id": "spiral_village",
+      "status": "no_upgrade",
+      "summary": "The current 1792 × 1792 JPEG is already the original i.redd.it asset linked by Ugleh’s Spiral Town post. Searches of the original post and documented reposts did not reveal a verified larger or cleaner copy of this exact generation.",
+      "confidence": "High that the current asset is the original post image; no claim that an unpublished larger master cannot exist.",
+      "auditedCurrent": {
+        "title": "Spiral Village",
+        "width": 1792,
+        "height": 1792,
+        "bytes": 503555,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "sourceUrl": "https://i.redd.it/t37hzfc4henb1.jpg",
+        "crop": {
+          "ratio": 1,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/StableDiffusion/comments/16ew9fz/spiral_town_different_approach_to_qr_monster/",
+          "label": "Ugleh’s original Spiral Town post"
+        },
+        {
+          "url": "https://i.redd.it/t37hzfc4henb1.jpg",
+          "label": "Current original 1792×1792 Reddit asset"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/spiral-town-ai-spiral-art",
+          "label": "Origin and repost documentation"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "tay",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
+      "auditedCurrent": {
+        "width": 400,
+        "height": 400,
+        "bytes": 28380,
+        "format": "jpeg",
         "hasLocalImage": false,
         "title": "Tay",
-        "sourceUrl": "https://pbs.twimg.com/media/HWjRLBkWkAEBd6O?format=png&name=orig"
+        "sourceUrl": "https://i.kym-cdn.com/entries/icons/original/000/020/099/vtXa3ywk_400x400.jpg"
       },
       "sources": [
         {
@@ -1535,30 +2145,16 @@
           "label": "Tay entry linking archived 400×400 avatar"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Archived 400 × 400 avatar",
-          "asset": "tay/candidate-1.jpeg",
-          "sourceUrl": "https://i.kym-cdn.com/entries/icons/original/000/020/099/vtXa3ywk_400x400.jpg",
-          "pageUrl": "https://knowyourmeme.com/sensitive/memes/sites/tay-ai",
-          "match": "Exact artwork and framing",
-          "provenance": "Four times as many pixels; native archived 400×400 avatar",
-          "notes": "",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "temu_wenfeng",
-      "status": "recommended",
-      "summary": "Located the matching photograph in a 2021 Sohu article. Its 1266×705 JPEG has about 1.53× as many pixels. Side-by-side inspection at matched scale shows finer hair, glasses and suit detail than current image.",
-      "confidence": "high",
+      "status": "no_upgrade",
+      "summary": "The selected replacement from the 2026-12-07 audit was applied on 2026-12-08. The current image is the accepted source; this follow-up does not propose another replacement.",
       "auditedCurrent": {
-        "width": 1024,
-        "height": 570,
-        "bytes": 143593,
+        "width": 1266,
+        "height": 705,
+        "bytes": 34945,
         "format": "jxl",
         "hasLocalImage": true,
         "title": "Temu Wenfeng",
@@ -1575,20 +2171,7 @@
           "label": "2021 Sohu article with source portrait"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Earlier Sohu photograph",
-          "asset": "temu_wenfeng/candidate-1.jpeg",
-          "sourceUrl": "https://p8.itc.cn/images03/20210813/451b4c199003450cb8b7d693d085a010.jpeg",
-          "pageUrl": "https://www.sohu.com/a/483204739_116082",
-          "match": "Exact photo and same aspect/framing",
-          "provenance": "Sharper source predating later reposts; modest 1.53× pixel increase",
-          "notes": "",
-          "isVector": false,
-          "isVideo": false
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "thanks_lori",
@@ -1776,9 +2359,8 @@
     },
     {
       "id": "two_steps_ahead",
-      "status": "review",
-      "summary": "Verified the creator's 2024 Two Steps Ahead video is available at 1920 ×1080. Downloaded the opening2 minutes and staged a source frame at 112s, but this frame does not reproduce the exact leaning-forward expression of the current 1440 ×623 crop. Source is a good extraction lead, not a verified exact replacement yet.",
-      "confidence": "medium",
+      "status": "no_upgrade",
+      "summary": "Kept after the 2026-12-08 review: the distortion is intentional. The undistorted suggestion is retired.",
       "auditedCurrent": {
         "width": 1440,
         "height": 623,
@@ -1803,20 +2385,7 @@
           "label": "2024 reveal provenance"
         }
       ],
-      "candidates": [
-        {
-          "id": "candidate-1",
-          "label": "Creator video frame at 112 s",
-          "asset": "two_steps_ahead/candidate-1.png",
-          "sourceUrl": "https://www.youtube.com/watch?v=HkGjoRPpWqA",
-          "pageUrl": "https://www.youtube.com/watch?v=HkGjoRPpWqA",
-          "match": "Same video/person/red-shirt setup, different expression and moment",
-          "provenance": "Creator’s 1920 × 1080 video rendition. Selected still is a different expression and moment.",
-          "notes": "Current image is already tightly cropped; larger full-frame dimensions alone do not prove a large effective-face gain",
-          "isVector": false,
-          "isVideo": true
-        }
-      ]
+      "candidates": []
     },
     {
       "id": "udin_din_din_din_dun",
@@ -1905,6 +2474,45 @@
         {
           "url": "https://www.pngkey.com/maxpic/u2w7w7q8e6r5o0o0/",
           "label": "604×800 PNG listing"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "will_smith_eating_spaghetti",
+      "status": "no_upgrade",
+      "summary": "No verified better copy of the exact 5-second frame was found. The current still is 240 × 240, matching the dimensions of the Commons archive of chaindrop’s original 2023 video. Newer generated versions and enlarged video transcodes are not suitable substitutes.",
+      "confidence": "Moderate: current still inspected, original-post provenance and archived-video dimensions verified; fresh source-video decoding could not be completed because the download returned HTTP 429.",
+      "auditedCurrent": {
+        "title": "Will Smith Eating Spaghetti",
+        "width": 240,
+        "height": 240,
+        "bytes": 13259,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "crop": {
+          "ratio": 1,
+          "size": 88,
+          "x": 75,
+          "y": 0
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/StableDiffusion/comments/1244h2c/will_smith_eating_spaghetti/",
+          "label": "Chaindrop’s original ModelScope video and workflow"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Will_Smith_Eating_Spaghetti_Original.webm",
+          "label": "Archived original video: 240×240, 20 seconds"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Will_Smith_Eating_Spaghetti_Original.webm",
+          "label": "Original archive download; HTTP 429 during this audit"
+        },
+        {
+          "url": "https://arstechnica.com/information-technology/2023/03/yes-virginia-there-is-ai-joy-in-seeing-fake-will-smith-ravenously-eat-spaghetti/",
+          "label": "March 2023 coverage of the original clip"
         }
       ],
       "candidates": []

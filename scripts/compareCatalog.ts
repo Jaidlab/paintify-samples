@@ -49,6 +49,8 @@ export type Suggestion = {
 export type Suggestions = {
   version: 1
   auditDate: string
+  /** Entries researched in the latest follow-up pass. */
+  focusIds?: Array<string>
   entries: Array<Suggestion>
 }
 
@@ -107,6 +109,10 @@ export async function readSuggestions(file: string): Promise<Suggestions> {
       if (candidate.sourceUrl) httpUrl(candidate.sourceUrl)
       if (candidate.pageUrl) httpUrl(candidate.pageUrl)
     }
+  }
+  if (data.focusIds !== undefined && (!Array.isArray(data.focusIds)
+    || data.focusIds.some(id => !ids.has(id)) || new Set(data.focusIds).size !== data.focusIds.length)) {
+    throw new Error('Latest audit entries must be unique known suggestion IDs')
   }
   return data
 }
@@ -301,6 +307,7 @@ export async function publishComparisonCatalog(corpus: Array<CorpusEntry>, sugge
   return {
     version: 1,
     auditDate: suggestions.auditDate,
+    ...(suggestions.focusIds ? {focusIds: suggestions.focusIds.filter(id => entries.some(entry => entry.id === id))} : {}),
     builtAt: options.builtAt ?? new Date().toISOString(),
     entries,
   }
