@@ -2,5 +2,5 @@
 // Preserve the prior source’s portrait aspect while excluding the video’s blurred side padding.
 export default {
   title: 'Harry Dresden',
-  crop: {ratio: 720 / 1052, size: 84, x: 63, y: 80},
+  crop: {ratio: 180 / 263, size: 84, x: 60, y: 80},
 }
