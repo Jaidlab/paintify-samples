@@ -1,0 +1,2043 @@
+{
+  "version": 1,
+  "auditDate": "2026-12-07",
+  "entries": [
+    {
+      "id": "agartha_math",
+      "status": "no_upgrade",
+      "summary": "No verified higher-quality copy of this exact integral-and-portrait composite was found. Related Agarthan Arithmetic videos were located, but an improved source for the current 720 × 1280 still was not established.",
+      "confidence": "medium",
+      "auditedCurrent": {
+        "width": 720,
+        "height": 1280,
+        "bytes": 96599,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Agartha Math",
+        "crop": {
+          "ratio": 1,
+          "size": 86,
+          "x": 52,
+          "y": 82
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/mathmemes/comments/1pfl9po/agarthan_arithmetic/",
+          "label": "Related arithmetic video"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "amelia",
+      "status": "no_upgrade",
+      "summary": "Current 3211 × 1800 is already the higher-resolution Scenario 4 screenshot. Traced it to the original X upload, which is also 3211 × 1800. No larger same-scene asset verified; the public game link now resolves to the landing page.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 3211,
+        "height": 1800,
+        "bytes": 252796,
+        "format": "png",
+        "hasLocalImage": false,
+        "title": "Amelia",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/003/200/179/41d.jpg",
+        "crop": {
+          "ratio": 1,
+          "size": 25,
+          "x": 84,
+          "y": 40
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/3200179-amelia-pathways",
+          "label": "KYM lists 3211 × 1800 and credits original screenshot"
+        },
+        {
+          "url": "https://x.com/Not__So_Obvious/status/2009985105415270450",
+          "label": "Original screenshot tweet; public metadata yields https://pbs.twimg.com/media/G-Tjn8tXcAAzuFW.jpg?name=orig at 3211 × 1800"
+        },
+        {
+          "url": "https://www.shoutoutuk.org/pathways/",
+          "label": "Creator site; no larger exact asset found"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "andreggssen",
+      "status": "no_upgrade",
+      "summary": "No matching online master of the egg-headed portrait was found. General Marc Andreessen photographs are different images and would not preserve this edit.",
+      "confidence": "medium",
+      "auditedCurrent": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 6002028,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Andreggssen"
+      },
+      "sources": [],
+      "candidates": []
+    },
+    {
+      "id": "ankha",
+      "status": "review",
+      "summary": "Located the creator's clothed dance animation with a 2160×3840 upload stream. Staged a sharp PNG at 0.5 s showing essentially the same dance pose, plus the full source video. The still is not proven to be the exact animation frame and has more top/bottom framing, including creator credit, so choose the frame/crop before replacement.",
+      "confidence": "high source; moderate frame equivalence",
+      "auditedCurrent": {
+        "width": 588,
+        "height": 891,
+        "bytes": 337308,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Ankha",
+        "crop": {
+          "ratio": 0.5625,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=aAu91571IeY",
+          "label": "Zone Toons: Cat On The Ceiling (2021-09-29)"
+        },
+        {
+          "url": "https://knowyourmeme.com/news/zone-releases-sfw-ankha-video-for-the-kids",
+          "label": "KYM identification of official clothed animation"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Creator video frame at 0.5 s",
+          "asset": "ankha/candidate-1.png",
+          "sourceUrl": "https://www.youtube.com/watch?v=aAu91571IeY",
+          "pageUrl": "https://www.youtube.com/watch?v=aAu91571IeY",
+          "match": "Same original clothed animation, near matching pose; expanded framing",
+          "provenance": "Cleaner line art from creator's 4K vertical upload, not a third-party AI upscale. Native detail beyond author rendering not independently provable.",
+          "notes": "",
+          "isVector": false,
+          "isVideo": true
+        }
+      ]
+    },
+    {
+      "id": "anubis_chan",
+      "status": "recommended",
+      "summary": "Recovered the creator’s original 1600 × 1600 JPEG upload, before Bluesky CDN WebP recompression. It has the exact artwork and framing. Original upload: 752 153 bytes, 4:4:4 chroma; current WebP: 95 570 bytes. This improves source fidelity without changing resolution.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 1600,
+        "height": 1600,
+        "bytes": 95570,
+        "format": "webp",
+        "hasLocalImage": false,
+        "title": "Anubis-Chan",
+        "sourceUrl": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:hxpehe76bbtkuene7ylrbomi/bafkreiardp2kppakteh2d2cgzg6iovpnmii4b3cppfow3n2mi46uvgowia",
+        "crop": {
+          "size": 94,
+          "x": 89,
+          "y": 100
+        }
+      },
+      "sources": [
+        {
+          "url": "https://bsky.app/profile/celphase.bsky.social/post/3llev5c4nas25",
+          "label": "Celphase's original 2025-03-27 post"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Creator’s original upload",
+          "asset": "anubis_chan/candidate-1.jpeg",
+          "sourceUrl": "https://boletus.us-west.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Ahxpehe76bbtkuene7ylrbomi&cid=bafkreiardp2kppakteh2d2cgzg6iovpnmii4b3cppfow3n2mi46uvgowia",
+          "pageUrl": "https://bsky.app/profile/celphase.bsky.social/post/3llev5c4nas25",
+          "match": "Exact artwork and framing",
+          "provenance": "Original upload before CDN WebP transcoding; decoded channel MAE 0.695569 versus current; 27.1% of channel values differ.",
+          "notes": "",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "ballerina_cappuccina",
+      "status": "no_upgrade",
+      "summary": "Current 1024×1024 full-stage dancer is stronger than the checked Commons 553×553 and Sprites 568×710 alternatives. The PlayBrainrot 994×1451 image is a different cup-faced ballerina/pose, not a higher-quality version of this picture.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 1024,
+        "height": 1024,
+        "bytes": 63286,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Ballerina Cappuccina",
+        "sourceUrl": "https://i.redd.it/tyjjyhlknbeh1.jpg",
+        "crop": {
+          "size": 92,
+          "x": 52,
+          "y": 49
+        }
+      },
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Ballerina_Cappuccina.png",
+          "label": "Commons file"
+        },
+        {
+          "url": "https://www.playbrainrot.org/en/character/ballerina-cappuccina/",
+          "label": "PlayBrainrot alternative"
+        },
+        {
+          "url": "https://www.sprites.ai/ai-characters/ballerina-cappuccina",
+          "label": "Sprites alternative"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "big_chungus",
+      "status": "no_upgrade",
+      "summary": "Actual corpus image is the 3D Looney Tunes World of Mayhem render, not the 2D meme drawing. The canonical extensionless KYM PNG is 900 × 900. Compared all decoded RGBA channels with current source: exactly identical pixels, despite 235572 vs 104547 encoded bytes. Larger 2D drawings are different artwork.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 900,
+        "height": 900,
+        "bytes": 104547,
+        "format": "png",
+        "hasLocalImage": false,
+        "title": "Big Chungus",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/002/076/947/c56.png",
+        "crop": {
+          "ratio": 0.5625,
+          "size": 100,
+          "x": 48,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/2076947-big-chungus",
+          "label": "Current 3D render"
+        },
+        {
+          "url": "https://looneytuneswom.scopely.com/2021/03/31/chungabunga-eggstravaganza/",
+          "label": "Official game page; no larger native asset verified"
+        },
+        {
+          "url": "https://knowyourmeme.com/photos/1447699-big-chungus",
+          "label": "1809 × 2000 candidate rejected: different 2D drawing"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "bombardiro_crocodilo",
+      "status": "review",
+      "summary": "1000×992 WebP is the same full crocodile-bomber scene, with visibly cleaner teeth, cockpit framing and scales than the 500×500 current file when compared at equal scale. Approximately 3.97× the pixels. Native original provenance is not documented; this is an observed better-looking copy, not a verified original-generation file.",
+      "confidence": "high visual match; medium quality/provenance",
+      "auditedCurrent": {
+        "width": 500,
+        "height": 500,
+        "bytes": 71558,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Bombardiro Crocodilo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Bombardiro_Crocodillo.jpg",
+        "crop": {
+          "ratio": 1.3333333333333333,
+          "size": 100,
+          "x": 50,
+          "y": 34
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.playbrainrot.org/en/character/bombardiro-crocodilo/",
+          "label": "PlayBrainrot source page"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Bombardiro_Crocodillo.jpg",
+          "label": "Current Commons file"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Larger PlayBrainrot copy",
+          "asset": "bombardiro_crocodilo/candidate-1.webp",
+          "sourceUrl": "https://www.playbrainrot.org/images/characters/bombardiro-crocodilo.webp",
+          "pageUrl": "https://www.playbrainrot.org/en/character/bombardiro-crocodilo/",
+          "match": "Recommend review/replacement: same scene, visibly cleaner resolved contours",
+          "provenance": "Unverified; same-image copy with observed visual differences",
+          "notes": "",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "boneca_ambalabu",
+      "status": "review",
+      "summary": "Found a 1078 × 1074 copy of the same tire-frog scene with clearer tread and skin texture. It uses wider framing, with more space above the head and below the feet, so it requires a fresh crop. Processing history is undocumented; treat it as a cleaner-looking copy rather than a proven larger native generation.",
+      "confidence": "high visual match; medium provenance",
+      "auditedCurrent": {
+        "width": 474,
+        "height": 484,
+        "bytes": 35732,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Boneca Ambalabu",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Boneca_Ambalabu.jpg",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 71,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.playbrainrot.org/en/character/boneca-ambalabu/",
+          "label": "PlayBrainrot source page"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Boneca_Ambalabu.jpg",
+          "label": "Current Commons file"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Larger PlayBrainrot copy",
+          "asset": "boneca_ambalabu/candidate-1.webp",
+          "sourceUrl": "https://www.playbrainrot.org/images/characters/boneca-ambalabu.webp",
+          "pageUrl": "https://www.playbrainrot.org/en/character/boneca-ambalabu/",
+          "match": "Recommend review/replacement: clearly cleaner visible tread/scales; slight framing change",
+          "provenance": "Unverified; same-image copy with observed visual differences",
+          "notes": "",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "brainrot_relapse",
+      "status": "no_upgrade",
+      "summary": "Traced the exact scene to the viral X video. Its largest available rendition is 388 × 360, equal to the current source. A 1280 × 720 editorial cover crops and enlarges the scene, so it does not supply more original detail.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 388,
+        "height": 360,
+        "bytes": 71530,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Brainrot Relapse",
+        "crop": {
+          "ratio": 1.3333333333333333,
+          "size": 81,
+          "x": 48,
+          "y": 2
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/memes/pomni-and-chun-li-relapse-hypnosis-ai-video",
+          "label": "Meme provenance"
+        },
+        {
+          "url": "https://x.com/shaarkbboy/status/2081827280351805905",
+          "label": "Video repost with original media"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "brr_brr_patapim",
+      "status": "recommended",
+      "summary": "922×1230 PNG from Know Your Meme's Original AI Image archive is a clean portrait version of the same scene. Current 936×936 file has white subtitle text across the feet and appears vertically compressed relative to this portrait. This is a framing/text-cleanliness upgrade, with about 1.29× total pixels, rather than a blanket 2× resolution claim. Rework/review the crop for the changed aspect.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 936,
+        "height": 936,
+        "bytes": 219868,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Brr Brr Patapim",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Brr_brr_patapim.jpg"
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/3034351-brr-brr-patapim",
+          "label": "Original AI Image archive"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Brr_brr_patapim.jpg",
+          "label": "Current Commons file"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Clean portrait without subtitles",
+          "asset": "brr_brr_patapim/candidate-1.png",
+          "sourceUrl": "https://i.kym-cdn.com/photos/images/original/003/034/351/8c5.png",
+          "pageUrl": "https://knowyourmeme.com/photos/3034351-brr-brr-patapim",
+          "match": "Recommend: removes subtitle overlay and restores the portrait composition",
+          "provenance": "KYM labels this Original AI Image and links TikTok as source; original generator master is not established",
+          "notes": "",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "cappuccino_assassino",
+      "status": "review",
+      "summary": "1000×992 WebP matches the current moonlit ninja-cup scene. Equal-size detail crops show cleaner headband/logo contours and much less compression/noise than the 576×576 WebP. Roughly 2.99× the pixels. Processing history is unknown, so treat this as a visually cleaner copy rather than proof of a larger native generation.",
+      "confidence": "high match; medium improvement/provenance",
+      "auditedCurrent": {
+        "width": 576,
+        "height": 576,
+        "bytes": 43200,
+        "format": "webp",
+        "hasLocalImage": false,
+        "title": "Cappuccino Assassino",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Cappucino_assasino.webp"
+      },
+      "sources": [
+        {
+          "url": "https://www.playbrainrot.org/en/character/cappuccino-assassino/",
+          "label": "PlayBrainrot source page"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/cappuccino-assassino-italian-brainrot",
+          "label": "Origin and source trail"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Larger PlayBrainrot copy",
+          "asset": "cappuccino_assassino/candidate-1.webp",
+          "sourceUrl": "https://www.playbrainrot.org/images/characters/cappuccino-assassino.webp",
+          "pageUrl": "https://www.playbrainrot.org/en/character/cappuccino-assassino/",
+          "match": "Recommend review: same scene, cleaner edges and smoother compressed areas; possible processing history unknown",
+          "provenance": "Unverified; same-image copy with observed visual differences",
+          "notes": "",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "car_screamer",
+      "status": "review",
+      "summary": "Found and downloaded an archival K-fee upload whose maximum video stream is 640 × 480. The landscape is visibly cleaner than the current 480 × 360 capture. A frame at 8 s is staged; timestamp/camera/car position should be matched before replacement. Treat as a promising cleaner SD source, not a proven original master.",
+      "confidence": "medium",
+      "auditedCurrent": {
+        "width": 480,
+        "height": 360,
+        "bytes": 13635,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Car Screamer",
+        "crop": {
+          "ratio": 1.3333333333333333,
+          "size": 92,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=Oa7M5LdJieU",
+          "label": "Archive describes first SD upload; yt-dlp verified 640 × 480 maximum"
+        },
+        {
+          "url": "https://screamer.wiki/K-fee_advertisements",
+          "label": "Commercial identification"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Archival video frame at 8 s",
+          "asset": "car_screamer/candidate-1.png",
+          "sourceUrl": "https://www.youtube.com/watch?v=Oa7M5LdJieU",
+          "pageUrl": "https://www.youtube.com/watch?v=Oa7M5LdJieU",
+          "match": "Same commercial and landscape shot; exact timestamp not locked",
+          "provenance": "Cleaner SD copy and 1.33× linear resolution",
+          "notes": "Existing crop yields approximately 589 × 442 versus 442 × 331, but check camera position/timestamp",
+          "isVector": false,
+          "isVideo": true
+        }
+      ]
+    },
+    {
+      "id": "chimpanzini_bananini",
+      "status": "no_upgrade",
+      "summary": "Checked the larger 1078×1080 PlayBrainrot copy against the current 576×576 file. Its face/fur are visibly softer at equal display scale, so the extra pixel count is not a quality upgrade. Other 1024-class results are different artwork; the Sprites hero is a same-size video frame.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 576,
+        "height": 576,
+        "bytes": 41104,
+        "format": "webp",
+        "hasLocalImage": false,
+        "title": "Chimpanzini Bananini",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/ChimpanziniBananini.webp",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 60,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:ChimpanziniBananini.webp",
+          "label": "Current Commons file and history"
+        },
+        {
+          "url": "https://www.playbrainrot.org/en/character/chimpanzini-bananini/",
+          "label": "Larger but softer copy"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "claude",
+      "status": "recommended",
+      "summary": "Anthropic serves a clean transparent PNG of the same idle pixel mascot. It removes the blurred edges and opaque screenshot background in the current 308 × 235 image. The full canvas is 2750 × 1850, but the actual nontransparent sprite is 1200 × 800; crop and pad around the sprite before preserving the present framing.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 308,
+        "height": 235,
+        "bytes": 3661,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Claude",
+        "crop": {
+          "ratio": 1.3333333333333333,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://claude.ai/images/clawd/core/Clawd-Still.png",
+          "label": "Official asset"
+        },
+        {
+          "url": "https://github.com/yucapro/clawdmeter-codex/blob/main/research/clawd-official/README.md",
+          "label": "Asset provenance and dimensions"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Official transparent Clawd still",
+          "asset": "claude/candidate-1.png",
+          "sourceUrl": "https://claude.ai/images/clawd/core/Clawd-Still.png",
+          "pageUrl": "https://github.com/yucapro/clawdmeter-codex/blob/main/research/clawd-official/README.md",
+          "match": "Same idle pose and pixel geometry; different canvas and transparency",
+          "provenance": "Official pixel-art asset; clean edges, not extra photographic detail",
+          "notes": "Active alpha bounds: x=736, y=1050, width=1200, height=800. The existing crop cannot be copied blindly onto the full asset.",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "clawd_sticker",
+      "status": "review",
+      "summary": "Theia Vogel's creator-hosted happy sticker is a clean 2000 × 2000 transparent PNG and is offered under CC0. It is a revised drawing: the face, stroke thickness and petal shapes differ from your 1251 × 1251 sticker. Useful as an optional cleaner rendition, not an exact replacement.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 1251,
+        "height": 1251,
+        "bytes": 94250,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Clawd Sticker"
+      },
+      "sources": [
+        {
+          "url": "https://vgel.me/misc/claude-stickers/",
+          "label": "Creator download page and CC0 statement"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Creator’s revised happy sticker",
+          "asset": "clawd_sticker/candidate-1.png",
+          "sourceUrl": "https://vgel.me/misc/claude-stickers/no_outline/happy_no_outline.png",
+          "pageUrl": "https://vgel.me/misc/claude-stickers/",
+          "match": "Revised drawing of same character and expression",
+          "provenance": "Creator-hosted PNG",
+          "notes": "Visually verified changed face and petal geometry. Current intentional square padding should be preserved if retaining the existing drawing.",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "clickbait_tree",
+      "status": "review",
+      "summary": "Found a visibly cleaner 755 × 755 version of the same frontal tree composition on DeviantArt. It has square framing and altered-looking fine texture; no earlier native master or enhancement history was documented. Treat it as an enhanced-looking alternative, not proven recovered detail. The archived meme original is only 260 × 217, matching the current source.",
+      "confidence": "medium",
+      "auditedCurrent": {
+        "width": 260,
+        "height": 217,
+        "bytes": 22710,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Clickbait Tree",
+        "crop": {
+          "ratio": 1,
+          "size": 88,
+          "x": 48,
+          "y": 0
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.deviantart.com/wessieboi99/art/Wise-Mystical-Tree-946370848",
+          "label": "755 × 755 rendition"
+        },
+        {
+          "url": "https://knowyourmeme.com/photos/2444748-wise-mystical-tree-if-youre-over-25-and-own-a-computer-this-game-is-a-must-have",
+          "label": "Archived 260 × 217 frontal original"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Cleaner-looking square rendition",
+          "asset": "clickbait_tree/candidate-1.jpeg",
+          "pageUrl": "https://www.deviantart.com/wessieboi99/art/Wise-Mystical-Tree-946370848",
+          "match": "Same composition with different aspect ratio and fine texture",
+          "provenance": "Unknown; do not assume native extra detail",
+          "notes": "Downloaded public full-view JPEG. Original PNG download returned 404. Page flags alone do not establish whether earlier enhancement occurred.",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "dat_boi",
+      "status": "no_upgrade",
+      "summary": "Current is a 960 × 748 comparison meme with only 320 × 568 used by the crop. Located the original unicycle GIF at 312 × 390, with transparency, but it does not offer a demonstrated spatial-detail increase and may require a different animation frame. A raw original GIF is useful for source cleanliness, not a verified higher-resolution replacement.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 960,
+        "height": 748,
+        "bytes": 65680,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Dat Boi",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/112/708/f8e.jpg",
+        "crop": {
+          "ratio": 0.5625,
+          "size": 76,
+          "x": 87,
+          "y": 100
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/1112710-dat-boi",
+          "label": "312 × 390 original GIF"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Dat_Boi",
+          "label": "Animation Factory origin"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "doomer_debate",
+      "status": "no_upgrade",
+      "summary": "No verified higher-quality copy of this exact edited debate screenshot was found. The current source is already 1920 × 1080; ordinary Doom Debates stills would lose the crown and exaggerated-eye edit.",
+      "confidence": "medium",
+      "auditedCurrent": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 349876,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Doomer Debate",
+        "crop": {
+          "ratio": 1,
+          "size": 76,
+          "x": 7,
+          "y": 11
+        }
+      },
+      "sources": [],
+      "candidates": []
+    },
+    {
+      "id": "dream_man",
+      "status": "no_upgrade",
+      "summary": "Official ThisMan.org portrait is 585 × 686. The site's printable PDF embeds that same 585 × 686 raster. Current is a padded/cropped 610 × 610 local image; there is no verified increase in native facial detail from these originals.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 610,
+        "height": 610,
+        "bytes": 88521,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Dream Man",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/000/353/104/ceb.jpg",
+        "crop": {
+          "size": 94,
+          "x": 50,
+          "y": 34
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.thisman.org/portrait/",
+          "label": "Official portrait site"
+        },
+        {
+          "url": "https://www.thisman.org/wp-content/uploads/2023/03/thisman_eng.pdf",
+          "label": "PDF raster dimensions verified as 585 × 686"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "e",
+      "status": "recommended",
+      "summary": "Traced Farquadiplier to Cyndago's original 2015 tweet. Original image is 627 × 627 versus current 600 × 600. This is a small genuine source-resolution improvement, about 9.2% more full-image pixels, with better provenance rather than a dramatic visual gain.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 600,
+        "height": 600,
+        "bytes": 56639,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "E",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/365/843/65d.jpg",
+        "crop": {
+          "ratio": 1,
+          "size": 80,
+          "x": 48,
+          "y": 18
+        }
+      },
+      "sources": [
+        {
+          "url": "https://twitter.com/cyndago/status/602783297001824256",
+          "label": "Original creator post, media obtained through public FxTwitter metadata"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/lord-marquaad-e",
+          "label": "Documents May 25, 2015 Cyndago origin"
+        },
+        {
+          "url": "https://knowyourmeme.com/photos/1365843-lord-marquaad-e",
+          "label": "Current 600 × 600 copy"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Cyndago’s original JPEG",
+          "asset": "e/candidate-1.jpg",
+          "sourceUrl": "https://pbs.twimg.com/media/CF2ENulUUAAFAvD.jpg?name=orig",
+          "pageUrl": "https://twitter.com/cyndago/status/602783297001824256",
+          "match": "Same original composite",
+          "provenance": "Original creator JPEG, 4.5% more pixels per side",
+          "notes": "Existing 80% crop becomes about 502 × 502 versus 480 × 480; check same framing",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "ecce_homo",
+      "status": "no_upgrade",
+      "summary": "Existing University of Edinburgh source is already 1024 × 1536. Search found many smaller reproductions and different photographs, but no verified larger version of this exact restored-fresco photograph. Commons' similarly named high-resolution files usually show the pre-restoration work or unrelated Ecce Homo paintings.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 175045,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Ecce Homo",
+        "sourceUrl": "https://html5.is.ed.ac.uk/wp-content/uploads/h5p/content/6/images/imageAfter-58e2514f8e9db.jpg",
+        "crop": {
+          "ratio": 0.75,
+          "size": 58,
+          "x": 48,
+          "y": 39
+        }
+      },
+      "sources": [
+        {
+          "url": "https://html5.is.ed.ac.uk/wp-content/uploads/h5p/content/6/images/imageAfter-58e2514f8e9db.jpg",
+          "label": "Current 1024 × 1536 source"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category:Ecce_Homo_(El%C3%ADas_Garc%C3%ADa_Mart%C3%ADnez)",
+          "label": "Alternative photo search"
+        },
+        {
+          "url": "https://www.bu.edu/sequitur/2016/04/29/handler-ecce/",
+          "label": "Research/photo lead; no larger exact file verified"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "fitgirl",
+      "status": "recommended",
+      "summary": "Verified the same Amélie spoon still at 1600 × 900 from Cineville's cinema listing. Current is 600 × 374. The cinema image has visibly finer detail and is a useful replacement. The image-search URL advertised w=3840, but the untransformed underlying asset is only 1600 × 900, so 3840 would be an upscale. A separate wallpaper mirror also decodes to 1600 × 900 despite claiming 1920 × 1080.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 600,
+        "height": 374,
+        "bytes": 20122,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "FitGirl",
+        "crop": {
+          "ratio": 1,
+          "size": 100,
+          "x": 43,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://cineville.nl/en-GB/films/amelie",
+          "label": "Cinema listing carrying same still"
+        },
+        {
+          "url": "https://wallpapersbin.com/wallpapers/amelie-audrey-tautou-actress-poulain-spoon-portrait-63a6e1238bf70",
+          "label": "Mirror; real decoded file is 1600 × 900"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Cineville film still",
+          "asset": "fitgirl/candidate-1.jpg",
+          "sourceUrl": "https://culturekit-assets.imgix.net/1/assets/4b3e5c25-e280-4e1d-9bd9-42b28917a0ef.jpg",
+          "pageUrl": "https://cineville.nl/en-GB/films/amelie",
+          "match": "Same film still and spoon pose",
+          "provenance": "Higher detail; cinema-distributed source",
+          "notes": "Source aspect differs from 600 × 374; square crop could be 900 × 900 versus 374 × 374, but recheck position",
+          "isVector": false,
+          "isVideo": false
+        },
+        {
+          "id": "candidate-2",
+          "label": "Wallpaper mirror of the film still",
+          "asset": "fitgirl/candidate-2.jpg",
+          "sourceUrl": "https://wallpapersbin.com/wallpapers/original/63a6e1238bf70.jpg",
+          "pageUrl": "https://wallpapersbin.com",
+          "match": "Same still, slight color/compression differences",
+          "provenance": "Alternative larger copy; not 1920 × 1080 as claimed",
+          "notes": "Same crop considerations",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "frieren",
+      "status": "no_upgrade",
+      "summary": "Current i.redd.it URL is the image in SpaceDev1's original post. Verified image identifier w5 izyne8cx0g1 from the post's image link. No larger original found; retain it.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 2360,
+        "height": 1640,
+        "bytes": 269390,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Frieren",
+        "sourceUrl": "https://i.redd.it/w5izyne8cx0g1.jpeg",
+        "crop": {
+          "ratio": 1,
+          "size": 71,
+          "x": 94,
+          "y": 100
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/Frieren/comments/1ovnh4z/frieren/",
+          "label": "SpaceDev1 original drawing post"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/upward-angle-frieren-drawing-frieren-looking-up",
+          "label": "Origin chronology"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "frigo_camelo",
+      "status": "review",
+      "summary": "1000×1000 WebP matches the current 573×572 city/camel/fridge/boots image and reveals finer camel fur and crisper refrigerator handle/door edges in equal-scale crops. Roughly 3.05× the pixels. Prefer this over the 680×679 KYM screenshot, which has a fullscreen-control icon. Native generation provenance is undocumented.",
+      "confidence": "high visual match; medium provenance",
+      "auditedCurrent": {
+        "width": 573,
+        "height": 572,
+        "bytes": 464534,
+        "format": "png",
+        "hasLocalImage": false,
+        "title": "Frigo Camelo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Frigo_Camelo.png",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.playbrainrot.org/en/character/frigo-camelo/",
+          "label": "PlayBrainrot source page"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/frigo-camelo",
+          "label": "KYM source trail"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Larger PlayBrainrot copy",
+          "asset": "frigo_camelo/candidate-1.webp",
+          "sourceUrl": "https://www.playbrainrot.org/images/characters/frigo-camelo.webp",
+          "pageUrl": "https://www.playbrainrot.org/en/character/frigo-camelo/",
+          "match": "Recommend review/replacement: sharper fur and door details, no fullscreen UI",
+          "provenance": "Unverified; same-image copy with observed visual differences",
+          "notes": "",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "fukouna_shoujo",
+      "status": "no_upgrade",
+      "summary": "Current image is the intentionally padded 4:3 empty-machine still. Search located the historical empty-machine edit but no demonstrably higher-detail version of this exact benign still. Preserve the deliberate padding and pixel-art character.",
+      "confidence": "moderate",
+      "auditedCurrent": {
+        "width": 832,
+        "height": 624,
+        "bytes": 11539,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Fukouna Shoujo",
+        "crop": {
+          "size": 78,
+          "x": 47,
+          "y": 53
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/sensitive/memes/fukouna-shoujo-03",
+          "label": "History documents the empty-machine edit by imOlallie on 2018-03-18"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "gpt_image_loop",
+      "status": "no_upgrade",
+      "summary": "Traced the loop to papayathreesome's original 74-iteration post. Its accessible highest MP4 rendition is 720×720; metadata references 1024×1024 source generation. Neither establishes a higher-detail still than the current 1290×1250 image, and individual original generated PNGs were not found.",
+      "confidence": "moderate",
+      "auditedCurrent": {
+        "width": 1290,
+        "height": 1250,
+        "bytes": 101138,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "GPT Image Loop",
+        "crop": {
+          "ratio": 1,
+          "size": 90,
+          "x": 38,
+          "y": 0
+        }
+      },
+      "sources": [
+        {
+          "url": "https://x.com/papayathreesome/status/1914169947527188910",
+          "label": "Original 74-iteration loop post"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/replicate-this-image-100-times",
+          "label": "Loop source chronology"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "harry_dresden",
+      "status": "review",
+      "summary": "Found and downloaded the original public YouTube source (2880×2160) linked by Commons. The exact screenshot moment is at 128 s / 09:05:48, but the pause icon is baked into that source too. Staged a clean nearby frame at 130 s / 09:05:50. It changes the pose and includes blurred side padding; larger stream dimensions are not proof of native 4K camera detail.",
+      "confidence": "high match to video; no exact-frame upgrade proven",
+      "auditedCurrent": {
+        "width": 720,
+        "height": 1052,
+        "bytes": 141668,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Harry Dresden",
+        "crop": {
+          "size": 61,
+          "x": 68,
+          "y": 46
+        }
+      },
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Doorbell_Chud_-_Full_Original_Unedited_Ring_Doorbell_Encounter_Without_Commentary.webm",
+          "label": "Commons footage source and dimensions"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Doorbell_Chud.png",
+          "label": "Commons extracted frame"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Nearby video frame without pause icon",
+          "asset": "harry_dresden/candidate-1.png",
+          "sourceUrl": "https://www.youtube.com/watch?v=CKqMt9KqcEo&t=130s",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Doorbell_Chud_-_Full_Original_Unedited_Ring_Doorbell_Encounter_Without_Commentary.webm",
+          "match": "Same footage, two seconds later, changed pose",
+          "provenance": "No pause icon at selected moment; native detail unclear and side padding should be excluded by crop",
+          "notes": "",
+          "isVector": false,
+          "isVideo": true
+        }
+      ]
+    },
+    {
+      "id": "homeless_ant",
+      "status": "no_upgrade",
+      "summary": "Found the original Zap Pest Control archive (400×246 including the house), an 896×758 Imgflip blank and numerous 1000–2000-pixel social copies. The larger copies are soft resizes, screenshots or altered/happy ants. The current 416×401 clean version matches the KYM meme template; no convincing higher-detail original confirmed.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 416,
+        "height": 401,
+        "bytes": 12375,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Homeless Ant",
+        "crop": {
+          "ratio": 1,
+          "size": 96,
+          "x": 0,
+          "y": 69
+        }
+      },
+      "sources": [
+        {
+          "url": "https://imgflip.com/memetemplate/460948755/Sad-Ant-with-Bindle",
+          "label": "Larger blank template"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/sad-ant-with-bindle-homeless-ant-how-it-feels-to-ant",
+          "label": "Origin and template trail"
+        },
+        {
+          "url": "https://web.archive.org/web/20110210092530/http:/www.zappestcontrolvirginia.com/wp-content/uploads/2010/09/sad-bug-with-napsack-smaller.png",
+          "label": "Original archive"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "i_had_to_do_it_to_em",
+      "status": "no_upgrade",
+      "summary": "The actual image is the empty sidewalk template with Lucky Luciano removed, not the well-known full photograph. Current 540 × 571 matches the KYM upload traced to Tumblr user torridgristle. Larger original photographs include the person and are not equivalent replacements. No larger exact empty background was verified.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 540,
+        "height": 571,
+        "bytes": 248570,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "I Had to Do It to Em",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/251/503/b8b.jpg",
+        "crop": {
+          "ratio": 1,
+          "size": 100,
+          "x": 50,
+          "y": 0
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/1251503-you-know-i-had-to-do-it-to-em",
+          "label": "540 × 571 empty template"
+        },
+        {
+          "url": "http://torridgristle.tumblr.com/post/153172980020/you-know-i-had-to-get-rid-of-him",
+          "label": "KYM-linked creator source"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "kid_named_finger",
+      "status": "recommended",
+      "summary": "Found the same Mike Ehrmantraut studio portrait at 1280 × 720, credited to AMC / Sony via TMDB, versus current 590 × 375. It has visibly finer facial detail. A 4500 × 3376 wallpaper listing was found but could not be downloaded/verified; do not count that larger claim. A 1080 × 1440 Rotten Tomatoes portrait was downloaded and rejected because it is a different photo.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 590,
+        "height": 375,
+        "bytes": 18390,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Kid Named Finger",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/002/483/763/fa0.jpg",
+        "crop": {
+          "ratio": 1.3333333333333333,
+          "size": 100,
+          "x": 100,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://mysterytribune.com/better-call-saul-guide/",
+          "label": "Same portrait and AMC/Sony/TMDB credit"
+        },
+        {
+          "url": "https://rare-gallery.com/1355264-better-call-saul-4k-ultra-hd-wallpaperjonathan-banks.html",
+          "label": "4500 × 3376 claim only; not verified"
+        },
+        {
+          "url": "https://knowyourmeme.com/photos/2483763-kid-named-finger",
+          "label": "Current 590 × 375 portrait"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Larger AMC / Sony portrait",
+          "asset": "kid_named_finger/candidate-1.jpg",
+          "sourceUrl": "https://mysterytribune.com/wp-content/uploads/2026/12/better-call-saul-mike-ehrmantraut-jonathan-banks.jpg",
+          "pageUrl": "https://mysterytribune.com/better-call-saul-guide/",
+          "match": "Same exact studio portrait; different framing",
+          "provenance": "Higher facial detail",
+          "notes": "4:3 crop could be 960 × 720 versus 500 × 375. Aspect/framing changed, so recheck head crop",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "knight_kitten",
+      "status": "no_upgrade",
+      "summary": "Current is already a 1080×1920 Pinterest original. Searches traced the broader knight-cat trend to creator videos but found no demonstrably better copy of this exact gray kitten/frame; most hits are pink-bow variations, tutorials or new renders. Native creator still/video master remains a future lead.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 1080,
+        "height": 1920,
+        "bytes": 129096,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Knight Kitten",
+        "sourceUrl": "https://i.pinimg.com/originals/77/37/9b/77379beacecf182608506d4ac96fbf97.jpg",
+        "crop": {
+          "ratio": 0.75,
+          "size": 90,
+          "x": 100,
+          "y": 63
+        }
+      },
+      "sources": [
+        {
+          "url": "https://i.pinimg.com/originals/77/37/9b/77379beacecf182608506d4ac96fbf97.jpg",
+          "label": "Current original-size Pinterest file"
+        },
+        {
+          "url": "https://jumponthetrend.app/trends/knight-cat-ai-trend/",
+          "label": "Broader creator/video trail"
+        },
+        {
+          "url": "https://memeclone.ai/meme/cat-with-sword-meme",
+          "label": "Broader original-video reference"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "lirili_larila",
+      "status": "no_upgrade",
+      "summary": "Found a matching 1071×1080 copy, but equal-scale head/trunk crops remain comparably soft and do not establish recovered detail over the current 576×576 source. The gallery original is only 320×320; Sprites and Brainrotify show different generated scenes. Keep current pending a cleaner master.",
+      "confidence": "high match; low improvement",
+      "auditedCurrent": {
+        "width": 576,
+        "height": 576,
+        "bytes": 29570,
+        "format": "webp",
+        "hasLocalImage": false,
+        "title": "Lirilì Larilà",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Liril%C3%AC_Laril%C3%A0.webp",
+        "crop": {
+          "ratio": 0.75,
+          "size": 87,
+          "x": 18,
+          "y": 11
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.playbrainrot.org/en/character/lirili-larila/",
+          "label": "Larger copy"
+        },
+        {
+          "url": "https://stealabrainrot.wiki/wiki/lirili-larila/gallery/",
+          "label": "Gallery original was only 320×320"
+        },
+        {
+          "url": "https://www.brainrotify.me/italian-brainrot-characters/lirili-larila",
+          "label": "Explicitly identifies its render as a new rendition"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "metaverse",
+      "status": "no_upgrade",
+      "summary": "Current 1080 × 1080 is already a reasonably sized copy of Zuckerberg's 2022 low-poly Horizon selfie. Search traced the original event and reprints, but found no verified larger same screenshot with additional native detail. Updated avatar renders are different images.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 1080,
+        "height": 1080,
+        "bytes": 76809,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Metaverse"
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/sensitive/memes/mark-zuckerbergs-metaverse-avatar",
+          "label": "Original screenshot history"
+        },
+        {
+          "url": "https://techcrunch.com/2022/08/19/mark-i-sure-hope-it-isnt/",
+          "label": "Reprint of original selfie, no verified resolution upgrade"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "nikita_boar",
+      "status": "no_upgrade",
+      "summary": "Found higher-dimension story screenshots and boar variants, but they show another animation moment/framing and add Instagram UI. No exact higher-detail original of the current close-up was verified.",
+      "confidence": "moderate",
+      "auditedCurrent": {
+        "width": 757,
+        "height": 830,
+        "bytes": 451218,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Nikita Boar",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://x.com/i/trending/2010452801579819085",
+          "label": "Nikita Boar trend with story image"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "no_longer",
+      "status": "no_upgrade",
+      "summary": "Located a 1725×1268 copy of the same photograph, but it contains the large original caption across the skyline and includes more lower framing. Current version is clean and text-free; do not replace it automatically with the captioned image.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 1259,
+        "height": 781,
+        "bytes": 448338,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "No Longer",
+        "crop": {
+          "ratio": 1.7777777777777777,
+          "size": 100,
+          "x": 50,
+          "y": 0
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/3040649-the-world-you-grew-up-in-no-longer-exists",
+          "label": "1725×1268 captioned original artwork"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/the-world-you-grew-up-in-no-longer-exists",
+          "label": "Damie Leigh artwork history"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "red_dog",
+      "status": "no_upgrade",
+      "summary": "Identified Chicky's exact dance source as @pikimoves' March 15, 2026 TikTok. Current 720 × 1300 is a frame/crop from this animation. A source-video extraction could improve compression or framing, but no higher-resolution exact frame was verified in this pass.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 720,
+        "height": 1300,
+        "bytes": 100296,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Red Dog",
+        "crop": {
+          "ratio": 0.5625,
+          "size": 95,
+          "x": 0,
+          "y": 65
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.tiktok.com/@pikimoves/video/7617653823959764244",
+          "label": "Original source video linked by KYM"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/red-dog-middle-finger-gif",
+          "label": "Identifies original source and repost chain"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "rtx_morshu",
+      "status": "recommended",
+      "summary": "Downloaded Hoolopee’s original video at 3840 × 2160 and extracted the matching clasped-hands pose at 9.2 seconds. It supplies substantially clearer detail than the current 716 × 654 crop and restores the full scene. The full frame retains the creator watermark; choose a fresh crop rather than reusing the old normalized coordinates.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 716,
+        "height": 654,
+        "bytes": 320103,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "RTX Morshu",
+        "crop": {
+          "ratio": 1,
+          "size": 100,
+          "x": 79,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=Z7Rj9mHj79E",
+          "label": "Hoolopee creator upload"
+        },
+        {
+          "url": "https://knowyourmeme.com/videos/259140-morshu",
+          "label": "Provenance confirms Hoolopee and2021 upload"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Hoolopee video frame at 9.2 s",
+          "asset": "rtx_morshu/candidate-1.png",
+          "sourceUrl": "https://www.youtube.com/watch?v=Z7Rj9mHj79E&t=9",
+          "pageUrl": "https://www.youtube.com/watch?v=Z7Rj9mHj79E",
+          "match": "Same scene and matching clasped-hands pose; frame selected visually at 9.2 s",
+          "provenance": "Creator’s 3840 × 2160 video rendition; extracted as PNG without another lossy encode.",
+          "notes": "New source is full 16:9 frame; old crop coordinates cannot be reused. A square crop can reach 2160 ×2160 versus current 654 ×654, depending desired framing",
+          "isVector": false,
+          "isVideo": true
+        }
+      ]
+    },
+    {
+      "id": "saki_yoshida",
+      "status": "no_upgrade",
+      "summary": "Targeted exact-dimension and visual-description searches returned different renders, models and character art. The present 4.2 MP stylized portrait's exact source was not identified; no replacement supported.",
+      "confidence": "low source identification",
+      "auditedCurrent": {
+        "width": 1776,
+        "height": 2368,
+        "bytes": 10678618,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Saki Yoshida",
+        "crop": {
+          "ratio": 0.5625,
+          "size": 100,
+          "x": 58,
+          "y": 50
+        }
+      },
+      "sources": [],
+      "candidates": []
+    },
+    {
+      "id": "shrimp_jesus",
+      "status": "no_upgrade",
+      "summary": "Current 1024×1024 is the original uploader's 2024 generation. Commons history contains a 4096×4096 Topaz Bloom reprocess/upscale from 2026-02-03, reverted the next day. It is an optional AI-processed alternative, not a recovered higher-resolution original. The archive download hit a transient error/rate limit and was not staged.",
+      "confidence": "high, explicitly documented in file history",
+      "auditedCurrent": {
+        "width": 1024,
+        "height": 1024,
+        "bytes": 240548,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Shrimp Jesus",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Shrimp_Jesus_example.jpg"
+      },
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Shrimp_Jesus_example.jpg",
+          "label": "Commons original and explicit upscale/revert history"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "simons_pelican",
+      "status": "master",
+      "summary": "Recovered the exact Gemini 4 Neon medium-thinking SVG embedded in Simon Willison's comparison page. Your raster is already 4096 × 3072 and does not need a larger online raster. Preserve the SVG as the resolution-independent master for future rendering.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 4096,
+        "height": 3072,
+        "bytes": 263175,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Simon’s Pelican",
+        "crop": {
+          "ratio": 1.3333333333333333,
+          "size": 93,
+          "x": 56,
+          "y": 20
+        }
+      },
+      "sources": [
+        {
+          "url": "https://static.simonwillison.net/static/2026/gemini-4-carbon-neon-hydrogen.html",
+          "label": "Original comparison and embedded SVG"
+        },
+        {
+          "url": "https://gist.github.com/simonw/abc5dfe18e8d37a46fd09a3dcc18ed5c",
+          "label": "Creator's source transcript"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Exact original SVG",
+          "asset": "simons_pelican/candidate-1.svg",
+          "pageUrl": "https://static.simonwillison.net/static/2026/gemini-4-carbon-neon-hydrogen.html",
+          "match": "Exact scene, verified visually",
+          "provenance": "Vector source; 800 × 600 viewBox, scalable without raster enlargement",
+          "notes": "Extracted the fifth of nine embedded SVG assets: medium row, Neon column. Do not confuse the SVG viewBox with a raster resolution limit. Current input loader does not accept SVG directly.",
+          "isVector": true,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "sloperator",
+      "status": "no_upgrade",
+      "summary": "No matching online master of this green-faced bowler-hat portrait was found. Searches for Sloperator and the visible composition did not establish a higher-resolution source.",
+      "confidence": "medium",
+      "auditedCurrent": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 2040162,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Sloperator"
+      },
+      "sources": [],
+      "candidates": []
+    },
+    {
+      "id": "smooth_operator",
+      "status": "no_upgrade",
+      "summary": "Located antrofrog's original Smooth Operator post. Highest public MP4 rendition is 1920×1080 at 10.368 Mbps, matching current dimensions. No higher-quality same-frame master located.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 245219,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Smooth Operator",
+        "crop": {
+          "ratio": 1.3333333333333333,
+          "size": 100,
+          "x": 61,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://x.com/antrofrog/status/2103854300799565967",
+          "label": "Creator's original Smooth Operator post"
+        },
+        {
+          "url": "https://www.creativebloq.com/art/animation/viral-ai-animation-sparks-controversy-over-familiar-character-design",
+          "label": "Original video embedded and attributed"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "tay",
+      "status": "recommended",
+      "summary": "Found and verified the same official-style avatar at 400×400 on KYM: 2× each dimension, 4× pixels, visibly more portrait texture. Recommended replacement for the current 200×200 Twitter repost.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 200,
+        "height": 200,
+        "bytes": 82744,
+        "format": "png",
+        "hasLocalImage": false,
+        "title": "Tay",
+        "sourceUrl": "https://pbs.twimg.com/media/HWjRLBkWkAEBd6O?format=png&name=orig"
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/sensitive/memes/sites/tay-ai",
+          "label": "Tay entry linking archived 400×400 avatar"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Archived 400 × 400 avatar",
+          "asset": "tay/candidate-1.jpeg",
+          "sourceUrl": "https://i.kym-cdn.com/entries/icons/original/000/020/099/vtXa3ywk_400x400.jpg",
+          "pageUrl": "https://knowyourmeme.com/sensitive/memes/sites/tay-ai",
+          "match": "Exact artwork and framing",
+          "provenance": "Four times as many pixels; native archived 400×400 avatar",
+          "notes": "",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "temu_wenfeng",
+      "status": "recommended",
+      "summary": "Located the matching photograph in a 2021 Sohu article. Its 1266×705 JPEG has about 1.53× as many pixels. Side-by-side inspection at matched scale shows finer hair, glasses and suit detail than current image.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 1024,
+        "height": 570,
+        "bytes": 143593,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Temu Wenfeng",
+        "crop": {
+          "ratio": 1,
+          "size": 100,
+          "x": 52,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.sohu.com/a/483204739_116082",
+          "label": "2021 Sohu article with source portrait"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Earlier Sohu photograph",
+          "asset": "temu_wenfeng/candidate-1.jpeg",
+          "sourceUrl": "https://p8.itc.cn/images03/20210813/451b4c199003450cb8b7d693d085a010.jpeg",
+          "pageUrl": "https://www.sohu.com/a/483204739_116082",
+          "match": "Exact photo and same aspect/framing",
+          "provenance": "Sharper source predating later reposts; modest 1.53× pixel increase",
+          "notes": "",
+          "isVector": false,
+          "isVideo": false
+        }
+      ]
+    },
+    {
+      "id": "thanks_lori",
+      "status": "no_upgrade",
+      "summary": "Checked the Naked Banana history and original meme archives. Indexed early copies are small screenshots or different remixes; no demonstrably superior version of the present clean 1024×1024 render was found.",
+      "confidence": "moderate",
+      "auditedCurrent": {
+        "width": 1024,
+        "height": 1024,
+        "bytes": 555049,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Thanks Lori"
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/memes/naked-banana",
+          "label": "Naked Banana origin"
+        },
+        {
+          "url": "https://knowyourmeme.com/photos/822421-naked-banana",
+          "label": "606×926 original conversation screenshot, not a source upgrade"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "toothpaste_dracula",
+      "status": "no_upgrade",
+      "summary": "The clean Imgflip template is only 640×810 and other results are captioned reposts or GIFs. Current file has higher dimensions and no superior source was verified.",
+      "confidence": "high for checked candidate",
+      "auditedCurrent": {
+        "width": 718,
+        "height": 900,
+        "bytes": 300412,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Toothpaste Dracula",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 28,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://imgflip.com/memetemplate/359673283/Toothpaste-dracula",
+          "label": "Clean template with explicit dimensions"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "tralalero_tralala",
+      "status": "no_upgrade",
+      "summary": "Found a matching 1077×1078 gallery copy, but equal-scale shark-head crops show smoothing without convincing new detail over the current 576×576 TikTok-derived image. The PlayBrainrot 647×720 copy changes framing; the Sprites 576×1024 image is a different video frame with text. Keep current for fidelity.",
+      "confidence": "high match; low improvement",
+      "auditedCurrent": {
+        "width": 576,
+        "height": 576,
+        "bytes": 16850,
+        "format": "webp",
+        "hasLocalImage": false,
+        "title": "Tralalero Tralala",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Tralalero_Tralala.webp",
+        "crop": {
+          "ratio": 1.3333333333333333,
+          "size": 100,
+          "x": 50,
+          "y": 75
+        }
+      },
+      "sources": [
+        {
+          "url": "https://stealabrainrot.wiki/wiki/tralalero-tralala/gallery/",
+          "label": "Gallery source"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Tralalero_Tralala.webp",
+          "label": "Current file history"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "trippi_troppi",
+      "status": "no_upgrade",
+      "summary": "The current 674×670 image is the fish-bear form. Many 1080-class results, including PlayBrainrot and the separate Commons PNG, are the different shrimp-cat form. Checked Sprites fish-bear is only 576×576 and a different/brightened video frame. No better same-image source confirmed.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 674,
+        "height": 670,
+        "bytes": 88582,
+        "format": "webp",
+        "hasLocalImage": false,
+        "title": "Trippi Troppi",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Trippi_Troppi2.webp",
+        "crop": {
+          "ratio": 1,
+          "size": 90,
+          "x": 20,
+          "y": 38
+        }
+      },
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Trippi_Troppi2.webp",
+          "label": "Current fish-bear source"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/trippi-troppi-trulimero-trulichina-italian-brainrot",
+          "label": "Two-form source trail"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "tung_tung_tung_sahur",
+      "status": "no_upgrade",
+      "summary": "The corpus already uses the 1170×1180 Commons revision uploaded in 2026-05 with the explicit note higher resolution + less cropped. Checked PlayBrainrot is 1080×1148 and more tightly framed/softer. No better same-image source confirmed.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 1170,
+        "height": 1180,
+        "bytes": 1108485,
+        "format": "png",
+        "hasLocalImage": false,
+        "title": "Tung Tung Tung Sahur",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Full_image_of_Tung_Tung_Tung_Sahur.png",
+        "crop": {
+          "ratio": 0.5625,
+          "size": 98,
+          "x": 48,
+          "y": 88
+        }
+      },
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Full_image_of_Tung_Tung_Tung_Sahur.png",
+          "label": "Current improved full-image revision"
+        },
+        {
+          "url": "https://www.playbrainrot.org/en/character/tung-tung-tung-sahur/",
+          "label": "Smaller alternate copy"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "two_eyed_mike_wazowski",
+      "status": "no_upgrade",
+      "summary": "Current 960 ×539 is the original face-swap template archived from Sulley-Core's Facebook post. The available 1920 ×1040 movie still is the unedited original and does not have the two-eyed face-swap. No larger same edited image was verified; larger isolated memes were crops/redraws or compressed variants.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 960,
+        "height": 539,
+        "bytes": 79645,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "two-eyed Mike Wazowski",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/561/343/e75.jpg",
+        "crop": {
+          "ratio": 1,
+          "size": 54,
+          "x": 81,
+          "y": 100
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/1561343-mike-wazowski-sulley-face-swap",
+          "label": "Current face-swap dimensions/source"
+        },
+        {
+          "url": "https://knowyourmeme.com/photos/1561333-mike-wazowski-sulley-face-swap",
+          "label": "1920 ×1040 unedited still, rejected"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/mike-wazowski-sulley-face-swap/",
+          "label": "Origin traces July14,2019 Facebook edit"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "two_steps_ahead",
+      "status": "review",
+      "summary": "Verified the creator's 2024 Two Steps Ahead video is available at 1920 ×1080. Downloaded the opening2 minutes and staged a source frame at 112s, but this frame does not reproduce the exact leaning-forward expression of the current 1440 ×623 crop. Source is a good extraction lead, not a verified exact replacement yet.",
+      "confidence": "medium",
+      "auditedCurrent": {
+        "width": 1440,
+        "height": 623,
+        "bytes": 190984,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Two Steps Ahead",
+        "crop": {
+          "ratio": 1.7777777777777777,
+          "size": 100,
+          "x": 54,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=HkGjoRPpWqA",
+          "label": "Creator upload"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/events/nikocado-avocados-weight-loss",
+          "label": "2024 reveal provenance"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "label": "Creator video frame at 112 s",
+          "asset": "two_steps_ahead/candidate-1.png",
+          "sourceUrl": "https://www.youtube.com/watch?v=HkGjoRPpWqA",
+          "pageUrl": "https://www.youtube.com/watch?v=HkGjoRPpWqA",
+          "match": "Same video/person/red-shirt setup, different expression and moment",
+          "provenance": "Creator’s 1920 × 1080 video rendition. Selected still is a different expression and moment.",
+          "notes": "Current image is already tightly cropped; larger full-frame dimensions alone do not prove a large effective-face gain",
+          "isVector": false,
+          "isVideo": true
+        }
+      ]
+    },
+    {
+      "id": "udin_din_din_din_dun",
+      "status": "no_upgrade",
+      "summary": "A matching 570×680 KYM PNG is a tighter video screenshot with scrubber/time UI at the bottom and a line at the top. Larger KYM cutouts remove the gym or depict different orange characters. PlayBrainrot is a different cartoon orange. No clean improvement over current 456×457 confirmed.",
+      "confidence": "high",
+      "auditedCurrent": {
+        "width": 456,
+        "height": 457,
+        "bytes": 61256,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Udin Din Din Din Dun",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Udin_din_din_din_dun.jpg",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 58,
+          "y": 0
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/3309014-udin-din-din-dun",
+          "label": "Matching screenshot"
+        },
+        {
+          "url": "https://www.playbrainrot.org/en/character/u-din-din-din-dun/",
+          "label": "Different orange illustration"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "vance",
+      "status": "no_upgrade",
+      "summary": "Identified the curly-haired edit circulated by @SperglerAcolyte on March3,2025. Current 974 ×1024 is already near the usual 1024px source size. The linked original post is inaccessible to the public metadata reader (401); no larger exact edit was verified. Unedited political portraits and other Rare Vance edits are not substitutes.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 974,
+        "height": 1024,
+        "bytes": 423304,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Vance",
+        "crop": {
+          "ratio": 1,
+          "size": 74,
+          "x": 48,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://x.com/SperglerAcolyte/status/1896669568065806727",
+          "label": "Linked original/repost unavailable to public reader"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/jd-vance-edited-face-photoshops/",
+          "label": "Describes exact curly-haired meme and original post"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "vaporeon",
+      "status": "no_upgrade",
+      "summary": "Found matching-dimension clean PNG archive listings at 604×800. No larger exact artwork or creator master established; retain current original-size Pinterest asset.",
+      "confidence": "moderate",
+      "auditedCurrent": {
+        "width": 604,
+        "height": 800,
+        "bytes": 168762,
+        "format": "png",
+        "hasLocalImage": false,
+        "title": "Vaporeon",
+        "sourceUrl": "https://i.pinimg.com/originals/77/ee/54/77ee54d4883f47ef69b3b74c83060f79.png",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.pngkey.com/maxpic/u2w7w7q8e6r5o0o0/",
+          "label": "604×800 PNG listing"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "woman",
+      "status": "no_upgrade",
+      "summary": "No exact online source for this particular 1024 × 1024 portrait was identified. Generic AI portrait collections are not a substitute for matching the same image, so no replacement is recommended.",
+      "confidence": "low",
+      "auditedCurrent": {
+        "width": 1024,
+        "height": 1024,
+        "bytes": 877552,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Woman"
+      },
+      "sources": [],
+      "candidates": []
+    },
+    {
+      "id": "xiii_squidward",
+      "status": "no_upgrade",
+      "summary": "Found a 3840 ×2160 Wallpaper Engine derivative credited to unreal_wrld, while current is 680 ×680. The listing adds animation, effects and widescreen framing, so its4K label does not establish a higher-resolution native original. No verified larger exact square source found; keep as a derivative lead only.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 680,
+        "height": 680,
+        "bytes": 58237,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "XIII Squidward"
+      },
+      "sources": [
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3406274377",
+          "label": "4K animated derivative, artist credit unreal_wrld"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=epTJcJ_-hTA",
+          "label": "Derivative showcase; no original native raster verified"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "y",
+      "status": "no_upgrade",
+      "summary": "Inspected the 268 ×268 file: a flat cartoon ninja holding a shuriken above a teal oval. Text/image searches for those visual features returned different stock illustrations. The title Y supplies no unique provenance; no exact matching higher-resolution source was identified.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 268,
+        "height": 268,
+        "bytes": 11784,
+        "format": "jxl",
+        "hasLocalImage": true,
+        "title": "Y",
+        "crop": {
+          "size": 89,
+          "x": 100,
+          "y": 68
+        }
+      },
+      "sources": [],
+      "candidates": []
+    },
+    {
+      "id": "yes_chad",
+      "status": "no_upgrade",
+      "summary": "Current 771 ×804 PNG is a clean canonical Yes Chad reaction image. Larger results included a 2048² Shukei redraw, a Stable Diffusion reinterpretation and commercial SVG traces. None is a verified higher-resolution original of the exact drawing, so do not swap merely for larger dimensions.",
+      "confidence": "No superior exact source established",
+      "auditedCurrent": {
+        "width": 771,
+        "height": 804,
+        "bytes": 187786,
+        "format": "png",
+        "hasLocalImage": false,
+        "title": "Yes Chad",
+        "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/650/747/aaf.png",
+        "crop": {
+          "ratio": 1,
+          "size": 79,
+          "x": 57,
+          "y": 8
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/photos/1650747-yes-chad",
+          "label": "Current original PNG"
+        },
+        {
+          "url": "https://knowyourmeme.com/photos/1887424-yes-chad",
+          "label": "2048² redraw, rejected"
+        },
+        {
+          "url": "https://knowyourmeme.com/photos/2447664-yes-chad",
+          "label": "AI reinterpretation, rejected"
+        },
+        {
+          "url": "https://knowyourmeme.com/memes/yes-chad",
+          "label": "Origin research"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "id": "your_browser_history",
+      "status": "no_upgrade",
+      "summary": "Identified the benign Aunt Cass browser-history meme still. The checked KYM template is a different framing/layout at 1332×1488 and does not establish a superior copy of this exact pose. No better matching benign still verified.",
+      "confidence": "moderate",
+      "auditedCurrent": {
+        "width": 1179,
+        "height": 1682,
+        "bytes": 104617,
+        "format": "jpeg",
+        "hasLocalImage": false,
+        "title": "Your Browser History",
+        "sourceUrl": "https://i.redd.it/b3idlcxymr7h1.jpeg",
+        "crop": {
+          "ratio": 0.75,
+          "size": 100,
+          "x": 50,
+          "y": 50
+        }
+      },
+      "sources": [
+        {
+          "url": "https://knowyourmeme.com/sensitive/photos/2248428-aunt-cass-checks-your-browser-history",
+          "label": "Template listing, dimensions 1332×1488"
+        }
+      ],
+      "candidates": []
+    }
+  ]
+}

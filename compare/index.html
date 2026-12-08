@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171918">
+  <meta name="description" content="Compare Paintify corpus images with researched source candidates and keep a local review.">
+  <title>Source review · Paintify Samples</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-browse="false">
+  <a class="skip-link" href="#workspace">Skip to comparison</a>
+  <header class="mast">
+    <div class="brand">
+      <img src="./mark.svg" width="32" height="32" alt="">
+      <strong>Paintify</strong><span class="slash" aria-hidden="true">/</span><span class="brand-page">Source review</span>
+    </div>
+    <div class="mast-actions">
+      <p class="progress" id="progress" role="status" aria-live="polite">Loading review…</p>
+      <button id="browse-toggle" class="browse-toggle quiet" type="button" aria-controls="collection" aria-expanded="false">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>
+        Browse
+      </button>
+      <button id="import" class="quiet" type="button" title="Import saved review decisions">Import</button>
+      <button id="export" class="accent" type="button" title="Export your review decisions">
+        Export review
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m-3-3 3 3 3-3M4 13v3h12v-3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="desk">
+    <aside class="sidebar" id="collection" aria-labelledby="collection-title">
+      <div class="collection-head">
+        <div class="section-heading"><h2 id="collection-title">Collection</h2><span class="small-mark" aria-hidden="true">↗</span></div>
+        <p id="inventory" class="inventory">Loading collection…</p>
+      </div>
+      <div class="collection-tools">
+        <label class="search-wrap" for="search">
+          <span class="sr-only">Search images</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+          <input type="search" id="search" placeholder="Find an image…" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="filter-label" for="filter">Show
+          <select id="filter">
+            <option value="candidates">With candidates</option>
+            <option value="recommended">Recommended</option>
+            <option value="review">Needs review</option>
+            <option value="master">Alternate masters</option>
+            <option value="all">All images</option>
+            <option value="no_upgrade">No upgrade found</option>
+            <option value="not_audited">Not audited</option>
+            <option value="undecided">Not decided</option>
+            <option value="decided">Decided</option>
+          </select>
+        </label>
+      </div>
+      <div class="list-heading"><span>Image / finding</span><span id="list-count" aria-live="polite">—</span></div>
+      <nav id="entry-list" class="entry-list" aria-label="Corpus images">
+        <p class="list-empty">Loading images…</p>
+      </nav>
+      <footer class="collection-foot"><span class="local-dot" aria-hidden="true"></span> A local review of your collection</footer>
+    </aside>
+
+    <main class="workspace" id="workspace" tabindex="-1">
+      <section class="entry-head" aria-labelledby="subject">
+        <div class="heading-row">
+          <div class="subject-block">
+            <p class="eyebrow" id="entry-id">Source comparison</p>
+            <div class="subject-line"><h1 id="subject">Source review</h1><span id="verdict" class="badge">Loading</span></div>
+          </div>
+          <nav class="stepper" aria-label="Image navigation">
+            <span id="entry-position" class="entry-position" aria-live="polite">—</span>
+            <button type="button" id="previous" class="icon-button" aria-label="Previous image" title="Previous image">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m11.5 4-6 6 6 6M6 10h10"/></svg>
+            </button>
+            <button type="button" id="next" class="icon-button" aria-label="Next image" title="Next image">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m8.5 4 6 6-6 6M14 10H4"/></svg>
+            </button>
+          </nav>
+        </div>
+        <p id="summary" class="entry-summary">Choose an image to compare its current source with the researched alternatives.</p>
+      </section>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <section class="comparison" aria-label="Image comparison">
+        <div class="source-controls">
+          <div class="candidate-picker">
+            <label id="candidate-select-label" for="candidate-select">Candidate source</label>
+            <select id="candidate-select"><option value="">No candidate selected</option></select>
+          </div>
+          <div class="view-controls">
+            <div class="segmented view-switch" role="group" aria-label="Current image framing">
+              <button id="view-original" type="button" aria-pressed="true">Full image</button>
+              <button id="view-crop" type="button" aria-pressed="false">Current crop</button>
+            </div>
+            <p class="crop-help">Crop view keeps the candidate in full.</p>
+          </div>
+        </div>
+
+        <div class="viewer-toolbar" aria-label="Comparison controls">
+          <div class="segmented mode-switch" role="group" aria-label="Comparison mode">
+            <button id="mode-side" type="button" aria-pressed="true">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="6" height="12" rx="1"/><rect x="11.5" y="4" width="6" height="12" rx="1"/></svg>
+              Side by side
+            </button>
+            <button id="mode-wipe" type="button" aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="1"/><path d="M10 2v16"/></svg>
+              Wipe
+            </button>
+            <button id="mode-toggle" type="button" aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h13l-3-3M17 14H4l3 3M16 6l-3 3M4 14l3-3"/></svg>
+              Toggle
+            </button>
+          </div>
+          <div class="zoom-tools" role="group" aria-label="Image zoom">
+            <button id="fit" type="button" class="compact" title="Fit images to the comparison area">Fit</button>
+            <button id="actual" type="button" class="compact" title="View at one source pixel per screen pixel">100%</button>
+            <span class="tool-divider" aria-hidden="true"></span>
+            <button id="zoom-out" type="button" class="icon-button compact" aria-label="Zoom out" title="Zoom out">−</button>
+            <output id="zoom-value" class="zoom-value" aria-label="Zoom level">—</output>
+            <button id="zoom-in" type="button" class="icon-button compact" aria-label="Zoom in" title="Zoom in">+</button>
+          </div>
+          <div class="display-tools">
+            <label class="background-label" for="background">
+              <span class="sr-only">Image background</span>
+              <select id="background" title="Image background">
+                <option value="checker">Checker</option>
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+              </select>
+            </label>
+            <label class="checkbox-label" for="pixelated"><input id="pixelated" type="checkbox">Pixel edges</label>
+          </div>
+        </div>
+
+        <div class="stage panel" id="stage" role="group" aria-label="Current and candidate image comparison">
+          <div class="stage-empty">
+            <img src="./mark.svg" width="44" height="44" alt="">
+            <h2>Preparing your collection</h2>
+            <p>The current image and candidate will appear here.</p>
+          </div>
+        </div>
+        <div class="stage-caption"><span>Inspect the detail. Compare the source.</span><span class="keyboard-hint">Hold <kbd>Space</kbd> for current</span></div>
+
+        <div class="source-facts">
+          <section class="source-card current-card" aria-labelledby="current-heading">
+            <h2 id="current-heading"><span class="source-dot" aria-hidden="true"></span>Current source</h2>
+            <div id="current-meta" class="source-meta"><p>No current image selected.</p></div>
+          </section>
+          <section class="source-card candidate-card" aria-labelledby="candidate-heading">
+            <h2 id="candidate-heading"><span class="source-dot" aria-hidden="true"></span>Candidate source</h2>
+            <div id="candidate-meta" class="source-meta"><p>No candidate selected.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="review-panel panel" aria-labelledby="review-heading">
+        <div class="review-main">
+          <div class="review-heading"><h2 id="review-heading">Your decision</h2><span id="save-state" class="save-state" role="status" aria-live="polite">Saved in this browser</span></div>
+          <div class="decision-controls" role="group" aria-label="Review decision">
+            <button id="choice-keep" type="button" aria-pressed="false"><span class="choice-symbol" aria-hidden="true">○</span>Keep current</button>
+            <button id="choice-candidate" type="button" aria-pressed="false"><span class="choice-symbol" aria-hidden="true">↗</span>Use candidate</button>
+            <button id="choice-revisit" type="button" aria-pressed="false"><span class="choice-symbol" aria-hidden="true">◷</span>Revisit</button>
+            <button id="choice-clear" type="button" class="text-button">Clear</button>
+          </div>
+          <p class="storage-note">Choices save in this browser. Export your review to keep a copy. Your corpus stays unchanged.</p>
+        </div>
+        <label class="review-note-label" for="review-note">Review note <span>Optional</span>
+          <textarea id="review-note" rows="2" maxlength="10000" placeholder="What influenced your choice?"></textarea>
+        </label>
+      </section>
+
+      <details class="research panel">
+        <summary><span class="research-title"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3h8l4 4v10H4V3Z"/><path d="M12 3v4h4M7 10h6M7 13h4"/></svg>Research &amp; source history</span><span class="details-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="research-content">
+          <section class="research-section"><h3>Image match</h3><p id="match-note">Select an image to see the comparison findings.</p></section>
+          <section class="research-section"><h3>Provenance</h3><p id="provenance">Source history will appear here.</p></section>
+          <section class="research-section research-links"><h3>Source links</h3><div id="source-links"><p>No sources selected.</p></div></section>
+        </div>
+      </details>
+
+      <footer class="workspace-foot"><span>Paintify Samples</span><span>Source review</span></footer>
+    </main>
+  </div>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <noscript><p class="noscript">JavaScript is required to load the collection and compare images.</p></noscript>
+</body>
+</html>

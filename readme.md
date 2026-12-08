@@ -32,6 +32,24 @@ Use `bun run build --prepare-only` to populate the cache without calling an imag
 
 An explicit `--input-dir` may point to another structured corpus or a legacy directory of images; `--output-dir` keeps separate generations apart. Optional generation settings are read from the YAML file beside the input directory (for example `src/corpus.yml`). Both `djxl` for corpus input preparation and `cjxl` for generated output encoding must be on PATH when needed.
 
+## Source comparison
+
+[paintify-compare.hive.lan](https://paintify-compare.hive.lan/) compares the current corpus with the researched alternatives from the 2026-12-07 source audit. The build reads the live corpus, so later additions remain visible as **Added since audit**. The initial view shows entries with suggestions; the filter also exposes the complete corpus, recommendations, alternatives needing review and undecided entries.
+
+Use **Side by side** for different framing, **Wipe** for a draggable divider or **Toggle** to hold Space for the current image and release for the suggestion. Toggle also has a hold button for touch and keyboard use. Scroll over either image to zoom and drag to pan. **Fit** fits each source independently; **100%** maps one source pixel to one CSS pixel. Pan shares normalized image coordinates. Neither view stretches images with different aspect ratios. **Pixel edges** disables interpolation, and the background selector helps inspect transparency.
+
+**Full image** shows the uncropped current source. **Current crop** displays its exact generation crop while leaving the candidate in full, because a different source can need different crop coordinates. Dimensions, original downloads, source pages, framing notes and provenance remain available below the viewer. Multiple candidates have a source selector, and the URL identifies the open entry and alternative.
+
+**Keep current**, **Use candidate** and **Revisit** save decisions and notes in this browser; they do not modify corpus files. **Export review** downloads JSON with the choices, selected alternatives and source references. **Import** validates and merges a prior export. Browser storage failures leave choices in memory and show an export reminder. Outside text fields and the image stage, **← / →** move between entries; within the stage, arrow keys pan. **0** fits and **1** selects actual size.
+
+```sh
+bun run compare:build   # build dist/compare from the live corpus and saved suggestions
+bun run compare:serve   # serve the built app at http://127.0.0.1:5193
+bun run compare:deploy  # build and atomically publish to ~/serve/paintify-compare on Hive
+```
+
+The audited metadata is in `compare/suggestions.json`. Candidate originals default to `private/agent/downloads/corpus-quality-2026-12-07`; pass `--candidates <directory>` to `scripts/buildCompare.ts` to use another copy. Missing direct raster downloads can be recovered from their recorded URLs. Extracted video stills and the exact SVG must be restored from the saved candidate files, so retain that directory. The built app is self-contained: it publishes lossless PNG comparison images, small navigation thumbnails, unchanged original downloads and the catalog. Browsers do not fetch comparison images from third-party websites. Generated assets remain outside Git. Set `COMPARE_PORT` to change the local server port.
+
 ## Muse contact sheet
 
 [paintify-muse.hive.lan](https://paintify-muse.hive.lan/) lays out corpus items by row and styles by column. A numbered thumbnail opens the stack for that cell; a dash means there are no saved shots. Click the large image or use **← / →** to cycle in either direction with wraparound. The shot picker jumps directly to any take. Hold **Space** to compare with the original input and release to return to the same shot. On touchscreens, hold **Hold for original** instead. **Esc** returns to the matrix. Holding Space in the matrix compares the cover thumbnails with their inputs.

@@ -1,3 +1,20 @@
 {
-  "extends": "./node_modules/tsconfig-jaid-bun/base.json"
+  "extends": "./node_modules/tsconfig-jaid-bun/base.json",
+  "include": [
+    "*",
+    "*.json",
+    "src/**/*",
+    "src/**/*.json",
+    "lib/**/*",
+    "lib/**/*.json",
+    "test/**/*",
+    "test/**/*.json",
+    "scripts/**/*",
+    "scripts/**/*.json",
+    "packages/**/*",
+    "packages/**/*.json",
+    "compare/types.ts",
+    "compare/ReviewStore.ts",
+    "compare/geometry.ts"
+  ]
 }
