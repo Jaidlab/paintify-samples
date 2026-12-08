@@ -1,0 +1,5 @@
+// Yumcut recreation; not a verified original generation.
+export default {
+  title: 'Spijuniro Golubiro',
+  source: 'https://yumcut.com/brainrot-data/spijuniro-golubiro/original/prepared.webp',
+}
