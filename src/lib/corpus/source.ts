@@ -5,10 +5,17 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 import {readCache, writeCache} from './cache.ts'
+import {corpusSvgEdge, validateCorpusSvg} from './svg.ts'
 
 const jxlSignature = Buffer.from([0, 0, 0, 12, 0x4A, 0x58, 0x4C, 0x20, 13, 10, 0x87, 10])
 const rasterFormats = new Set(['jpeg', 'png', 'webp', 'gif', 'tiff', 'heif', 'avif', 'jxl', 'jp2', 'j2k'])
 const isJxl = (bytes: Buffer) => bytes[0] === 0xff && bytes[1] === 0x0a || bytes.subarray(0, 12).equals(jxlSignature)
+
+const hasXmlPrefix = (bytes: Buffer) => {
+  let offset = bytes.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])) ? 3 : 0
+  while ([9, 10, 13, 32].includes(bytes[offset])) offset++
+  return bytes[offset] === 60
+}
 
 export async function decodeCorpusSource(bytes: Buffer) {
   if (isJxl(bytes)) {
@@ -18,8 +25,18 @@ export async function decodeCorpusSource(bytes: Buffer) {
     // djxl already applies JPEG XL orientation.
     return sharp(png)
   }
+  // Validate XML before handing it to the SVG loader, including entity declarations.
+  if (hasXmlPrefix(bytes)) validateCorpusSvg(bytes)
   const image = sharp(bytes)
   const metadata = await image.metadata()
+  if (metadata.format === 'svg') {
+    validateCorpusSvg(bytes)
+    if (!metadata.width || !metadata.height) throw new Error('SVG has no measurable viewport')
+    // Sharp reloads SVG at the requested vector scale before resizing. Materialize
+    // once so downstream metadata and crop coordinates describe the raster pixels.
+    const png = await image.resize({width: corpusSvgEdge, height: corpusSvgEdge, fit: 'inside'}).png().toBuffer()
+    return sharp(png)
+  }
   if (!metadata.format || !rasterFormats.has(metadata.format)) throw new Error('Unsupported source image format: ' + metadata.format)
   // Match the orientation seen in the browser, including EXIF-rotated JPEGs.
   return image.autoOrient()
@@ -27,7 +44,22 @@ export async function decodeCorpusSource(bytes: Buffer) {
 
 async function validCachedSource(bytes: Buffer) {
   if (isJxl(bytes)) return true
+  if (hasXmlPrefix(bytes)) {
+    try {
+      validateCorpusSvg(bytes)
+    } catch {
+      return false
+    }
+  }
   const metadata = await sharp(bytes).metadata().catch(() => undefined)
+  if (metadata?.format === 'svg') {
+    try {
+      validateCorpusSvg(bytes)
+      return Boolean(metadata.width && metadata.height)
+    } catch {
+      return false
+    }
+  }
   return Boolean(metadata?.format && rasterFormats.has(metadata.format) && metadata.width && metadata.height)
 }
 

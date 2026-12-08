@@ -30,7 +30,9 @@ export async function readCorpusEntries(dir: string): Promise<Array<CorpusEntry>
     if (!names.has('meta.ts')) continue
     const {default: meta} = await import(pathToFileURL(path.join(folder, 'meta.ts')).href)
     if (!meta || typeof meta !== 'object' || Array.isArray(meta)) throw new Error('Expected a metadata object for corpus entry ' + id)
-    const imagePath = names.has('image.jxl') ? path.join(folder, 'image.jxl') : undefined
+    // Keep existing local JPEG XL precedence; SVG is the next local master format.
+    const imageName = ['image.jxl', 'image.svg'].find(name => names.has(name))
+    const imagePath = imageName ? path.join(folder, imageName) : undefined
     const source = typeof meta.source === 'string' ? meta.source.trim() : ''
     if (!imagePath && !source) continue
     const title = typeof meta.title === 'string' ? meta.title.trim() : ''

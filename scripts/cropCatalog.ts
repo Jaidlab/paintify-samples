@@ -10,7 +10,7 @@ import {hasPreferredRatio} from '../src/lib/crop/aspects.ts'
 import {rectangle} from '../src/lib/crop/geometry.ts'
 
 function toSample({id, title, crop, imagePath}: CorpusEntry): Sample {
-  const filename = id + (imagePath ? '.jxl' : '.png')
+  const filename = id + (imagePath && path.extname(imagePath).toLowerCase() === '.jxl' ? '.jxl' : '.png')
   return {
     key: 'corpus/' + id,
     filename,
@@ -34,7 +34,7 @@ export async function publishCorpusCatalog(dir: string, target: string, cacheRoo
     const sample = toSample(entry)
     const destination = path.join(target, sample.filename)
     const original = await prepareCorpusInput({...entry, crop: undefined}, cacheRoot)
-    if (entry.imagePath) await copyFile(entry.imagePath, destination)
+    if (entry.imagePath && path.extname(entry.imagePath).toLowerCase() === '.jxl') await copyFile(entry.imagePath, destination)
     else await writeFile(destination, original.bytes)
 
     if (entry.crop) {

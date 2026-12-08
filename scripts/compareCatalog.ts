@@ -10,6 +10,7 @@ import sharp from 'sharp'
 import {readCache, writeCache} from '../src/lib/corpus/cache.ts'
 import {prepareCorpusInput} from '../src/lib/corpus/prepare.ts'
 import {decodeCorpusSource, readCorpusSource} from '../src/lib/corpus/source.ts'
+import {validateCorpusSvg} from '../src/lib/corpus/svg.ts'
 import {rectangle} from '../src/lib/crop/geometry.ts'
 
 export type SuggestedCandidate = {
@@ -119,20 +120,6 @@ async function sourceFormat(bytes: Buffer) {
 
 const extension = (format: string) => ({jpeg: 'jpg', tiff: 'tif', heif: 'heic'}[format] ?? format)
 
-/** SVG display must remain self-contained so the static app makes no external image requests. */
-function checkSvg(bytes: Buffer) {
-  const text = bytes.toString('utf8')
-  if (/<(?:script|foreignObject)\b|\bon[a-z]+\s*=|<!ENTITY|@import/i.test(text)) {
-    throw new Error('Candidate SVG contains active or external content; supply a self-contained SVG')
-  }
-  for (const match of text.matchAll(/(?:href|src)\s*=\s*["']([^"']*)["']/gi)) {
-    if (!match[1].startsWith('#')) throw new Error('Candidate SVG references an external resource')
-  }
-  for (const match of text.matchAll(/url\(\s*["']?([^)"']+)/gi)) {
-    if (!match[1].startsWith('#')) throw new Error('Candidate SVG references an external resource')
-  }
-}
-
 async function publishFile(outdir: string, entryId: string, name: string, bytes: Uint8Array) {
   const parts = ['assets', safeId(entryId), name]
   const target = path.join(outdir, ...parts)
@@ -216,7 +203,7 @@ async function publishCandidate(entryId: string, candidate: SuggestedCandidate, 
   let height: number
   let thumbnail: string
   if (isVector) {
-    checkSvg(original)
+    validateCorpusSvg(original)
     const metadata = await sharp(original).metadata()
     if (!metadata.width || !metadata.height) throw new Error('SVG has no measurable viewport: ' + entryId)
     width = metadata.width
