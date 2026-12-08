@@ -1,6 +1,6 @@
-// Wikimedia Commons: PD-algorithm. https://commons.wikimedia.org/wiki/File:Giraffa_Celeste.jpg
+// Wider source: https://www.playbrainrot.org/images/characters/girafa-celeste.webp
+// Added 36 transparent pixels above and below to retain all boots in the existing 3:4 crop.
 export default {
   title: 'Giraffa Celeste',
-  source: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Giraffa_Celeste.jpg',
-  crop: {ratio: 3 / 4},
+  crop: {ratio: 3 / 4, x: 49},
 }

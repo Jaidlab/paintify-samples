@@ -1,6 +1,6 @@
-// Source: https://commons.wikimedia.org/wiki/File:Pope_Francis_in_puffy_winter_jacket.jpg
+// Original post: https://www.reddit.com/r/midjourney/comments/120vhdc/the_pope_drip/
 export default {
   title: 'Puffer Jacket Pope',
-  source: 'https://upload.wikimedia.org/wikipedia/commons/9/98/Pope_Francis_in_puffy_winter_jacket.jpg',
+  source: 'https://i.redd.it/de6cf3omoqpa1.jpg',
   crop: {ratio: 3 / 4, x: 13},
 }

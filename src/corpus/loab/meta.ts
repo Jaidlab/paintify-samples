@@ -1,6 +1,7 @@
-// Original image from Steph Maj Swanson’s Loab thread: https://threadreaderapp.com/thread/1567162288087470081.html
+// Creator-hosted PNG: https://supercompo.site/
+// Original Loab thread: https://threadreaderapp.com/thread/1567162288087470081.html
 export default {
   title: 'Loab',
-  source: 'https://pbs.twimg.com/media/Fb91GM2XwAYMo54.jpg?name=orig',
+  source: 'https://supercompo.site/gallery/60a3a3d4-a962-46c4-ac40-785eb148_gans-ts1664055830f5b8.png',
   crop: {ratio: 3 / 4, size: 90, x: 100, y: 0},
 }
