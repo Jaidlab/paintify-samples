@@ -2,4 +2,5 @@
 export default {
   title: 'Spiral Village',
   source: 'https://i.redd.it/t37hzfc4henb1.jpg',
+  crop: {ratio: 1},
 }

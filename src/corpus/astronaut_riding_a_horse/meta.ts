@@ -2,4 +2,5 @@
 export default {
   title: 'Astronaut Riding a Horse',
   source: 'https://images.ctfassets.net/kftzwdyauwt9/5GOIjwbUjLZHoGhX6q5oQg/d2984681d2a9466b71b7ca7632a8481c/Anastronautridingahorseinaphotorealisticstyle0.jpg',
+  crop: {ratio: 1, size: 91, x: 0, y: 100},
 }

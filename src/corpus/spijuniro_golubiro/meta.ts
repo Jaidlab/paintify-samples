@@ -2,4 +2,5 @@
 export default {
   title: 'Spijuniro Golubiro',
   source: 'https://yumcut.com/brainrot-data/spijuniro-golubiro/original/prepared.webp',
+  crop: {ratio: 3 / 4, size: 71, x: 59, y: 56},
 }
