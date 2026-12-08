@@ -1,5 +1,5 @@
 export default {
   title: 'Frigo Camelo',
-  source: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Frigo_Camelo.png',
-  crop: {ratio: 3 / 4},
+  source: 'https://www.playbrainrot.org/images/characters/frigo-camelo.webp',
+  crop: {ratio: 3 / 4, size: 98.2, x: 51},
 }

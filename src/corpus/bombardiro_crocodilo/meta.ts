@@ -1,5 +1,5 @@
 export default {
   title: 'Bombardiro Crocodilo',
-  source: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Bombardiro_Crocodillo.jpg',
+  source: 'https://www.playbrainrot.org/images/characters/bombardiro-crocodilo.webp',
   crop: {ratio: 4 / 3, y: 34},
 }
