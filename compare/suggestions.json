@@ -9,7 +9,6 @@
     "cocofanto_elefanto",
     "crungus",
     "espressona_signora",
-    "girafa_celeste",
     "giraffa_celeste",
     "glorbo_fruttodrillo",
     "la_vaca_saturno_saturnita",
@@ -1155,66 +1154,6 @@
         {
           "url": "https://knowyourmeme.com/sensitive/memes/fukouna-shoujo-03",
           "label": "History documents the empty-machine edit by imOlallie on 2018-03-18"
-        }
-      ],
-      "candidates": []
-    },
-    {
-      "id": "girafa_celeste",
-      "status": "no_upgrade",
-      "summary": "The current alternate Girafa Celeste in the greenhouse is already the publisher's 1008 × 1792 original WebP tier. A requested 3840-pixel optimizer rendition still decodes to 1008 × 1792 and adds compression; the PNG download converts that same WebP. The social card and white-background version alter the body proportions and omit the greenhouse scene; the canonical moon scene is separate artwork. The public manifest and generation scripts reveal no downloadable upstream PNG master of this exact scene.",
-      "confidence": "High for the inspected published variants; a larger or lossless upstream master may exist privately, but none was verified publicly.",
-      "auditedCurrent": {
-        "title": "Girafa Celeste (alternate)",
-        "width": 1008,
-        "height": 1792,
-        "bytes": 641506,
-        "format": "webp",
-        "hasLocalImage": false,
-        "sourceUrl": "https://yumcut.com/brainrot-data/girafa-celeste/original/prepared.webp",
-        "crop": {
-          "ratio": 0.75,
-          "size": 77,
-          "x": 48,
-          "y": 52
-        }
-      },
-      "sources": [
-        {
-          "url": "https://yumcut.com/brainrot-characters/image/girafa-celeste",
-          "label": "Publisher page for the selected recreation"
-        },
-        {
-          "url": "https://yumcut.com/brainrot-data/girafa-celeste/original/prepared.webp",
-          "label": "Current original scene: 1008 × 1792 WebP"
-        },
-        {
-          "url": "https://yumcut.com/brainrot-data/manifest.json",
-          "label": "Public asset manifest: original WebP and smaller preview tiers"
-        },
-        {
-          "url": "https://github.com/IgorShadurin/app.yumcut.com/blob/master/scripts/characters/prepare-character-images.ts",
-          "label": "Publisher asset pipeline: original tier is quality-95 WebP without resizing"
-        },
-        {
-          "url": "https://github.com/IgorShadurin/yumcut-characters/blob/master/scripts/character-convert/README.md",
-          "label": "Publisher recreation pipeline: prepared PNG is generated upstream"
-        },
-        {
-          "url": "https://yumcut.com/_next/static/chunks/aecb024d196c5680.js",
-          "label": "Published download component: PNG is a native-size canvas conversion"
-        },
-        {
-          "url": "https://yumcut.com/_next/image?url=%2Fbrainrot-data%2Fgirafa-celeste%2Foriginal%2Fprepared.webp&w=3840&q=75",
-          "label": "Checked optimizer: still 1008 × 1792, recompressed"
-        },
-        {
-          "url": "https://yumcut.com/brainrot-data/girafa-celeste/original/empty.webp",
-          "label": "Checked white-background rendering: different scene and details"
-        },
-        {
-          "url": "https://yumcut.com/brainrot-data/girafa-celeste/social/square.jpg",
-          "label": "Checked 1200-square social card: different white-background rendering"
         }
       ],
       "candidates": []
