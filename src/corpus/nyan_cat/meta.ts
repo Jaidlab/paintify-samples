@@ -2,4 +2,5 @@
 export default {
   title: 'Nyan Cat',
   source: 'https://i.kym-cdn.com/photos/images/original/000/114/779/0002.gif',
+  crop: {ratio: 16 / 9, size: 91, x: 0, y: 48},
 }
