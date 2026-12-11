@@ -18,12 +18,15 @@
   "scripts": {
     "test": "bun test --max-concurrency 1 ./test",
     "build": "bun scripts/build.ts",
+    "generate": "bun scripts/generate.ts",
+    "review:serve": "bun scripts/serve.ts review",
+    "review:deploy": "bun run build && bun scripts/deployReview.ts",
     "crop:build": "bun scripts/buildCrop.ts",
     "crop:deploy": "bun run crop:build && bun scripts/deployCrop.ts",
-    "muse:build": "bun scripts/buildMuse.ts",
-    "muse:deploy": "bun run muse:build && bun scripts/deployMuse.ts",
+    "muse:build": "bun run build",
+    "muse:deploy": "bun run review:deploy",
     "compare:build": "bun scripts/buildCompare.ts",
-    "compare:serve": "bun scripts/serveCompare.ts",
+    "compare:serve": "bun scripts/serve.ts compare",
     "compare:deploy": "bun run compare:build && bun scripts/deployCompare.ts"
   },
   "devDependencies": {
@@ -40,8 +43,9 @@
   "dependencies": {
     "@msgpack/msgpack": "^3.1.3",
     "ai": "^7.0.93",
-    "flatten-string": "^0.2.0",
+    "get-free": "^0.2.0",
     "sharp": "^0.34.5",
+    "text-graph": "link:text-graph",
     "tinyhand": "^0.2.0",
     "type-fest": "^5.10.0"
   }

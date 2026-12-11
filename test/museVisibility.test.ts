@@ -1,18 +1,25 @@
 import {expect, test} from 'bun:test'
 
-import type {MuseCatalog} from '../src/lib/muse/catalog.ts'
-import {visibilityLists, VisibilitySelection} from '../src/lib/muse/visibility.ts'
+import type {ModelMatrix} from '../src/lib/review/catalog.ts'
+import {indexModel} from '../src/lib/review/sheet.ts'
+import {visibilityLists, VisibilitySelection} from '../src/lib/review/visibility.ts'
 
 const shot = {hash: 'hash', original: 'original', source: 'source'}
-const catalog: MuseCatalog = {
+const catalog: ModelMatrix = {
   styles: ['oil', 'painting', 'abstract'],
   rows: [
     {id: 'missing', title: 'Missing', cells: {}},
-    {id: 'empty', title: 'Empty', cells: {abstract: []}},
+    {id: 'empty', title: 'Empty', thumbnail: 'thumbs/empty.jxl', cells: {abstract: []}},
     {id: 'one', title: 'One', cells: {oil: [], painting: [shot]}},
   ],
 }
-const {items, styles} = visibilityLists(catalog, id => id)
+const {items, styles} = visibilityLists([indexModel({...catalog, id: 'muse'})], id => id)
+
+test('only item choices have previews, independently of shot availability', () => {
+  expect(items.find(choice => choice.id === 'empty')).toMatchObject({thumbnail: 'thumbs/empty.jxl', hasShots: false})
+  expect(items.find(choice => choice.id === 'missing')?.thumbnail).toBeUndefined()
+  expect(styles.every(choice => !choice.thumbnail)).toBe(true)
+})
 
 test('only rows and columns containing saved shots are checked by default', () => {
   const rows = new VisibilitySelection(items)

@@ -1,6 +1,8 @@
+import type {ListSample, Segment, Sentence} from 'text-graph'
+
 import {expect, test} from 'bun:test'
-import styles, {type StyleId} from '#src/lib/styles.ts'
-import makePrompt, {normalizeAttribute} from '#src/makePrompt.ts'
+import makePrompt from '#src/makePrompt.ts'
+import {ArtworkStyle, GraphStyle, normalizeAttribute, PromptStyle, styleIds, styles, type StyleId} from '#src/styles/index.ts'
 
 test('normalizes attributes to a word with its article', () => {
   expect(normalizeAttribute('oil')).toEqual({an: true, word: 'oil'})
@@ -16,6 +18,7 @@ test('defaults to an artistic painting and preserves the subject', () => {
   expect(makePrompt({})).toBe(makePrompt())
 })
 
+type ArtworkStyleId = {[Id in StyleId]: (typeof styles)[Id] extends ArtworkStyle ? Id : never}[StyleId]
 const expectedStyles = {
   painting: 'artistic painting',
   oil: 'skillfully made oil painting',
@@ -26,11 +29,97 @@ const expectedStyles = {
   '3d': 'detailed semi-realistic Pixar-style 3D render',
   hyperrealistic: 'extremely detailed hyper-realistic image. Keep the exact same shapes, angles and proportions.',
   svg: 'minimalistic artistic illustration. Use SVG-friendly flat shapes, primarily triangular and quadrilateral polygons.',
-} satisfies Record<StyleId, string>
+} satisfies Record<ArtworkStyleId, string>
 
-for (const style of Object.keys(styles) as Array<StyleId>) {
+for (const style of Object.keys(expectedStyles) as Array<keyof typeof expectedStyles>) {
   test(`supports the ${style} style`, () => {
     expect(makePrompt({style})).toEndWith(`a beautiful high-quality skillfully crafted ${expectedStyles[style]}`)
+  })
+}
+
+for (const style of styleIds) {
+  const preset = styles[style]
+  if (preset instanceof ArtworkStyle) continue
+  test(`${style} uses its standalone prompt without an artistic restyle`, () => {
+    const seed = 'take'
+    const prompt = preset instanceof PromptStyle ? preset.prompt : preset.getGraph().generate(seed)
+    expect(makePrompt({style, seed})).toBe(prompt)
+    expect(makePrompt({style, seed, attributes: ['painterly']})).toBe(prompt)
+  })
+}
+
+test('ps1 samples every option reproducibly', () => {
+  // The wording as slots of options, with '' for left-out words. “old” shares a slot with the article it turns into “an”.
+  const objects = ['', 'it', ...['this', 'the', 'the provided', 'the given'].flatMap(determiner => ['input', 'image'].map(noun => `${determiner} ${noun}`))]
+  const slots = [['Please'], ['restyle', 'change', 'transform', 'convert'], objects, ['to', 'into'], ['', 'cheap'], ['low-poly', 'lowpoly', 'low poly'], ['', 'retro'], ['', '3D'], ['graphics', 'visuals', 'optics'], ['like'], ['a', 'an old'], ['PlayStation 1', 'PS1'], ['game'], ['', 'screenshot', 'world', 'scene']]
+  const choicesByWording = new Map<string, string[]>()
+  const combinations = slots.reduce<string[][]>((partials, slot) => partials.flatMap(partial => slot.map(option => [...partial, option])), [[]])
+  for (const choices of combinations) {
+    choicesByWording.set(choices.filter(Boolean).join(' '), choices)
+  }
+  // Every combination reads differently.
+  expect(choicesByWording.size).toBe(92_160)
+  const chosen = slots.map(() => new Set<string>())
+  const unexpected: string[] = []
+  for (let seed = 1; seed <= 1000; seed++) {
+    const prompt = makePrompt({style: 'ps1', seed})
+    expect(makePrompt({style: 'ps1', seed})).toBe(prompt)
+    const choices = choicesByWording.get(prompt)
+    if (!choices) {
+      unexpected.push(prompt)
+      continue
+    }
+    for (const [index, option] of choices.entries()) chosen[index]!.add(option)
+  }
+  expect(unexpected).toEqual([])
+  expect(chosen.map(options => [...options].sort())).toEqual(slots.map(slot => slot.toSorted()))
+})
+
+const isListSample = (segment: Exclude<Segment, null | string>): segment is ListSample => Array.isArray(segment)
+
+/** The keys of every segment that emits text of its own, in the form text-graph gives fragment IDs. Joiners and affixes don’t count. */
+const findTextKeys = (sentence: Sentence) => {
+  const keys: string[] = []
+  const visit = (segment: Segment, id: number[]) => {
+    if (segment === null || segment === '') return
+    if (typeof segment === 'string') {
+      keys.push(id.join('.'))
+      return
+    }
+    if (isListSample(segment)) {
+      for (const [index, entry] of segment.entries()) visit(entry, [...id, index])
+      return
+    }
+    const children = 'items' in segment ? segment.items : 'sequence' in segment ? segment.sequence : undefined
+    if (children) {
+      for (const [index, child] of children.entries()) visit(child, [...id, index])
+      return
+    }
+    if ('token' in segment || 'text' in segment && segment.text) keys.push(id.join('.'))
+  }
+  for (const [index, segment] of sentence.entries()) visit(segment, [index])
+  return keys
+}
+
+for (const style of styleIds) {
+  const preset = styles[style]
+  if (!(preset instanceof GraphStyle)) continue
+  const graph = preset.getGraph()
+  test(`${style} can choose every option and spaces its words cleanly`, () => {
+    const emitted = new Set<string>()
+    // Double spaces, or whitespace at either end or around a line break
+    let malformedCount = 0
+    const malformed: string[] = []
+    for (let seed = 1; seed <= 2000; seed++) {
+      const result = graph.trace(seed)
+      if (/ {2}|^\s|\s$| \n|\n /.test(result.text)) {
+        malformedCount++
+        if (malformed.length < 3) malformed.push(result.text)
+      }
+      for (const fragment of result.fragments) emitted.add(fragment.id.join('.'))
+    }
+    expect({malformedCount, malformed}).toEqual({malformedCount: 0, malformed: []})
+    expect(findTextKeys(graph.sentence).filter(key => !emitted.has(key))).toEqual([])
   })
 }
 

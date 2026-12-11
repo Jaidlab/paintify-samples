@@ -5,7 +5,7 @@ import {publishMark} from './jxlAssets.ts'
 const root = path.resolve(import.meta.dir, '..')
 
 /** Both static desks use the native image decoder first and the same self-hosted JXL worker otherwise. */
-export async function buildJxlApp(app: 'crop' | 'muse', outdir: string) {
+export async function buildJxlApp(app: 'crop' | 'review', outdir: string) {
   await mkdir(path.join(outdir, 'licenses'), {recursive: true})
   await Bun.build({
     entrypoints: [path.join(root, app, 'app.ts'), path.join(root, 'crop/jxl.worker.ts')],

@@ -1,10 +1,10 @@
 import {expect, test} from 'bun:test'
 
-import type {MuseRow, MuseShot} from '../src/lib/muse/catalog.ts'
-import {cycleShot} from '../src/lib/muse/cycle.ts'
+import type {ReviewRow, ReviewShot} from '../src/lib/review/catalog.ts'
+import {cycleShot} from '../src/lib/review/cycle.ts'
 
-const shot: MuseShot = {hash: 'hash', source: 'source', original: 'original'}
-const row: MuseRow = {id: 'item', title: 'Item', cells: {c: [shot], a: [shot, shot], empty: [], d: [shot, shot]}}
+const shot: ReviewShot = {hash: 'hash', source: 'source', original: 'original'}
+const row: ReviewRow = {id: 'item', title: 'Item', cells: {c: [shot], a: [shot, shot], empty: [], d: [shot, shot]}}
 const styles = ['a', 'missing', 'c', 'empty', 'd']
 
 test('locked cycling wraps within the current style', () => {

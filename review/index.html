@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <title>Results · Paintify Samples</title>
+  <link rel="icon" href="mark.jxl" type="image/jxl">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><img src="mark.jxl" width="22" height="22" alt=""><b>Paintify</b><span class="slash" aria-hidden="true">/</span><span>Results</span></div>
+    <nav class="filters" aria-label="Matrix filters">
+      <button id="models-list" aria-haspopup="dialog" aria-controls="visibility" disabled>Models</button>
+      <button id="items-list" aria-haspopup="dialog" aria-controls="visibility" disabled>Items</button>
+      <button id="styles-list" aria-haspopup="dialog" aria-controls="visibility" disabled>Styles</button>
+      <select id="style" aria-label="Filter by style"><option value="">All styles</option></select>
+      <input type="search" id="search" aria-label="Find a corpus item" placeholder="Find…" autocomplete="off">
+    </nav>
+    <p class="status"><span id="inventory">Loading…</span><span id="shot-count"></span></p>
+  </header>
+  <main id="sheet" aria-label="Generation review matrix" tabindex="0">
+    <table><caption class="sr-only" id="sheet-caption">Generation review matrix</caption><thead id="columns"></thead><tbody id="rows"></tbody></table>
+    <p id="message" role="status">Loading…</p>
+  </main>
+  <dialog id="visibility" aria-labelledby="visibility-title">
+    <header class="dialog-head"><h2 id="visibility-title"></h2><button id="visibility-done">Done</button></header>
+    <div class="list-tools"><input type="search" id="list-search" aria-label="Search the list" autocomplete="off" autofocus><button id="list-show">Show all</button><button id="list-hide">Hide all</button></div>
+    <div id="choices"></div>
+    <footer id="list-count" role="status"></footer>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="subject">
+    <header class="dialog-head"><h2 id="subject"></h2><span id="variant"></span><button id="close" class="icon" aria-label="Close" autofocus>✕</button></header>
+    <button class="stage" id="stage" aria-label="Next shot">
+      <canvas id="art"></canvas><img id="original" alt="Original input for comparison">
+      <span class="flag" id="compare-label"></span><span class="notice" id="notice" role="status"></span>
+    </button>
+    <div class="viewer-tools">
+      <div id="filmstrip" role="group" aria-label="Shot filmstrip"></div>
+      <select id="stack-model" aria-label="Model" title="Switch model for this item and style"></select>
+      <div class="stepper"><button id="prev" aria-label="Previous shot">←</button><select id="shot" aria-label="Shot in this stack"></select><button id="next" aria-label="Next shot">→</button></div>
+      <label class="check" title="Uncheck to cycle through all styles for this corpus item"><input id="lock-style" type="checkbox" checked>Lock style</label>
+      <button id="compare">Original</button>
+      <a id="file" download>JXL ↓</a>
+    </div>
+    <footer id="source"></footer>
+  </dialog>
+</body>
+</html>
