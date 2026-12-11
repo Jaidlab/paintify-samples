@@ -15,10 +15,10 @@ export const gpt: Model = {
     provider: 'OpenAI',
     brand: 'GPT',
     family: 'Image',
-    version: '2.5',
+    version: '2.6',
     variant: 'Sunburst',
   },
-  upstreamId: 'gpt-image-2.5-sunburst',
+  upstreamId: 'gpt-image-2.6-sunburst',
 }
 
 export const imagine: Model = {
@@ -46,10 +46,9 @@ export const gemini: Model = {
     provider: 'Google',
     brand: 'Gemini',
     family: 'Nano Banana',
-    version: '3.1',
-    variant: 'Flash Image',
+    version: 3,
   },
-  upstreamId: 'gemini-3.1-flash-image',
+  upstreamId: 'google/gemini-nano-banana-3',
 }
 
 export const qwen: Model = {
