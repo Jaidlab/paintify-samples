@@ -244,11 +244,11 @@ function renderMeta(root: HTMLElement, label: string, asset: ImageAsset | undefi
     return
   }
   root.append(element('strong', dimensions(asset)))
-  const details = [asset.format.toUpperCase(), bytes(asset.bytes)]
+  const details = ['Source: ' + asset.format.toUpperCase(), bytes(asset.bytes)]
   if (extra) details.push(extra)
   root.append(element('span', details.join(' · '), 'meta-detail'))
   const links = element('div', undefined, 'meta-links')
-  const download = link(root === el.currentMeta ? 'Download original' : 'Download', asset.downloadUrl, false)
+  const download = link('Download full JXL', asset.downloadUrl, false)
   download.download = ''
   links.append(download)
   const source = safeExternal(asset.sourceUrl)
@@ -280,7 +280,7 @@ function renderComparison() {
     const details = el.currentMeta.querySelector('.meta-detail')
     if (details) details.textContent = 'Crop from ' + dimensions(selected.current) + ' original'
   }
-  renderMeta(el.candidateMeta, candidate?.isVector ? 'Suggested · vector master' : 'Suggested · full image', candidate, candidate?.isVector ? 'Scalable SVG' : undefined)
+  renderMeta(el.candidateMeta, candidate?.isVector ? 'Suggested · rendered vector' : 'Suggested · full image', candidate)
   el.match.textContent = candidate?.match || (candidate ? 'Compare the framing and fine details before choosing.' : '')
   if (usingCrop && candidate) el.match.textContent += ' The current side shows your generation crop; the suggested side remains the full source.'
   el.match.hidden = !el.match.textContent

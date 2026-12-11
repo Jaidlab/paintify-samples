@@ -8,6 +8,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 import {candidatePath, publishComparisonCatalog} from '../scripts/compareCatalog.ts'
+import {uploadPngFromJxl} from '../src/lib/corpus/jxlCache.ts'
 
 async function fixture() {
   const root = await mkdtemp(path.join(tmpdir(), 'paintify-compare-'))
@@ -15,7 +16,7 @@ async function fixture() {
   const png = await sharp(raw, {raw: {width: 6, height: 4, channels: 4}}).png().toBuffer()
   const imagePath = path.join(root, 'current.png')
   await Bun.write(imagePath, png)
-  const entry: CorpusEntry = {id: 'sample', title: 'Current title', imagePath, crop: {ratio: 1, size: 50, x: 100, y: 100}}
+  const entry: CorpusEntry = {id: 'sample', title: 'Current title', imagePath, crop: {ratio: 1, radius: 50, x: 75, y: 75}}
   const suggestions: Suggestions = {
     version: 1,
     auditDate: '2026-12-07',
@@ -65,7 +66,7 @@ const interceptFetch = (handler: (...args: Parameters<typeof fetch>) => ReturnTy
 
 const assetFile = (outdir: string, url: string) => path.join(outdir, ...url.replace(/^\.\//, '').split('/').map(decodeURIComponent))
 
-test('publishes live originals, exact alpha crops, oriented candidates and native vectors without lossy display conversion', async () => {
+test('publishes JXL views and downloads with exact alpha crops, oriented photos and rendered vectors', async () => {
   const context = await fixture()
   const {root, entry, png, suggestions, options} = context
   const fetchMock = interceptFetch(() => { throw new Error('Unexpected image request') })
@@ -88,26 +89,27 @@ test('publishes live originals, exact alpha crops, oriented candidates and nativ
     expect(item.changedSinceAudit).toEqual(['Title changed since the audit.'])
     expect(item.current.format).toBe('png')
     expect(item.current.bytes).toBe(png.byteLength)
-    expect(new Uint8Array(await readFile(assetFile(options.outdir, item.current.downloadUrl)))).toEqual(new Uint8Array(png))
-    const display = await readFile(assetFile(options.outdir, item.current.url))
+    expect(item.current.downloadUrl).toBe(item.current.url)
+    const display = await uploadPngFromJxl(await readFile(assetFile(options.outdir, item.current.url)))
     expect(await sharp(display).raw().toBuffer()).toEqual(await sharp(png).raw().toBuffer())
     expect((await sharp(display).metadata()).hasAlpha).toBe(true)
     expect(item.current.crop).toMatchObject({width: 2, height: 2, x: 4, y: 2})
-    const cropped = await readFile(assetFile(options.outdir, item.current.crop!.url))
+    const cropped = await uploadPngFromJxl(await readFile(assetFile(options.outdir, item.current.crop!.url)))
     expect(await sharp(cropped).raw().toBuffer()).toEqual(await sharp(png).extract({left: 4, top: 2, width: 2, height: 2}).raw().toBuffer())
     const [photo, vector] = item.candidates
     expect([photo.width, photo.height, photo.format, photo.bytes]).toEqual([8, 12, 'jpeg', jpeg.byteLength])
-    expect(new Uint8Array(await readFile(assetFile(options.outdir, photo.downloadUrl)))).toEqual(new Uint8Array(jpeg))
-    expect(await sharp(await readFile(assetFile(options.outdir, photo.url))).raw().toBuffer())
+    expect(photo.downloadUrl).toBe(photo.url)
+    expect(await sharp(await uploadPngFromJxl(await readFile(assetFile(options.outdir, photo.url)))).raw().toBuffer())
       .toEqual(await sharp(jpeg).autoOrient().raw().toBuffer())
-    expect([vector.width, vector.height, vector.format, vector.isVector]).toEqual([800, 600, 'svg', true])
+    expect([vector.width, vector.height, vector.format, vector.isVector]).toEqual([4096, 3072, 'svg', true])
     expect(vector.url).toBe(vector.downloadUrl)
-    expect(await readFile(assetFile(options.outdir, vector.url), 'utf8')).toBe(svg)
+    expect(await readFile(path.join(options.candidatesRoot, 'sample/candidate-2.svg'), 'utf8')).toBe(svg)
     expect(newItem.status).toBe('not_audited')
     expect(newItem.candidates).toEqual([])
     for (const asset of [item.current, ...item.candidates, newItem.current]) {
       for (const url of [asset.url, asset.thumbnail, asset.downloadUrl]) {
         expect(url.startsWith('./assets/')).toBe(true)
+        expect(url).toEndWith('.jxl')
         expect((await readFile(assetFile(options.outdir, url))).byteLength).toBeGreaterThan(0)
       }
     }
@@ -117,7 +119,7 @@ test('publishes live originals, exact alpha crops, oriented candidates and nativ
     fetchMock.mockRestore()
     await rm(root, {recursive: true, force: true})
   }
-})
+}, 30_000)
 
 test('recovers a missing direct raster once, validates it and reuses the unchanged candidate cache', async () => {
   const {root, entry, png, suggestions, options} = await fixture()

@@ -3,5 +3,5 @@
 // Losslessly cropped at (29, 197) to 940 × 943, matching the previous grid framing.
 export default {
   title: 'Crungus',
-  crop: {ratio: 1, size: 29},
+  crop: {ratio: 1, radius: 29},
 }

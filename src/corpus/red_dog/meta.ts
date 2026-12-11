@@ -1,4 +1,4 @@
 export default {
   title: 'Red Dog',
-  crop: {ratio: 9 / 16, size: 98, x: 0, y: 67},
+  crop: {ratio: 9 / 16, radius: 98, x: 49, y: 51},
 }

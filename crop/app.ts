@@ -1,10 +1,9 @@
 import type {Sample} from '../src/lib/crop/entries.ts'
 import type {CropPreset} from '../src/lib/crop/geometry.ts'
-import type {RatioUnits} from '../src/lib/crop/presets.ts'
 
 import {aspectRatios, reverseRatio} from '../src/lib/crop/aspects.ts'
 import {entryForFile, sampleLabel, sampleOptionLabel, supportedFilename} from '../src/lib/crop/entries.ts'
-import {defaultPreset, snapPreset} from '../src/lib/crop/geometry.ts'
+import {defaultPreset, maxRadius, snapPreset} from '../src/lib/crop/geometry.ts'
 import {formatLibrary, formatPreset, omitSourceRatio} from '../src/lib/crop/presetCode.ts'
 import {readLibrary} from '../src/lib/crop/readLibrary.ts'
 import {CropStage} from './CropStage.ts'
@@ -20,8 +19,8 @@ const messageOf = (error: unknown) => error instanceof Error ? error.message : S
 
 const book = new LocalPresets(ok => {
   const note = element('storage-note')
-  note.textContent = ok ? 'Saved in this browser. Export your library to keep a copy.' : 'Browser storage is unavailable. Export your library before leaving.'
-  note.classList.toggle('error', !ok)
+  note.hidden = ok
+  note.textContent = ok ? '' : 'Browser storage is unavailable. Export your library before leaving.'
 })
 
 const samples: Array<Sample> = await fetch('./entries.json').then(response => {
@@ -155,17 +154,20 @@ ratio.addEventListener('input', () => {
   }
 })
 ratio.addEventListener('blur', () => render())
-const axisKeys = ['size', 'x', 'y'] as const
+const axisKeys = ['radius', 'x', 'y'] as const
 const axes = axisKeys.map(key => {
-  const label = {
-    size: 'Size',
-    x: 'Horizontal',
-    y: 'Vertical',
+  const {label, title} = {
+    radius: {label: 'Radius', title: 'The crop’s short side as a percentage of the image’s short edge'},
+    x: {label: 'Center X', title: 'The crop’s center as a percentage of the image width'},
+    y: {label: 'Center Y', title: 'The crop’s center as a percentage of the image height'},
   }[key]
+  // The slider covers the useful range; typing allows the generous padding limit.
+  const max = key === 'radius' ? maxRadius : 100
   const row = document.createElement('div')
   row.className = 'axis'
+  row.title = title
   // All identifiers and labels here are constants, not filenames or user input.
-  row.innerHTML = `<label for="${key}">${label} %</label><input type="range" aria-label="${label} percentage" min="0" max="100" step="0.1"><input type="number" id="${key}" min="0" max="100" step="any">`
+  row.innerHTML = `<label for="${key}">${label}</label><input type="range" aria-label="${label} percentage" min="0" max="${key === 'radius' ? 200 : 100}" step="0.1"><input type="number" id="${key}" min="0" max="${max}" step="any">`
   element('axes').append(row)
   const [range, number] = row.querySelectorAll('input')
   range.addEventListener('input', () => edit({
@@ -175,7 +177,7 @@ const axes = axisKeys.map(key => {
   number.addEventListener('input', () => {
     const value = number.valueAsNumber
     // A pasted fraction is a valid edit even when the native step is 1: snap it instead of discarding it.
-    if (Number.isFinite(value) && (snap.checked || (value >= 0 && value <= 100))) {
+    if (Number.isFinite(value) && (snap.checked || (value >= 0 && value <= max))) {
       edit({
         ...preset,
         [key]: value,
@@ -194,7 +196,6 @@ function updateSnapControls() {
     range.step = snap.checked ? '1' : '0.1'
     number.step = snap.checked ? '1' : 'any'
   }
-  element('nudge-unit').textContent = snap.checked ? 'percentage point' : 'pixel'
 }
 snap.addEventListener('change', () => {
   updateSnapControls()
@@ -209,7 +210,7 @@ snap.addEventListener('change', () => {
   }
 })
 function render(typing?: HTMLInputElement) {
-  const box = stage.draw(preset, snap.checked)
+  stage.draw(preset, snap.checked)
   const ratioValue = preset.ratio?.toString() ?? ''
   aspect.value = [...aspect.options].some(option => option.value === ratioValue) ? ratioValue : 'custom'
   for (const {control, value} of shortcuts) {
@@ -220,11 +221,6 @@ function render(typing?: HTMLInputElement) {
     ratio.value = ratioValue
   }
   for (const {key, range, number} of axes) {
-    const locked = box && (key === 'x' && box.width === stage.dimensions!.width || key === 'y' && box.height === stage.dimensions!.height)
-    for (const field of [range, number]) {
-      field.disabled = Boolean(locked)
-      field.title = locked ? 'The crop fills this axis.' : ''
-    }
     range.value = String(preset[key])
     if (typing !== number || (snap.checked && number.valueAsNumber !== preset[key])) {
       number.value = String(preset[key])
@@ -309,7 +305,7 @@ function openFiles(list: FileList) {
     groupOption(references, 'Opened files', new Option(file.name, id))
   }
   const messages: string[] = []
-  if (accepted.length > 1) messages.push(`Opened ${accepted.length} files. Switch between them under Reference image.`)
+  if (accepted.length > 1) messages.push(`Opened ${accepted.length} files.`)
   if (accepted.length < list.length) messages.push('Skipped unsupported files.')
   void openReference(first, messages.join(' '))
 }
@@ -385,9 +381,9 @@ button('reset').addEventListener('click', () => edit(defaultPreset()))
 button('copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(formatPreset(currentOptions()))
-    status(`Copied normal-crop options for ${entry}.`)
+    status(`Copied crop options for ${entry}.`)
   } catch {
-    status('Clipboard unavailable. Select and copy the options shown in the inspector.', true)
+    status('Clipboard unavailable.', true)
   }
 })
 button('export').addEventListener('click', () => {
@@ -402,17 +398,6 @@ button('export').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 })
 const libraryFile = input('library-file')
-function chooseImportRatioUnits(): Promise<RatioUnits> {
-  const dialog = element<HTMLDialogElement>('ratio-units-dialog')
-  dialog.returnValue = 'cancel'
-  return new Promise((resolve, reject) => {
-    dialog.addEventListener('close', () => {
-      if (dialog.returnValue === 'aspect' || dialog.returnValue === 'percent') resolve(dialog.returnValue)
-      else reject(new DOMException('Import canceled.', 'AbortError'))
-    }, {once: true})
-    dialog.showModal()
-  })
-}
 button('import').addEventListener('click', () => libraryFile.click())
 libraryFile.addEventListener('change', async () => {
   const file = libraryFile.files?.[0]
@@ -421,7 +406,7 @@ libraryFile.addEventListener('change', async () => {
     return
   }
   try {
-    const imported = await readLibrary(await file.text(), chooseImportRatioUnits)
+    const imported = await readLibrary(await file.text())
     const keys = imported.keys()
     if (!keys.length) {
       throw new Error('The file contains no named presets.')
@@ -435,7 +420,6 @@ libraryFile.addEventListener('change', async () => {
     chooseEntry(entry || keys.find(key => byKey.has(key)) || '')
     status(`Imported presets for ${keys.length} ${keys.length === 1 ? 'entry' : 'entries'}.`)
   } catch (error) {
-    if (error instanceof DOMException && error.name === 'AbortError') return
     status(`Could not import presets: ${messageOf(error)}`, true)
   }
 })

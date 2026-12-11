@@ -34,9 +34,9 @@
         "title": "Agartha Math",
         "crop": {
           "ratio": 1,
-          "size": 86,
-          "x": 52,
-          "y": 82
+          "radius": 86,
+          "x": 50.3,
+          "y": 66.5
         }
       },
       "sources": [
@@ -62,9 +62,9 @@
         "sourceUrl": "https://i.kym-cdn.com/photos/images/original/003/200/179/41d.jpg",
         "crop": {
           "ratio": 1,
-          "size": 25,
-          "x": 84,
-          "y": 40
+          "radius": 25,
+          "x": 79.23,
+          "y": 42.5
         }
       },
       "sources": [
@@ -112,9 +112,9 @@
         "title": "Ankha",
         "crop": {
           "ratio": 0.5625,
-          "size": 82,
-          "x": 51,
-          "y": 99
+          "radius": 82,
+          "x": 50.16,
+          "y": 58.82
         }
       },
       "sources": [
@@ -142,9 +142,9 @@
         "title": "Anubis-Chan",
         "sourceUrl": "https://boletus.us-west.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Ahxpehe76bbtkuene7ylrbomi&cid=bafkreiardp2kppakteh2d2cgzg6iovpnmii4b3cppfow3n2mi46uvgowia",
         "crop": {
-          "size": 94,
-          "x": 89,
-          "y": 100
+          "radius": 94,
+          "x": 52.3,
+          "y": 53
         }
       },
       "sources": [
@@ -170,9 +170,9 @@
         "sourceUrl": "https://images.ctfassets.net/kftzwdyauwt9/5GOIjwbUjLZHoGhX6q5oQg/d2984681d2a9466b71b7ca7632a8481c/Anastronautridingahorseinaphotorealisticstyle0.jpg",
         "crop": {
           "ratio": 1,
-          "size": 91,
-          "x": 0,
-          "y": 100
+          "radius": 91,
+          "x": 45.5,
+          "y": 54.5
         }
       },
       "sources": [
@@ -205,9 +205,9 @@
         "title": "Ballerina Cappuccina",
         "sourceUrl": "https://i.redd.it/tyjjyhlknbeh1.jpg",
         "crop": {
-          "size": 92,
-          "x": 52,
-          "y": 49
+          "radius": 92,
+          "x": 50.2,
+          "y": 49.9
         }
       },
       "sources": [
@@ -241,8 +241,8 @@
         "sourceUrl": "https://i.kym-cdn.com/photos/images/original/002/076/947/c56.png",
         "crop": {
           "ratio": 0.5625,
-          "size": 100,
-          "x": 48,
+          "radius": 56.25,
+          "x": 49.1,
           "y": 50
         }
       },
@@ -277,9 +277,9 @@
         "sourceUrl": "https://yumcut.com/brainrot-data/bobrito-bandito/original/prepared.webp",
         "crop": {
           "ratio": 0.5625,
-          "size": 78,
-          "x": 45,
-          "y": 44
+          "radius": 78,
+          "x": 48.9,
+          "y": 48.66
         }
       },
       "sources": [
@@ -336,9 +336,9 @@
         "sourceUrl": "https://www.playbrainrot.org/images/characters/bombardiro-crocodilo.webp",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 100,
+          "radius": 75.6,
           "x": 50,
-          "y": 34
+          "y": 46.1
         }
       },
       "sources": [
@@ -391,7 +391,7 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bombini_Gusini.webp",
         "crop": {
           "ratio": 1.7777777777777777,
-          "size": 100,
+          "radius": 100,
           "x": 50,
           "y": 50
         }
@@ -411,8 +411,8 @@
         "sourceUrl": "https://www.playbrainrot.org/images/characters/boneca-ambalabu.webp",
         "crop": {
           "ratio": 0.75,
-          "size": 89.7,
-          "x": 56,
+          "radius": 67.28,
+          "x": 52,
           "y": 50
         }
       },
@@ -442,9 +442,9 @@
         "title": "Brainrot Relapse",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 81,
-          "x": 48,
-          "y": 2
+          "radius": 65.5,
+          "x": 49.7,
+          "y": 33.3
         }
       },
       "sources": [
@@ -517,9 +517,9 @@
         "hasLocalImage": true,
         "crop": {
           "ratio": 1,
-          "size": 96,
-          "x": 100,
-          "y": 100
+          "radius": 96,
+          "x": 52,
+          "y": 52
         }
       }
     },
@@ -537,7 +537,7 @@
         "sourceUrl": "https://www.playbrainrot.org/images/characters/cappuccino-assassino.webp",
         "crop": {
           "ratio": 1,
-          "size": 100,
+          "radius": 100,
           "x": 50,
           "y": 50
         }
@@ -567,9 +567,9 @@
         "title": "Car Screamer",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 84,
-          "x": 0,
-          "y": 25
+          "radius": 84,
+          "x": 42,
+          "y": 46
         }
       },
       "sources": [
@@ -599,8 +599,8 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/ChimpanziniBananini.webp",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
-          "x": 60,
+          "radius": 75,
+          "x": 52.4,
           "y": 50
         }
       },
@@ -629,7 +629,7 @@
         "title": "Claude",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 100,
+          "radius": 100,
           "x": 50,
           "y": 50
         }
@@ -679,9 +679,9 @@
         "title": "Clickbait Tree",
         "crop": {
           "ratio": 1,
-          "size": 88,
-          "x": 44,
-          "y": 0
+          "radius": 88,
+          "x": 49.3,
+          "y": 44
         }
       },
       "sources": [
@@ -711,9 +711,9 @@
         "sourceUrl": "https://yumcut.com/brainrot-data/cocofanto-elefanto/original/prepared.webp",
         "crop": {
           "ratio": 1,
-          "size": 73,
-          "x": 51,
-          "y": 55
+          "radius": 73,
+          "x": 50.3,
+          "y": 52.96
         }
       },
       "sources": [
@@ -771,7 +771,7 @@
         "sourceUrl": "https://i.guim.co.uk/img/media/ceb453005b220d52e8d90dd0c55f747b56380e2f/29_197_940_943/master/940.jpg?crop=none&dpr=1&s=none&width=940",
         "crop": {
           "ratio": 1,
-          "size": 29,
+          "radius": 29,
           "x": 50,
           "y": 50
         }
@@ -839,9 +839,9 @@
         "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/112/708/f8e.jpg",
         "crop": {
           "ratio": 0.5625,
-          "size": 76,
-          "x": 87,
-          "y": 100
+          "radius": 42.73,
+          "x": 74.7,
+          "y": 62
         }
       },
       "sources": [
@@ -870,9 +870,9 @@
         "title": "Doomer Debate",
         "crop": {
           "ratio": 1,
-          "size": 76,
-          "x": 7,
-          "y": 11
+          "radius": 76,
+          "x": 25.4,
+          "y": 40.6
         }
       },
       "sources": [],
@@ -892,9 +892,9 @@
         "title": "Dream Man",
         "sourceUrl": "https://i.kym-cdn.com/photos/images/original/000/353/104/ceb.jpg",
         "crop": {
-          "size": 94,
+          "radius": 94,
           "x": 50,
-          "y": 34
+          "y": 49.1
         }
       },
       "sources": [
@@ -923,9 +923,9 @@
         "sourceUrl": "https://pbs.twimg.com/media/CF2ENulUUAAFAvD.jpg?name=orig",
         "crop": {
           "ratio": 1,
-          "size": 80,
-          "x": 48,
-          "y": 18
+          "radius": 80,
+          "x": 49.6,
+          "y": 43.7
         }
       },
       "sources": [
@@ -959,9 +959,9 @@
         "sourceUrl": "https://html5.is.ed.ac.uk/wp-content/uploads/h5p/content/6/images/imageAfter-58e2514f8e9db.jpg",
         "crop": {
           "ratio": 0.75,
-          "size": 58,
-          "x": 48,
-          "y": 39
+          "radius": 58,
+          "x": 49.1,
+          "y": 44.66
         }
       },
       "sources": [
@@ -994,9 +994,9 @@
         "hasLocalImage": false,
         "sourceUrl": "https://yumcut.com/brainrot-data/espressona-signora/original/prepared.webp",
         "crop": {
-          "size": 73,
-          "x": 49,
-          "y": 64
+          "radius": 73,
+          "x": 49.7,
+          "y": 53.8
         }
       },
       "sources": [
@@ -1052,9 +1052,9 @@
         "title": "FitGirl",
         "crop": {
           "ratio": 1,
-          "size": 96,
-          "x": 53,
-          "y": 69
+          "radius": 96,
+          "x": 51.4,
+          "y": 50.8
         }
       },
       "sources": [
@@ -1084,9 +1084,9 @@
         "sourceUrl": "https://i.redd.it/w5izyne8cx0g1.jpeg",
         "crop": {
           "ratio": 1,
-          "size": 71,
-          "x": 94,
-          "y": 100
+          "radius": 71,
+          "x": 72.3,
+          "y": 64.5
         }
       },
       "sources": [
@@ -1115,8 +1115,8 @@
         "sourceUrl": "https://www.playbrainrot.org/images/characters/frigo-camelo.webp",
         "crop": {
           "ratio": 0.75,
-          "size": 98.2,
-          "x": 51,
+          "radius": 73.67,
+          "x": 50.2,
           "y": 50
         }
       },
@@ -1145,9 +1145,9 @@
         "hasLocalImage": true,
         "title": "Fukouna Shoujo",
         "crop": {
-          "size": 78,
-          "x": 47,
-          "y": 53
+          "radius": 78,
+          "x": 49.3,
+          "y": 50.7
         }
       },
       "sources": [
@@ -1209,7 +1209,7 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Giraffa_Celeste.jpg",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
+          "radius": 100,
           "x": 50,
           "y": 50
         }
@@ -1230,9 +1230,9 @@
         "sourceUrl": "https://yumcut.com/brainrot-data/glorbo-fruttodrillo/original/prepared.webp",
         "crop": {
           "ratio": 1,
-          "size": 76,
-          "x": 49,
-          "y": 56
+          "radius": 76,
+          "x": 49.8,
+          "y": 53.46
         }
       },
       "sources": [
@@ -1289,9 +1289,9 @@
         "title": "GPT Image Loop",
         "crop": {
           "ratio": 1,
-          "size": 90,
-          "x": 38,
-          "y": 0
+          "radius": 90,
+          "x": 48.5,
+          "y": 45
         }
       },
       "sources": [
@@ -1319,9 +1319,9 @@
         "title": "Harry Dresden",
         "crop": {
           "ratio": 0.6844106463878327,
-          "size": 84,
-          "x": 63,
-          "y": 80
+          "radius": 57.49,
+          "x": 57.4,
+          "y": 54.8
         }
       },
       "sources": [
@@ -1350,9 +1350,9 @@
         "title": "Homeless Ant",
         "crop": {
           "ratio": 1,
-          "size": 96,
-          "x": 0,
-          "y": 69
+          "radius": 96,
+          "x": 46.3,
+          "y": 50.7
         }
       },
       "sources": [
@@ -1386,9 +1386,9 @@
         "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/251/503/b8b.jpg",
         "crop": {
           "ratio": 1,
-          "size": 100,
+          "radius": 100,
           "x": 50,
-          "y": 0
+          "y": 47.3
         }
       },
       "sources": [
@@ -1417,8 +1417,8 @@
         "sourceUrl": "https://mysterytribune.com/wp-content/uploads/2026/12/better-call-saul-mike-ehrmantraut-jonathan-banks.jpg",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 100,
-          "x": 83,
+          "radius": 100,
+          "x": 58.3,
           "y": 50
         }
       },
@@ -1453,9 +1453,9 @@
         "sourceUrl": "https://i.pinimg.com/originals/77/37/9b/77379beacecf182608506d4ac96fbf97.jpg",
         "crop": {
           "ratio": 0.75,
-          "size": 90,
-          "x": 100,
-          "y": 63
+          "radius": 90,
+          "x": 55,
+          "y": 54.2
         }
       },
       "sources": [
@@ -1520,7 +1520,7 @@
         "sourceUrl": "https://spritesai.b-cdn.net/static/ai-characters/heroes/2026-10-04/la-vaca-saturno-saturnita-v1.jpg",
         "crop": {
           "ratio": 1,
-          "size": 100,
+          "radius": 100,
           "x": 50,
           "y": 50
         }
@@ -1541,9 +1541,9 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Liril%C3%AC_Laril%C3%A0.webp",
         "crop": {
           "ratio": 0.75,
-          "size": 87,
-          "x": 18,
-          "y": 11
+          "radius": 65.2,
+          "x": 38.9,
+          "y": 44.9
         }
       },
       "sources": [
@@ -1577,9 +1577,9 @@
         "sourceUrl": "https://pbs.twimg.com/media/Fb91GM2XwAYMo54.jpg?name=orig",
         "crop": {
           "ratio": 0.75,
-          "size": 90,
-          "x": 100,
-          "y": 0
+          "radius": 67.5,
+          "x": 66.3,
+          "y": 45
         }
       },
       "sources": [
@@ -1658,7 +1658,7 @@
         "title": "Nikita Boar",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
+          "radius": 82.26,
           "x": 50,
           "y": 50
         }
@@ -1685,9 +1685,9 @@
         "title": "No Longer",
         "crop": {
           "ratio": 1.7777777777777777,
-          "size": 100,
+          "radius": 90.7,
           "x": 50,
-          "y": 0
+          "y": 45.3
         }
       },
       "sources": [
@@ -1717,8 +1717,8 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Pope_Francis_in_puffy_winter_jacket.jpg",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
-          "x": 13,
+          "radius": 91.87,
+          "x": 46.9,
           "y": 50
         }
       },
@@ -1769,9 +1769,9 @@
         "title": "Red Dog",
         "crop": {
           "ratio": 0.5625,
-          "size": 95,
-          "x": 0,
-          "y": 65
+          "radius": 95,
+          "x": 47.5,
+          "y": 51
         }
       },
       "sources": [
@@ -1799,9 +1799,9 @@
         "title": "RTX Morshu",
         "crop": {
           "ratio": 1,
-          "size": 90,
-          "x": 48,
-          "y": 70
+          "radius": 90,
+          "x": 49,
+          "y": 52
         }
       },
       "sources": [
@@ -1831,8 +1831,8 @@
         "sourceUrl": "https://i.kym-cdn.com/entries/icons/original/000/048/516/Screenshot_2024-02-20_at_10.43.43_AM.jpg",
         "crop": {
           "ratio": 1,
-          "size": 100,
-          "x": 43,
+          "radius": 100,
+          "x": 46.9,
           "y": 50
         }
       },
@@ -1874,8 +1874,8 @@
         "title": "Saki Yoshida",
         "crop": {
           "ratio": 0.5625,
-          "size": 100,
-          "x": 58,
+          "radius": 75,
+          "x": 52,
           "y": 50
         }
       },
@@ -1917,9 +1917,9 @@
         "title": "Simon’s Pelican",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 93,
-          "x": 56,
-          "y": 20
+          "radius": 93,
+          "x": 50.43,
+          "y": 47.9
         }
       },
       "sources": [
@@ -1964,8 +1964,8 @@
         "title": "Smooth Operator",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 100,
-          "x": 61,
+          "radius": 100,
+          "x": 52.76,
           "y": 50
         }
       },
@@ -2023,9 +2023,9 @@
         "sourceUrl": "https://yumcut.com/brainrot-data/spijuniro-golubiro/original/prepared.webp",
         "crop": {
           "ratio": 0.75,
-          "size": 71,
-          "x": 59,
-          "y": 56
+          "radius": 71,
+          "x": 52.6,
+          "y": 52.8
         }
       }
     },
@@ -2044,7 +2044,7 @@
         "sourceUrl": "https://i.redd.it/t37hzfc4henb1.jpg",
         "crop": {
           "ratio": 1,
-          "size": 100,
+          "radius": 100,
           "x": 50,
           "y": 50
         }
@@ -2099,8 +2099,8 @@
         "title": "Temu Wenfeng",
         "crop": {
           "ratio": 1,
-          "size": 100,
-          "x": 52,
+          "radius": 100,
+          "x": 50.9,
           "y": 50
         }
       },
@@ -2151,8 +2151,8 @@
         "title": "Toothpaste Dracula",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
-          "x": 28,
+          "radius": 94,
+          "x": 48.7,
           "y": 50
         }
       },
@@ -2179,9 +2179,9 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Tralalero_Tralala.webp",
         "crop": {
           "ratio": 1.3333333333333333,
-          "size": 100,
+          "radius": 75,
           "x": 50,
-          "y": 75
+          "y": 56.2
         }
       },
       "sources": [
@@ -2211,9 +2211,9 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Trippi_Troppi2.webp",
         "crop": {
           "ratio": 1,
-          "size": 90,
-          "x": 20,
-          "y": 38
+          "radius": 90,
+          "x": 46.8,
+          "y": 48.7
         }
       },
       "sources": [
@@ -2243,9 +2243,9 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Full_image_of_Tung_Tung_Tung_Sahur.png",
         "crop": {
           "ratio": 0.5625,
-          "size": 98,
-          "x": 48,
-          "y": 88
+          "radius": 55.58,
+          "x": 49.15,
+          "y": 50.8
         }
       },
       "sources": [
@@ -2275,9 +2275,9 @@
         "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/561/343/e75.jpg",
         "crop": {
           "ratio": 1,
-          "size": 54,
-          "x": 81,
-          "y": 100
+          "radius": 54,
+          "x": 71.6,
+          "y": 73
         }
       },
       "sources": [
@@ -2309,8 +2309,8 @@
         "title": "Two Steps Ahead",
         "crop": {
           "ratio": 1.7777777777777777,
-          "size": 100,
-          "x": 54,
+          "radius": 100,
+          "x": 50.9,
           "y": 50
         }
       },
@@ -2341,9 +2341,9 @@
         "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Udin_din_din_din_dun.jpg",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
-          "x": 58,
-          "y": 0
+          "radius": 75.2,
+          "x": 52,
+          "y": 50
         }
       },
       "sources": [
@@ -2372,8 +2372,8 @@
         "title": "Vance",
         "crop": {
           "ratio": 1,
-          "size": 74,
-          "x": 48,
+          "radius": 74,
+          "x": 49.4,
           "y": 50
         }
       },
@@ -2404,7 +2404,7 @@
         "sourceUrl": "https://i.pinimg.com/originals/77/ee/54/77ee54d4883f47ef69b3b74c83060f79.png",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
+          "radius": 99.3,
           "x": 50,
           "y": 50
         }
@@ -2431,9 +2431,9 @@
         "hasLocalImage": true,
         "crop": {
           "ratio": 1,
-          "size": 88,
-          "x": 75,
-          "y": 0
+          "radius": 88,
+          "x": 53,
+          "y": 44
         }
       },
       "sources": [
@@ -2510,9 +2510,9 @@
         "hasLocalImage": true,
         "title": "Y",
         "crop": {
-          "size": 89,
-          "x": 100,
-          "y": 68
+          "radius": 89,
+          "x": 55.4,
+          "y": 52
         }
       },
       "sources": [],
@@ -2533,9 +2533,9 @@
         "sourceUrl": "https://i.kym-cdn.com/photos/images/original/001/650/747/aaf.png",
         "crop": {
           "ratio": 1,
-          "size": 79,
-          "x": 57,
-          "y": 8
+          "radius": 79,
+          "x": 51.4,
+          "y": 39.9
         }
       },
       "sources": [
@@ -2573,7 +2573,7 @@
         "sourceUrl": "https://i.redd.it/b3idlcxymr7h1.jpeg",
         "crop": {
           "ratio": 0.75,
-          "size": 100,
+          "radius": 100,
           "x": 50,
           "y": 50
         }

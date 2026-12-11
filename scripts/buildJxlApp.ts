@@ -1,5 +1,6 @@
 import {copyFile, mkdir} from 'node:fs/promises'
 import path from 'node:path'
+import {publishMark} from './jxlAssets.ts'
 
 const root = path.resolve(import.meta.dir, '..')
 
@@ -15,7 +16,8 @@ export async function buildJxlApp(app: 'crop' | 'muse', outdir: string) {
     minify: true,
     outdir,
   })
-  for (const file of ['index.html', 'style.css', 'mark.svg']) {
+  await publishMark(path.join(root, app), outdir)
+  for (const file of ['index.html', 'style.css']) {
     await copyFile(path.join(root, app, file), path.join(outdir, file))
   }
   const jxl = path.dirname(Bun.resolveSync('@jsquash/jxl/package.json', root))

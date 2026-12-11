@@ -11,6 +11,7 @@ import {publishComparisonCatalog} from '../scripts/compareCatalog.ts'
 import {publishCorpusCatalog, readCorpusCatalog} from '../scripts/cropCatalog.ts'
 import {readCorpusEntries} from '../src/lib/corpus/entries.ts'
 import {prepareCorpusInput} from '../src/lib/corpus/prepare.ts'
+import {uploadPngFromJxl} from '../src/lib/corpus/jxlCache.ts'
 import {prepareCorpusUploadInput} from '../src/lib/corpus/prepareUpload.ts'
 import {decodeCorpusSource, readCorpusSource} from '../src/lib/corpus/source.ts'
 import {validateCorpusSvg} from '../src/lib/corpus/svg.ts'
@@ -42,13 +43,13 @@ test('discovers SVG masters after local JXL and before a source URL without fetc
       ['both', 'image.jxl'], ['remote', undefined], ['vector', 'image.svg'],
     ])
     expect(await readCorpusSource(entries.find(entry => entry.id === 'vector')!, path.join(root, 'cache'))).toEqual(vector)
-    expect((await readCorpusCatalog(root)).map(sample => sample.filename)).toEqual(['both.jxl', 'remote.png', 'vector.png'])
+    expect((await readCorpusCatalog(root)).map(sample => sample.filename)).toEqual(['both.jxl', 'remote.jxl', 'vector.jxl'])
   } finally {
     await rm(root, {recursive: true, force: true})
   }
 })
 
-test('renders SVG at 4096 pixels, preserves alpha and crop coordinates, publishes PNG previews and exact vector downloads', async () => {
+test('renders SVG at 4096 pixels, preserves alpha and crop coordinates and publishes lossless JXL without modifying the vector master', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'paintify-svg-pipeline-'))
   try {
     const corpus = path.join(root, 'corpus')
@@ -57,7 +58,7 @@ test('renders SVG at 4096 pixels, preserves alpha and crop coordinates, publishe
     const compareTarget = path.join(root, 'compare-public')
     const folder = path.join(corpus, 'pelican')
     await Bun.write(path.join(folder, 'image.svg'), vector)
-    await Bun.write(path.join(folder, 'meta.ts'), 'export default {title: "Vector pelican", crop: {ratio: 1, size: 50, x: 100, y: 100}}')
+    await Bun.write(path.join(folder, 'meta.ts'), 'export default {title: "Vector pelican", crop: {ratio: 1, radius: 50, x: 81.25, y: 75}}')
     const [entry] = await readCorpusEntries(corpus)
     const full = await prepareCorpusInput({...entry, crop: undefined}, cache)
     expect([full.width, full.height, full.mediaType]).toEqual([4096, 3072, 'image/png'])
@@ -80,9 +81,9 @@ test('renders SVG at 4096 pixels, preserves alpha and crop coordinates, publishe
     expect([...await sharp(upload.bytes).extract({left: 0, top: 0, width: 1, height: 1}).raw().toBuffer()]).toEqual([255, 255, 255])
 
     const [sample] = await publishCorpusCatalog(corpus, cropTarget, cache)
-    expect(sample.filename).toBe('pelican.png')
+    expect(sample.filename).toBe('pelican.jxl')
     expect(sample.cropValid).toBe(true)
-    expect(await readFile(path.join(cropTarget, sample.filename))).toEqual(Buffer.from(full.bytes))
+    expect(await uploadPngFromJxl(await readFile(path.join(cropTarget, sample.filename)))).toEqual(Buffer.from(full.bytes))
     expect(await readdir(folder)).toEqual(['image.svg', 'meta.ts'])
 
     const catalog = await publishComparisonCatalog([entry], {version: 1, auditDate: '2026-12-07', entries: []}, {
@@ -90,11 +91,10 @@ test('renders SVG at 4096 pixels, preserves alpha and crop coordinates, publishe
     })
     const {current} = catalog.entries[0]
     expect([current.format, current.width, current.height]).toEqual(['svg', 4096, 3072])
-    expect(current.url).toEndWith('.png')
-    expect(current.downloadUrl).toEndWith('.svg')
+    expect(current.url).toEndWith('.jxl')
+    expect(current.downloadUrl).toBe(current.url)
     expect(current.crop).toMatchObject({width: 1536, height: 1536, x: 2560, y: 1536})
-    expect(await readFile(assetFile(compareTarget, current.downloadUrl))).toEqual(vector)
-    expect(await readFile(assetFile(compareTarget, current.url))).toEqual(Buffer.from(full.bytes))
+    expect(await uploadPngFromJxl(await readFile(assetFile(compareTarget, current.url)))).toEqual(Buffer.from(full.bytes))
     expect(await readFile(path.join(folder, 'image.svg'))).toEqual(vector)
   } finally {
     await rm(root, {recursive: true, force: true})

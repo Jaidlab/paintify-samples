@@ -7,9 +7,12 @@ import sharp from 'sharp'
 
 import {readCorpusEntries} from '#src/lib/corpus/entries.ts'
 import {prepareCorpusInput} from '#src/lib/corpus/prepare.ts'
+import {uploadPngFromJxl} from '#src/lib/corpus/jxlCache.ts'
 import {readCorpusSource} from '#src/lib/corpus/source.ts'
 import {sampleOptionLabel} from '#src/lib/crop/entries.ts'
+import {rectangle} from '#src/lib/crop/geometry.ts'
 import {readCorpusCatalog, publishCorpusCatalog} from '../scripts/cropCatalog.ts'
+import {padEdges} from './padEdges.ts'
 
 test('source-only entries are discovered without downloading; crop desk and generator share cached source bytes', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'paintify-source-'))
@@ -39,7 +42,7 @@ test('source-only entries are discovered without downloading; crop desk and gene
     const source = 'http://127.0.0.1:' + server.port + '/original.jpg'
     await mkdir(folder, {recursive: true})
     await writeFile(path.join(folder, 'meta.ts'), 'export default ' + JSON.stringify({
-      title: 'Remote entry', source, crop: {ratio: 1, size: 50, x: 100, y: 100},
+      title: 'Remote entry', source, crop: {ratio: 1, radius: 50, x: 100, y: 100},
     }))
     await mkdir(path.join(corpus, 'missing'), {recursive: true})
     await writeFile(path.join(corpus, 'missing', 'meta.ts'), 'export default {title: "No image or source"}')
@@ -51,16 +54,19 @@ test('source-only entries are discovered without downloading; crop desk and gene
     expect(entry.source).toBe(source)
     const samples = await readCorpusCatalog(corpus)
     expect(samples).toEqual([{
-      key: 'corpus/remote', filename: 'remote.png', title: 'Remote entry',
-      crop: {ratio: 1, size: 50, x: 100, y: 100},
-      url: './samples/corpus/remote.png',
+      key: 'corpus/remote', filename: 'remote.jxl', title: 'Remote entry',
+      crop: {ratio: 1, radius: 50, x: 100, y: 100},
+      url: './samples/corpus/remote.jxl',
     }])
     expect(requests).toEqual([])
 
     const first = await prepareCorpusInput(entry, cache)
     expect([first.width, first.height]).toEqual([4, 4])
     const oriented = await sharp(jpeg).autoOrient().png().toBuffer()
-    const expected = await sharp(oriented).extract({left: 4, top: 8, width: 4, height: 4}).raw().toBuffer()
+    // Centered on the oriented 8 × 12 image’s corner, so edge pixels fill the right and bottom halves.
+    const box = rectangle({width: 8, height: 12}, entry.crop!)
+    expect(box).toEqual({width: 4, height: 4, x: 6, y: 10})
+    const expected = padEdges(await sharp(oriented).raw().toBuffer(), {width: 8, height: 12, channels: 3}, box)
     expect(await sharp(first.bytes).raw().toBuffer()).toEqual(expected)
     const sourceCache = path.join(cache, 'remote', 'source', createHash('sha256').update(source).digest('hex') + '.bin')
     expect((await readFile(sourceCache)).equals(jpeg)).toBe(true)
@@ -69,7 +75,7 @@ test('source-only entries are discovered without downloading; crop desk and gene
     const publishedSamples = samples.map(sample => ({...sample, cropValid: true}))
     expect(await publishCorpusCatalog(corpus, target, cache)).toEqual(publishedSamples)
     expect(publishedSamples.map(sampleOptionLabel)).toEqual(['✓ Remote entry'])
-    const published = await readFile(path.join(target, 'remote.png'))
+    const published = await uploadPngFromJxl(await readFile(path.join(target, 'remote.jxl')))
     const metadata = await sharp(published).metadata()
     expect([metadata.width, metadata.height]).toEqual([8, 12])
     expect(await sharp(published).raw().toBuffer()).toEqual(await sharp(oriented).raw().toBuffer())
@@ -120,9 +126,11 @@ test('valid explicit crops or exact preferred source ratios are marked complete'
     {id: 'portrait_9_16', width: 9, height: 16, valid: true},
     {id: 'almost_square', width: 674, height: 670, valid: false},
     {id: 'unsupported', width: 3, height: 2, valid: false},
-    {id: 'valid', width: 7, height: 6, crop: {ratio: 1, size: 50}, valid: true},
-    {id: 'zero', width: 8, height: 6, crop: {size: 0}, valid: false},
-    {id: 'subpixel', width: 8, height: 6, crop: {ratio: 1, size: 1}, valid: false},
+    {id: 'valid', width: 7, height: 6, crop: {ratio: 1, radius: 50}, valid: true},
+    {id: 'padded', width: 7, height: 6, crop: {ratio: 1, radius: 150, x: 0}, valid: true},
+    {id: 'zero', width: 8, height: 6, crop: {radius: 0}, valid: false},
+    {id: 'subpixel', width: 8, height: 6, crop: {ratio: 1, radius: 1}, valid: false},
+    {id: 'oversized', width: 8, height: 6, crop: {ratio: 1 / 1000}, valid: false},
   ]
   const images = new Map<string, Uint8Array>()
   for (const {id, width, height} of fixtures) {

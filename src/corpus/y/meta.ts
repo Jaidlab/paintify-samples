@@ -1,4 +1,4 @@
 export default {
   title: 'Y',
-  crop: {size: 89, x: 100, y: 68},
+  crop: {radius: 89, x: 55, y: 52},
 }

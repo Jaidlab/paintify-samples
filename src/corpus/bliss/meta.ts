@@ -2,5 +2,5 @@
 export default {
   title: 'Bliss',
   source: 'https://archive.org/download/bliss-600dpi/bliss-600dpi.png',
-  crop: {ratio: 4 / 3, y: 40},
+  crop: {ratio: 4 / 3, radius: 93, y: 49},
 }

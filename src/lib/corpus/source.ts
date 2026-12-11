@@ -9,7 +9,7 @@ import {corpusSvgEdge, validateCorpusSvg} from './svg.ts'
 
 const jxlSignature = Buffer.from([0, 0, 0, 12, 0x4A, 0x58, 0x4C, 0x20, 13, 10, 0x87, 10])
 const rasterFormats = new Set(['jpeg', 'png', 'webp', 'gif', 'tiff', 'heif', 'avif', 'jxl', 'jp2', 'j2k'])
-const isJxl = (bytes: Buffer) => bytes[0] === 0xff && bytes[1] === 0x0a || bytes.subarray(0, 12).equals(jxlSignature)
+export const isJxl = (bytes: Uint8Array) => bytes[0] === 0xff && bytes[1] === 0x0a || jxlSignature.every((byte, i) => bytes[i] === byte)
 
 const hasXmlPrefix = (bytes: Buffer) => {
   let offset = bytes.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])) ? 3 : 0

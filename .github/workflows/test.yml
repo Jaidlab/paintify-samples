@@ -7,6 +7,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+    - name: install JPEG XL tools
+      # The distro package can predate the expert encoding options used by the generator.
+      working-directory: ${{ runner.temp }}
+      run: |
+        sudo apt-get update && sudo apt-get install -y lzip
+        curl -fsSLo libjxl.tar.lz https://github.com/libjxl/libjxl/releases/download/v0.13.0/jxl-linux-x86_64-static.tar.lz
+        echo '637599dae477dbb4e6d6ee71b0554e8a65c20dc25fd2892cf2bebb935d54d527  libjxl.tar.lz' | sha256sum --check
+        tar --lzip -xf libjxl.tar.lz tools/cjxl tools/djxl
+        echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
     - name: checkout
       uses: actions/checkout@v6.0.2
     - name: setupBun

@@ -2,5 +2,5 @@
 export default {
   title: 'Smurf Cat',
   source: 'https://i.kym-cdn.com/photos/images/original/002/652/460/d70.jpg',
-  crop: {size: 71, x: 77, y: 0},
+  crop: {radius: 71, x: 58, y: 36},
 }

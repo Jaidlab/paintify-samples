@@ -2,5 +2,5 @@
 export default {
   title: 'Harambe',
   source: 'https://i.kym-cdn.com/photos/images/original/001/128/913/d31.jpg',
-  crop: {ratio: 1, size: 81, y: 66},
+  crop: {ratio: 1, radius: 81, y: 53},
 }

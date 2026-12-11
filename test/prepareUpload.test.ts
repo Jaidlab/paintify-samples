@@ -7,6 +7,7 @@ import sharp from 'sharp'
 import {prepareCorpusInput} from '#src/lib/corpus/prepare.ts'
 import {prepareCorpusUploadInput, prepareUploadInput} from '#src/lib/corpus/prepareUpload.ts'
 import {parsePreset} from '#src/lib/crop/presets.ts'
+import {uploadPngFromJxl} from '#src/lib/corpus/jxlCache.ts'
 
 test('composites transparent and partially transparent pixels onto pure white and caches without alpha', async () => {
   const root = await mkdtemp(path.join(tmpdir(), 'paintify-upload-'))
@@ -65,7 +66,7 @@ test('upload preparation uses the saved crop, preserves the transparent crop cac
     const raw = Buffer.from([255, 0, 0, 0, 0, 0, 255, 255, 255, 0, 0, 0, 0, 0, 255, 255])
     const png = await sharp(raw, {raw: {width: 2, height: 2, channels: 4}}).png().toBuffer()
     await writeFile(source, png)
-    const entry = {id: 'sample', imagePath: source, crop: parsePreset({ratio: 1 / 2, x: 0})}
+    const entry = {id: 'sample', imagePath: source, crop: parsePreset({ratio: 1 / 2, radius: 50, x: 0})}
     const crop = await prepareCorpusInput(entry, cache)
     const upload = await prepareCorpusUploadInput(entry, cache)
     expect([upload.width, upload.height]).toEqual([1, 2])
@@ -76,11 +77,13 @@ test('upload preparation uses the saved crop, preserves the transparent crop cac
     const again = await prepareCorpusUploadInput(entry, cache)
     expect(again.cacheHit).toBe(true)
     expect(again.cachePath).toBe(upload.cachePath)
-    const changed = await prepareCorpusUploadInput({...entry, crop: {...entry.crop, x: 100}}, cache)
+    const changed = await prepareCorpusUploadInput({...entry, crop: {...entry.crop, x: 75}}, cache)
     expect(changed.cachePath).not.toBe(upload.cachePath)
     expect([...await sharp(changed.bytes).raw().toBuffer()]).toEqual([0, 0, 255, 0, 0, 255])
     expect((await readFile(source)).equals(png)).toBe(true)
-    expect((await readFile(crop.cachePath)).equals(Buffer.from(crop.bytes))).toBe(true)
+    expect(crop.cachePath).toEndWith('.jxl')
+    expect(upload.cachePath).toEndWith('.jxl')
+    expect(await uploadPngFromJxl(await readFile(crop.cachePath))).toEqual(Buffer.from(crop.bytes))
   } finally {
     await rm(root, {recursive: true, force: true})
   }

@@ -1,4 +1,4 @@
 export default {
   title: 'Woman',
-  crop: {size: 92, x: 54, y: 0},
+  crop: {radius: 92, y: 46},
 }

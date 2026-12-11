@@ -2,7 +2,7 @@ import {expect, test} from 'bun:test'
 
 import {aspectRatios, formatRatio} from '#src/lib/crop/aspects.ts'
 import {defaultPreset} from '#src/lib/crop/geometry.ts'
-import {formatLibrary, formatPreset, omitSourceRatio} from '#src/lib/crop/presetCode.ts'
+import {formatLibrary, formatPreset, libraryHeader, omitSourceRatio} from '#src/lib/crop/presetCode.ts'
 import {PresetBook} from '#src/lib/crop/presets.ts'
 import {readLibrary} from '#src/lib/crop/readLibrary.ts'
 
@@ -12,26 +12,27 @@ test('writes aspect choices and their reverses as division, without freezing sou
     expect(formatRatio(reverse)).toBe(width === height ? '1' : `${height} / ${width}`)
   }
   expect(formatPreset(defaultPreset())).toBe('{}')
-  expect(formatPreset({ratio: 4 / 3, size: 78.25, x: 0, y: 100})).toBe('{ratio: 4 / 3, size: 78.25, x: 0, y: 100}')
+  expect(formatPreset({ratio: 4 / 3, radius: 78.25, x: 0, y: 100})).toBe('{ratio: 4 / 3, radius: 78.25, x: 0, y: 100}')
   expect(formatRatio(1.85)).toBe('37 / 20')
   expect(formatRatio(731 / 539)).toBe('731 / 539')
 })
 
 test('writes only non-default options, preserving zeroes and fractional edits', () => {
   const defaults = defaultPreset()
-  expect(formatPreset({...defaults, size: 0})).toBe('{size: 0}')
+  expect(formatPreset({...defaults, radius: 0})).toBe('{radius: 0}')
+  expect(formatPreset({...defaults, radius: 150})).toBe('{radius: 150}')
   expect(formatPreset({...defaults, x: 0})).toBe('{x: 0}')
   expect(formatPreset({...defaults, y: 49.9999})).toBe('{y: 49.9999}')
   expect(formatPreset({...defaults, ratio: 1})).toBe('{ratio: 1}')
   expect(formatPreset(omitSourceRatio({...defaults, ratio: 1}, {width: 800, height: 800}))).toBe('{}')
-  expect(formatPreset({...defaults, ratio: 16 / 9, size: 80, y: 20})).toBe('{ratio: 16 / 9, size: 80, y: 20}')
+  expect(formatPreset({...defaults, ratio: 16 / 9, radius: 80, y: 20})).toBe('{ratio: 16 / 9, radius: 80, y: 20}')
 })
 
 test('omits exactly matching source ratios in generated options without changing the saved framing', () => {
-  const square = {ratio: 1, size: 78.25, x: 23, y: 62}
+  const square = {ratio: 1, radius: 78.25, x: 23, y: 62}
   const landscape = {width: 800, height: 600}
-  expect(formatPreset(omitSourceRatio(square, {width: 960, height: 960}))).toBe('{size: 78.25, x: 23, y: 62}')
-  expect(formatPreset(omitSourceRatio(square, landscape))).toBe('{ratio: 1, size: 78.25, x: 23, y: 62}')
+  expect(formatPreset(omitSourceRatio(square, {width: 960, height: 960}))).toBe('{radius: 78.25, x: 23, y: 62}')
+  expect(formatPreset(omitSourceRatio(square, landscape))).toBe('{ratio: 1, radius: 78.25, x: 23, y: 62}')
   expect(omitSourceRatio(square)).toBe(square)
   expect(omitSourceRatio({...square, ratio: 4 / 3}, landscape)).not.toHaveProperty('ratio')
   const near = {...square, ratio: 1.33333}
@@ -51,25 +52,21 @@ test('a generated ES module and its data-only import reproduce exactly the same 
   expect(Object.hasOwn(nativeLibrary, '__proto__')).toBe(true)
   expect(nativeLibrary['input/hey_guys']['__proto__']).toEqual({})
   expect(PresetBook.fromData(nativeLibrary).toJSON()).toEqual(library)
-  expect((await readLibrary(code, async () => { throw new Error('Units are already declared.') })).toJSON()).toEqual(library)
+  expect((await readLibrary(code)).toJSON()).toEqual(library)
 })
 
-test('imports old JSON backups and hand-formatted exported modules through the same schema', async () => {
-  const legacy = await readLibrary('\uFEFF {"input/pet":{"wide":{"ratio":150,"position":35}}}')
-  const module = await readLibrary(`// Saved framing\nexport default { 'input/pet': {wide: {ratio: 3 / 2, position: 35,},},};`)
-  expect(module.toJSON()).toEqual(legacy.toJSON())
-  expect(module.get('input/pet', 'wide')).toEqual({ratio: 1.5, size: 100, x: 35, y: 35})
+test('imports hand-formatted modules with the current header through the same schema', async () => {
+  const module = await readLibrary(`\uFEFF ${libraryHeader}\n// Saved framing\nexport default { 'input/pet': {wide: {ratio: 3 / 2, radius: 150, x: 35,},},};`)
+  expect(module.get('input/pet', 'wide')).toEqual({ratio: 1.5, radius: 150, x: 35, y: 50})
 })
 
-test('uses the selected import units for unmarked JS, never the magnitude of the ratio', async () => {
-  const js = 'export default {pet: {landscape: {ratio: 4 / 3 * 100}, narrow: {ratio: 1 / 2}, full: {size: 72.75}}}'
-  const previous = await readLibrary(js, async () => 'percent')
-  const current = await readLibrary(js, async () => 'aspect')
-  expect(previous.get('pet', 'landscape')?.ratio).toBe(4 / 3)
-  expect(current.get('pet', 'landscape')?.ratio).toBe(4 / 3 * 100)
-  expect(previous.get('pet', 'narrow')?.ratio).toBe(0.005)
-  expect(current.get('pet', 'narrow')?.ratio).toBe(0.5)
-  expect(previous.get('pet', 'full')).toEqual({size: 72.75, x: 50, y: 50})
+test('refuses libraries with the former crop rules instead of reading their x/y as centers', async () => {
+  for (const code of [
+    '{"input/pet":{"wide":{"ratio":150,"position":35}}}',
+    '// paintify-crops: ratio = width / height\nexport default {pet: {corner: {ratio: 1, x: 0, y: 100}}}',
+    'export default {pet: {corner: {ratio: 1, x: 0, y: 100}}}',
+  ]) await expect(readLibrary(code)).rejects.toThrow('Older libraries need to be framed again')
+  await expect(readLibrary(`${libraryHeader}\nexport default {pet: {wide: {size: 72.75}}}`)).rejects.toThrow('former crop rules')
 })
 
 test('rejects non-data JavaScript, invalid numbers and out-of-schema options', async () => {
@@ -83,7 +80,8 @@ test('rejects non-data JavaScript, invalid numbers and out-of-schema options', a
     'export default {sample: {wide: {ratio: 1 / 0}}}',
     'export default {sample: {wide: {ratio: "4 / 3 * 100"}}}',
     'export default {sample: {wide: {y: -1}}}',
+    'export default {sample: {wide: {radius: 401}}}',
     'export default {sample: {wide: {width: 42}}}',
     'export default {"__proto__": {wide: {}}}',
-  ]) await expect(readLibrary(code)).rejects.toThrow()
+  ]) await expect(readLibrary(`${libraryHeader}\n${code}`)).rejects.toThrow()
 })

@@ -56,12 +56,3 @@ export function reverseRatio(ratio: number | undefined, source?: Dimensions) {
   const inverse = 1 / ratio
   return Number.isFinite(inverse) && inverse > 0 ? inverse : undefined
 }
-
-/** Only for data known to use the former percentage convention. Keep named ratios on their exact menu values. */
-export function fromPercentRatio(percent: number) {
-  for (const aspect of aspectRatios) {
-    if (aspect.ratio * 100 === percent) return aspect.ratio
-    if (aspect.reverse * 100 === percent) return aspect.reverse
-  }
-  return Math.max(Number.MIN_VALUE, percent / 100)
-}

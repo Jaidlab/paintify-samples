@@ -2,5 +2,5 @@
 // Use a 3:4 portrait crop, excluding the video’s blurred side padding.
 export default {
   title: 'Harry Dresden',
-  crop: {ratio: 3 / 4, size: 86, x: 57, y: 77},
+  crop: {ratio: 3 / 4, radius: 65, x: 54, y: 54},
 }

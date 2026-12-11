@@ -1,18 +1,18 @@
 export type VerdictStatus = 'recommended' | 'review' | 'master' | 'no_upgrade' | 'not_audited'
 
 export type ImageAsset = {
-  /** Browser display asset; a lossless PNG or a self-contained SVG. */
+  /** Full JXL display asset. Source JXLs are reused without transcoding. */
   url: string
-  /** A small WebP for navigation only. */
+  /** A small JXL for navigation only. */
   thumbnail: string
   width: number
   height: number
-  /** Byte count and detected format of the unchanged download, not the display PNG. */
+  /** Byte count and detected format of the audited source, not its JXL rendition. */
   bytes: number
   format: string
   downloadUrl: string
   sourceUrl?: string
-  /** Exact current corpus crop, in oriented source pixels. */
+  /** Exact current corpus crop, in oriented source pixels. It may extend past the edges, which the crop image fills with repeated edge pixels. */
   crop?: {
     url: string
     width: number

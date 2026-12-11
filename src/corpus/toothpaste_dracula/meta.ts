@@ -1,4 +1,4 @@
 export default {
   title: 'Toothpaste Dracula',
-  crop: {ratio: 3 / 4, x: 28},
+  crop: {ratio: 3 / 4, radius: 94, x: 49},
 }

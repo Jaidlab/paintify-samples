@@ -4,6 +4,8 @@ import {parseArgs} from 'node:util'
 
 import {readCorpusEntries} from '../src/lib/corpus/entries.ts'
 import {publishComparisonCatalog, readSuggestions} from './compareCatalog.ts'
+import {publishMark} from './jxlAssets.ts'
+import {cachePaths} from './cachePaths.ts'
 
 const root = path.resolve(import.meta.dir, '..')
 const {values} = parseArgs({
@@ -32,7 +34,7 @@ await mkdir(outdir, {recursive: true})
 const catalog = await publishComparisonCatalog(corpus, suggestions, {
   outdir,
   candidatesRoot,
-  cacheRoot: path.join(root, 'out/cache/corpus'),
+  cacheRoot: cachePaths(root).corpus,
 })
 await Bun.write(path.join(outdir, 'catalog.json'), JSON.stringify(catalog))
 const result = await Bun.build({
@@ -43,7 +45,8 @@ const result = await Bun.build({
   naming: '[name].[ext]',
 })
 if (!result.success) throw new AggregateError(result.logs, 'Comparison app bundling failed')
-for (const file of ['index.html', 'style.css', 'mark.svg']) {
+await publishMark(path.join(root, 'compare'), outdir)
+for (const file of ['index.html', 'style.css']) {
   await copyFile(path.join(root, 'compare', file), path.join(outdir, file))
 }
 const candidateCount = catalog.entries.reduce((sum, entry) => sum + entry.candidates.length, 0)

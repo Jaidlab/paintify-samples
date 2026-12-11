@@ -9,9 +9,9 @@ import sharp from 'sharp'
 
 import {readCache, writeCache} from '../src/lib/corpus/cache.ts'
 import {prepareCorpusInput} from '../src/lib/corpus/prepare.ts'
-import {decodeCorpusSource, readCorpusSource} from '../src/lib/corpus/source.ts'
-import {validateCorpusSvg} from '../src/lib/corpus/svg.ts'
+import {decodeCorpusSource, isJxl, readCorpusSource} from '../src/lib/corpus/source.ts'
 import {rectangle} from '../src/lib/crop/geometry.ts'
+import {jxlThumbnail, losslessAsset} from './jxlAssets.ts'
 
 export type SuggestedCandidate = {
   id: string
@@ -63,7 +63,6 @@ type PublishOptions = {
 
 const statuses = new Set(['recommended', 'review', 'master', 'no_upgrade'])
 const digest = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex').slice(0, 16)
-const jxlSignature = Buffer.from([0, 0, 0, 12, 0x4A, 0x58, 0x4C, 0x20, 13, 10, 0x87, 10])
 
 function safeId(value: string) {
   if (!/^[a-z0-9][a-z0-9_-]*$/i.test(value)) throw new Error('Invalid comparison asset ID: ' + value)
@@ -118,13 +117,11 @@ export async function readSuggestions(file: string): Promise<Suggestions> {
 }
 
 async function sourceFormat(bytes: Buffer) {
-  if (bytes[0] === 0xff && bytes[1] === 0x0a || bytes.subarray(0, 12).equals(jxlSignature)) return 'jxl'
+  if (isJxl(bytes)) return 'jxl'
   const metadata = await sharp(bytes).metadata()
   if (!metadata.format) throw new Error('Could not detect original image format')
   return metadata.format
 }
-
-const extension = (format: string) => ({jpeg: 'jpg', tiff: 'tif', heif: 'heic'}[format] ?? format)
 
 async function publishFile(outdir: string, entryId: string, name: string, bytes: Uint8Array) {
   const parts = ['assets', safeId(entryId), name]
@@ -135,9 +132,12 @@ async function publishFile(outdir: string, entryId: string, name: string, bytes:
 }
 
 async function publishThumbnail(outdir: string, entryId: string, prefix: string, display: Uint8Array) {
-  const bytes = await sharp(display).resize({width: 256, height: 224, fit: 'inside', withoutEnlargement: true})
-    .webp({quality: 78}).toBuffer()
-  return publishFile(outdir, entryId, prefix + '-thumb-' + digest(bytes) + '.webp', bytes)
+  const bytes = await jxlThumbnail(sharp(display), 256, 224)
+  return publishFile(outdir, entryId, prefix + '-thumb-' + digest(bytes) + '.jxl', bytes)
+}
+
+async function publishDisplay(outdir: string, entryId: string, prefix: string, bytes: Uint8Array) {
+  return publishFile(outdir, entryId, `${prefix}-${digest(bytes)}.jxl`, bytes)
 }
 
 async function publishCurrent(entry: CorpusEntry, options: PublishOptions): Promise<ImageAsset> {
@@ -145,8 +145,7 @@ async function publishCurrent(entry: CorpusEntry, options: PublishOptions): Prom
   const full = await prepareCorpusInput({...entry, crop: undefined}, options.cacheRoot)
   const original = await readCorpusSource(entry, options.cacheRoot)
   const format = await sourceFormat(original)
-  const downloadUrl = await publishFile(options.outdir, entry.id, 'current-original-' + digest(original) + '.' + extension(format), original)
-  const url = await publishFile(options.outdir, entry.id, 'current-' + digest(full.bytes) + '.png', full.bytes)
+  const url = await publishDisplay(options.outdir, entry.id, 'current', format === 'jxl' ? original : await readFile(full.cachePath))
   const thumbnail = await publishThumbnail(options.outdir, entry.id, 'current', full.bytes)
   const current: ImageAsset = {
     url,
@@ -155,14 +154,14 @@ async function publishCurrent(entry: CorpusEntry, options: PublishOptions): Prom
     height: full.height,
     bytes: original.byteLength,
     format,
-    downloadUrl,
+    downloadUrl: url,
     ...(entry.source ? {sourceUrl: entry.source} : {}),
   }
   if (entry.crop) {
     const crop = await prepareCorpusInput(entry, options.cacheRoot)
     const box = rectangle({width: full.width, height: full.height}, entry.crop)
     current.crop = {
-      url: await publishFile(options.outdir, entry.id, 'current-crop-' + digest(crop.bytes) + '.png', crop.bytes),
+      url: await publishDisplay(options.outdir, entry.id, 'current-crop', await readFile(crop.cachePath)),
       width: crop.width,
       height: crop.height,
       x: box.x,
@@ -203,28 +202,11 @@ async function publishCandidate(entryId: string, candidate: SuggestedCandidate, 
   const format = await sourceFormat(original)
   const isVector = format === 'svg'
   if (isVector !== candidate.isVector) throw new Error('Candidate format disagrees with vector metadata: ' + entryId + '/' + candidate.id)
-  const downloadUrl = await publishFile(options.outdir, entryId, candidate.id + '-original-' + digest(original) + '.' + extension(format), original)
-  let url: string
-  let width: number
-  let height: number
-  let thumbnail: string
-  if (isVector) {
-    validateCorpusSvg(original)
-    const metadata = await sharp(original).metadata()
-    if (!metadata.width || !metadata.height) throw new Error('SVG has no measurable viewport: ' + entryId)
-    width = metadata.width
-    height = metadata.height
-    // Keep the vector as the display source; viewport dimensions are not a raster detail limit.
-    url = downloadUrl
-    thumbnail = await publishThumbnail(options.outdir, entryId, candidate.id, original)
-  } else {
-    const image = await decodeCorpusSource(original)
-    const display = await image.png().toBuffer({resolveWithObject: true})
-    width = display.info.width
-    height = display.info.height
-    url = await publishFile(options.outdir, entryId, candidate.id + '-' + digest(display.data) + '.png', display.data)
-    thumbnail = await publishThumbnail(options.outdir, entryId, candidate.id, display.data)
-  }
+  const image = await decodeCorpusSource(original)
+  const display = await image.png().toBuffer({resolveWithObject: true})
+  const {width, height} = display.info
+  const url = await publishDisplay(options.outdir, entryId, candidate.id, format === 'jxl' ? original : await losslessAsset(display.data))
+  const thumbnail = await publishThumbnail(options.outdir, entryId, candidate.id, display.data)
   return {
     id: candidate.id,
     label: candidate.label,
@@ -234,7 +216,7 @@ async function publishCandidate(entryId: string, candidate: SuggestedCandidate, 
     height,
     bytes: original.byteLength,
     format,
-    downloadUrl,
+    downloadUrl: url,
     ...(candidate.sourceUrl ? {sourceUrl: candidate.sourceUrl} : {}),
     ...(candidate.pageUrl ? {pageUrl: candidate.pageUrl} : {}),
     match: candidate.match,

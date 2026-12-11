@@ -1,16 +1,16 @@
 import type {CorpusEntry} from '../src/lib/corpus/entries.ts'
 import type {Sample} from '../src/lib/crop/entries.ts'
 
-import {copyFile, mkdir, writeFile} from 'node:fs/promises'
+import {copyFile, mkdir} from 'node:fs/promises'
 import path from 'node:path'
 
 import {readCorpusEntries} from '../src/lib/corpus/entries.ts'
 import {prepareCorpusInput} from '../src/lib/corpus/prepare.ts'
 import {hasPreferredRatio} from '../src/lib/crop/aspects.ts'
-import {rectangle} from '../src/lib/crop/geometry.ts'
+import {cropProblem, rectangle} from '../src/lib/crop/geometry.ts'
 
-function toSample({id, title, crop, imagePath}: CorpusEntry): Sample {
-  const filename = id + (imagePath && path.extname(imagePath).toLowerCase() === '.jxl' ? '.jxl' : '.png')
+function toSample({id, title, crop}: CorpusEntry): Sample {
+  const filename = id + '.jxl'
   return {
     key: 'corpus/' + id,
     filename,
@@ -35,11 +35,10 @@ export async function publishCorpusCatalog(dir: string, target: string, cacheRoo
     const destination = path.join(target, sample.filename)
     const original = await prepareCorpusInput({...entry, crop: undefined}, cacheRoot)
     if (entry.imagePath && path.extname(entry.imagePath).toLowerCase() === '.jxl') await copyFile(entry.imagePath, destination)
-    else await writeFile(destination, original.bytes)
+    else await copyFile(original.cachePath, destination)
 
     if (entry.crop) {
-      const box = rectangle(original, entry.crop)
-      sample.cropValid = box.width > 0 && box.height > 0
+      sample.cropValid = !cropProblem(original, rectangle(original, entry.crop))
     } else {
       sample.cropValid = hasPreferredRatio(original)
     }

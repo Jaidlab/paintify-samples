@@ -1,4 +1,4 @@
 export default {
   title: 'Brainrot Relapse',
-  crop: {ratio: 4 / 3, size: 78, x: 54, y: 3},
+  crop: {ratio: 4 / 3, radius: 63, x: 51, y: 33},
 }

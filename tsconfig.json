@@ -1,5 +1,6 @@
 {
   "extends": "./node_modules/tsconfig-jaid-bun/base.json",
+  "compilerOptions": {"tsBuildInfoFile": "./temp/cache/ts/tsconfig.tsbuildinfo"},
   "include": [
     "*",
     "*.json",

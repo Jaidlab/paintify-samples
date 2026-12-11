@@ -20,3 +20,15 @@ for (const format of ['png', 'jpeg', 'webp'] as const) {
 test.skipIf(!encoderAvailable)('rejects invalid input instead of returning a partial output', async () => {
   await expect(encodeJxl(new Uint8Array([1, 2, 3]), 'image/png')).rejects.toThrow()
 })
+
+test.skipIf(!encoderAvailable)('lossless storage reconstructs JPEG bytes and preserves RGBA pixels', async () => {
+  const rgba = Buffer.from([255, 0, 0, 0, 10, 128, 200, 190])
+  const image = sharp(rgba, {raw: {width: 2, height: 1, channels: 4}})
+  const jpeg = await image.clone().jpeg().toBuffer()
+  const jpegXl = await encodeJxl(jpeg, 'image/jpeg', undefined, true)
+  const decodedJpeg = await Bun.$`djxl - - --output_format jpg < ${jpegXl}`.quiet().arrayBuffer()
+  expect(new Uint8Array(decodedJpeg)).toEqual(new Uint8Array(jpeg))
+  const pngXl = await encodeJxl(await image.png().toBuffer(), 'image/png', undefined, true)
+  const decodedPng = await Bun.$`djxl - - --output_format png < ${pngXl}`.quiet().arrayBuffer()
+  expect(await sharp(decodedPng).raw().toBuffer()).toEqual(rgba)
+})

@@ -16,13 +16,13 @@ test('publishes only immediate structured corpus entries with unique ID-based fi
       await writeFile(path.join(dir, 'image.jxl'), '')
       if (!name.endsWith('incomplete')) await writeFile(path.join(dir, 'meta.ts'), 'export default {}')
     }
-    await writeFile(path.join(corpus, 'z', 'meta.ts'), "export default {title: '  A sample title  ', crop: {ratio: 1, size: 54, position: 81, y: 100}, source: 'not published'}")
+    await writeFile(path.join(corpus, 'z', 'meta.ts'), "export default {title: '  A sample title  ', crop: {ratio: 1, radius: 54, x: 81}, source: 'not published'}")
     await writeFile(path.join(corpus, 'a b', 'meta.ts'), "export default {title: '  '}")
     await writeFile(path.join(corpus, 'flat.jxl'), '')
     const samples = await readCorpusCatalog(corpus)
     expect(samples).toEqual([
       {key: 'corpus/a b', filename: 'a b.jxl', url: './samples/corpus/a%20b.jxl'},
-      {key: 'corpus/z', filename: 'z.jxl', title: 'A sample title', crop: {ratio: 1, size: 54, x: 81, y: 100}, url: './samples/corpus/z.jxl'},
+      {key: 'corpus/z', filename: 'z.jxl', title: 'A sample title', crop: {ratio: 1, radius: 54, x: 81, y: 50}, url: './samples/corpus/z.jxl'},
     ])
     expect(samples.map(sampleLabel)).toEqual(['a b', 'A sample title'])
     expect(samples.map(sampleOptionLabel)).toEqual(['a b', 'A sample title'])

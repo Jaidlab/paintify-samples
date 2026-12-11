@@ -4,7 +4,8 @@ import type {CropLibrary} from './presets.ts'
 import {formatRatio} from './aspects.ts'
 import {defaultPreset} from './geometry.ts'
 
-export const libraryHeader = '// paintify-crops: ratio = width / height'
+// The former header announced size and travel-relative x/y. Those libraries can’t be converted without their reference images.
+export const libraryHeader = '// paintify-crops v2: ratio = width / height, radius = % of the short edge, x/y = center %'
 const defaults = defaultPreset()
 
 /** Omit a redundant override in the output, not in the stored preset: another reference can have a different aspect. */
@@ -18,7 +19,7 @@ export function omitSourceRatio(preset: CropPreset, source?: Dimensions): CropPr
 export function formatPreset(preset: CropPreset) {
   const fields: string[] = []
   if (preset.ratio !== undefined) fields.push(`ratio: ${formatRatio(preset.ratio)}`)
-  for (const key of ['size', 'x', 'y'] as const) {
+  for (const key of ['radius', 'x', 'y'] as const) {
     if (preset[key] !== defaults[key]) fields.push(`${key}: ${preset[key]}`)
   }
   return `{${fields.join(', ')}}`
